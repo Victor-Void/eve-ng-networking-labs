@@ -37,73 +37,137 @@ Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/ga
 - [ ] MAC flooding (`macof`) triggers a port-security violation — `show port-security interface gi0/3` shows violations, no CAM overflow
 - [ ] Rogue DHCP offers are dropped after `ip dhcp snooping` — PC1 still leases from CORE1; binding table populated (`show ip dhcp snooping binding`)
 - [ ] ettercap ARP-MITM fails after DAI — `show ip arp inspection statistics` counts dropped ARPs; PC1's ARP cache stays clean
-- [ ] Double-tagged frame from scapy dies at the trunk after native-VLAN hardening — nothing arrives on VLAN 30
+- [ ] Double-tagged frame from scapy dies at the trunk after native-VLAN hardening — nothing arrives in VLAN 30
 - [ ] Wireshark captures saved for each attack: **before mitigation** and **after mitigation**
 
-## Build & configure
+## Step-by-step procedure
 
-Add node **KALI** (Linux template, 2GB) → ACC1 Gi0/3, static IP `10.10.10.66/24`, gw `10.10.10.1`.
-Start with mitigations OFF, attack, capture, then mitigate and re-attack.
+### Step 1 — Add the attacker node
 
-### 1. MAC flooding
+1. Open the working `S1-Campus` lab.
+2. **Object → Node** → template **Linux** (Kali), name `KALI`, RAM 2048.
+3. Cable: **ACC1 Gi0/3 ─·─ KALI eth0**.
+4. Start KALI, console in, set its static IP:
 
 ```bash
-# Kali
-sudo macof -i eth0
+sudo ip a                                  # find the NIC (usually eth0)
+sudo ip addr add 10.10.10.66/24 dev eth0
+sudo ip route add default via 10.10.10.1
+ping -c2 10.10.10.1                        # reach the HSRP VIP → you're in
 ```
-Mitigate (ACC1):
+
+### Step 2 — Attack 1: MAC flooding → port security
+
+1. Baseline on ACC1: `show mac address-table count` (note the small number).
+2. Start a Wireshark capture on the ACC1↔CORE1 link.
+3. Attack from Kali: `sudo macof -i eth0` — let it run ~30s, then Ctrl-C.
+4. Observe on ACC1: `show mac address-table count` exploded; CPU pings degrade.
+5. Mitigate (ACC1):
+
 ```
+configure terminal
 interface gi0/3
- switchport mode access
- switchport access vlan 10
  switchport port-security
  switchport port-security maximum 2
  switchport port-security mac-address sticky
  switchport port-security violation restrict
+end
 ```
-Verify: `show port-security interface gi0/3`, `show port-security address`.
 
-### 2. Rogue DHCP
+6. Re-attack → ✅ `show port-security interface gi0/3` counts violations; the CAM table stays at 2 entries. Save both captures.
+
+### Step 3 — Attack 2: rogue DHCP → DHCP snooping
+
+1. Kali — install and arm a rogue DHCP server:
 
 ```bash
-# Kali
-sudo apt install -y isc-dhcp-server
-# configure a pool for 10.10.10.0/24, then:
-sudo systemctl start isc-dhcp-server
-# victim:
-sudo dhclient -r && sudo dhclient    # PC1 gets Kali's offer first
+sudo apt update && sudo apt install -y isc-dhcp-server
+# /etc/dhcp/dhcpd.conf:
+#   subnet 10.10.10.0 netmask 255.255.255.0 {
+#     range 10.10.10.100 10.10.10.200;
+#     option routers 10.10.10.66;        ← attacker becomes the gateway
+#     option domain-name-servers 1.1.1.1;
+#   }
+# /etc/default/isc-dhcp-server:
+#   INTERFACESv4="eth0"
+sudo systemctl restart isc-dhcp-server
 ```
-Mitigate (all 4 switches — uplinks trusted, access ports untrusted):
+
+2. Victim (PC1): `sudo dhclient -r ens3 && sudo dhclient ens3` → `ip a` shows a lease with **router 10.10.10.66** (Kali won the race).
+3. Capture the DHCP exchange — note the rogue server-id.
+4. Mitigate on **all four switches** (trust only switch-to-switch links):
+
 ```
+configure terminal
 ip dhcp snooping
 ip dhcp snooping vlan 10
-interface gi0/0
+! ACC1/ACC2 uplinks:
+interface range gi0/0 - 1
  ip dhcp snooping trust
+! CORE1/CORE2 uplinks (gi0/2-3) and Po1:
+interface range gi0/0 - 1
+ ip dhcp snooping trust
+interface po1
+ ip dhcp snooping trust
+interface range gi0/2 - 3
+ ip dhcp snooping trust
+end
 ```
-Verify: `show ip dhcp snooping binding`, PC1 renews → lease from CORE1 only.
 
-### 3. ARP spoofing
+5. Re-test: PC1 renews → lease now comes **only from CORE1**.
+   ✅ `show ip dhcp snooping binding` on ACC1 shows PC1's legit binding; rogue offers dropped.
 
-```bash
-# Kali
-sudo ettercap -T -i eth0 -M arp:remote /10.10.10.1// /10.10.10.50//
+### Step 4 — Attack 3: ARP spoofing (MITM) → Dynamic ARP Inspection
+
+1. Kali: `sudo ettercap -T -i eth0 -M arp:remote /10.10.10.1// /10.10.10.50//`
+2. PC1: `ip neigh` → the VIP 10.10.10.1 now maps to **Kali's MAC** (MITM live). Capture the poisoned ARPs.
+3. Mitigate (all switches — DAI validates against the snooping bindings from Step 3):
+
 ```
-Mitigate (all switches):
-```
+configure terminal
 ip arp inspection vlan 10
-interface gi0/0
+! trust the switch-to-switch links (same interfaces as snooping trust):
+interface range gi0/0 - 1
  ip arp inspection trust
+interface po1
+ ip arp inspection trust
+interface range gi0/2 - 3
+ ip arp inspection trust
+end
 ```
-Verify: `show ip arp inspection statistics` — dropped ARPs counted; PC1 ARP cache for .1 stays correct.
 
-### 4. VLAN hopping (double-tag)
+4. Re-attack → ✅ `show ip arp inspection statistics` counts dropped ARPs; PC1's ARP cache for 10.10.10.1 stays correct.
+
+### Step 5 — Attack 4: VLAN hopping (double-tag) → native VLAN hardening
+
+1. **Recreate the vulnerable condition** on CORE1 (temporarily make the native VLAN the user VLAN):
+
+```
+configure terminal
+interface gi0/2
+ switchport trunk native vlan 10
+end
+```
+
+2. Kali — craft a double-tagged frame (outer = native VLAN, inner = target VLAN 30):
 
 ```python
-# Kali — scapy
+# scapy
 from scapy.all import send
-send(Dot1Q(vlan=99)/Dot1Q(vlan=30)/IP(dst="10.10.30.5")/ICMP())
+send(Dot1Q(vlan=10)/Dot1Q(vlan=30)/IP(dst="10.10.30.2")/ICMP())
 ```
-Mitigation (already applied in S1 — verify it everywhere): native VLAN set to unused 99, `switchport nonegotiate`, `switchport mode access` on edge ports. Retest — the frame dies at the first trunk.
+
+3. Capture on the CORE1↔CORE2 Po1 link → the ICMP crosses **inside VLAN 30** (outer tag was stripped as "native"). Hop successful.
+4. Fix CORE1:
+
+```
+configure terminal
+interface gi0/2
+ switchport trunk native vlan 99
+end
+```
+
+5. Re-attack → ✅ nothing crosses into VLAN 30 (outer tag 10 no longer matches the native VLAN, so the frame stays double-tagged and is not propagated). Confirm in Wireshark.
 
 ## Break/fix drills
 
