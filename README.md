@@ -21,11 +21,15 @@ networking-labs/
 │   ├── lab-v1-ipsec-ikev2/          ← VTI vs crypto map, NAT-T
 │   ├── lab-v2-dmvpn/                ← mGRE/NHRP phases 1→3
 │   └── lab-v3-openvpn-wireguard/    ← remote access, PKI, comparison
-└── 04-palo-alto/
-    ├── lab-p1-pavm-build/           ← zones, NAT, security policy
-    ├── lab-p2-appid-userid/         ← App-ID, User-ID, SSL decryption
-    ├── lab-p3-pa-vpns/              ← PA↔Cisco IPsec + GlobalProtect
-    └── lab-p4-splunk-capstone/      ← syslog → Splunk detection story
+├── 04-palo-alto/
+│   ├── lab-p1-pavm-build/           ← zones, NAT, security policy
+│   ├── lab-p2-appid-userid/         ← App-ID, User-ID, SSL decryption
+│   ├── lab-p3-pa-vpns/              ← PA↔Cisco IPsec + GlobalProtect (+ WireGuard bonus)
+│   └── lab-p4-splunk-capstone/      ← syslog → Splunk detection story
+└── 05-attacks/
+    ├── lab-a1-l2-attack-matrix/     ← rogue DHCP, ARP MITM, STP hijack, VLAN hop
+    ├── lab-a2-l3-l4-attack-matrix/  ← recon, IP spoofing, floods + uRPF (WireGuard remote ops)
+    └── lab-a3-l7-attack-matrix/     ← MITM proxy, DNS spoof, brute force + detection
 ```
 
 ## How to use a lab
@@ -49,6 +53,9 @@ networking-labs/
 | 9 | V3 OpenVPN/WireGuard | VPN |
 | 10–11 | P1 PA build + P2 App/User-ID | Palo Alto |
 | 12 | P3 PA VPNs + P4 Splunk capstone | Palo Alto |
+| 13 | A1 L2 attack matrix | Attacks |
+| 14 | A2 L3/L4 attack matrix (WireGuard remote ops) | Attacks |
+| 15 | A3 L7 attack matrix + detection | Attacks |
 
 ## Progress
 
@@ -65,6 +72,9 @@ networking-labs/
 - [ ] P2 — App-ID / User-ID / decryption
 - [ ] P3 — PA VPNs
 - [ ] P4 — Splunk capstone
+- [ ] A1 — L2 attack matrix
+- [ ] A2 — L3/L4 attack matrix
+- [ ] A3 — L7 attack matrix + detection
 
 ## RAM budget (32GB host)
 
@@ -81,6 +91,9 @@ Keep running node RAM ≤ 18GB — the largest lab (P4) uses ~12GB. Stop labs yo
 | V3 | ~4 GB |
 | P1 / P2 / P3 | ~9–11 GB |
 | P4 | ~12 GB |
+| A1 | ~5.5 GB |
+| A2 | ~7.5 GB |
+| A3 | ~6 GB |
 
 ## Diagram legend (used in every lab README)
 
