@@ -26,17 +26,17 @@ A hybrid enterprise: a branch running Cisco gear connects to a Palo-Alto-protect
 ## Topology
 
 ```
-                          ┌─────────┐
-              ┌───────────┤  R-EXT  ├───────────┐
-              │ Gi0/0     └─────────┘     Gi0/1 │
-        e1/1  │ 198.51.100.0/30    203.0.113.0/30│ Gi0/0
-        ┌─────┴────┐                        ┌─────┴─────┐
-        │  PA-VM   │                        │  R-CISCO  │
-        └─────┬────┘                        │ Lo0       │
-        e1/2  │                             │ 10.200.200.1
-        ┌─────┴────┐                        └───────────┘
-        │   CLI    │ ← GlobalProtect client (openconnect)
-        └──────────┘
+                    ┌───────────┐
+        ┌───────────┤   R-EXT   ├───────────┐
+        │ Gi0/0     └───────────┘     Gi0/1 │
+  e1/1  │                                   │ Gi0/0
+  ┌─────┴─────┐                       ┌─────┴──────┐
+  │   PA-VM   │                       │  R-CISCO   │
+  └─────┬─────┘                       └─────┬──────┘
+  e1/2  │                                   │
+  ┌─────┴─────┐                    (Lo0 10.200.200.1/24 — its "LAN")
+  │    CLI    │ ← GlobalProtect client (openconnect)
+  └───────────┘
 ```
 
 **Cabling / addressing:**
