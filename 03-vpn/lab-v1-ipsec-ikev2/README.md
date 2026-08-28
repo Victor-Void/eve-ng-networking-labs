@@ -1,0 +1,128 @@
+# Lab V1 — Site-to-Site IPsec (IKEv2), Two Ways
+
+| | |
+|---|---|
+| Track | 03 · VPN |
+| RAM | ~1.5 GB (3× IOSv) |
+| Prereqs | Platform ready (`00-platform-setup`) |
+
+## Goal
+
+Build the same branch-to-branch IPsec VPN twice: once with a classic **crypto map + interesting-traffic ACL**, once with a modern **VTI (tunnel interface)**. Verify SAs, watch IKEv2 negotiation and ESP on the wire, break the tunnel on purpose (proposal mismatch, wrong PSK, NAT between peers), and observe NAT-T.
+
+## What it simulates
+
+Two branch offices connected over an ISP: encrypted LAN-to-LAN traffic across untrusted transit. VTI is what you'd deploy today; crypto maps are what you'll still meet in legacy environments and exams.
+
+## Technologies utilized
+
+- IKEv2 proposal / policy / keyring / profile
+- IPsec transform sets (`esp-gcm 256`), IPsec profile vs crypto map
+- VTI (`tunnel mode ipsec ipv4` + `tunnel protection`)
+- Interesting-traffic ACLs vs routing-driven tunnel selection
+- NAT-T (ESP inside UDP/4500) when a NAT device sits between peers
+- Wireshark: readable IKEv2 handshake vs unreadable ESP
+
+## Topology
+
+```
+   ┌──────┐ Gi0/0──Gi0/0 ┌────────┐ Gi0/1──Gi0/0 ┌──────┐
+   │ R-A  ├──────────────┤ R-INET ├──────────────┤  R-B │
+   └──────┘ 198.51.100.0/30 └────────┘ 203.0.113.0/30 └──────┘
+   Lo0 10.1.1.1/24 (LAN A)              Lo0 10.2.2.1/24 (LAN B)
+```
+
+**Cabling / addressing:**
+
+```
+R-A    Gi0/0 ── R-INET Gi0/0    198.51.100.0/30   (R-A .2 / INET .1)
+R-INET Gi0/1 ── R-B    Gi0/0    203.0.113.0/30    (INET .1 / R-B .2)
+Loopbacks: R-A Lo0 10.1.1.1/24 · R-B Lo0 10.2.2.1/24
+Overlay:  R-A Tu0 172.16.12.1/30  ⇄  R-B Tu0 172.16.12.2/30
+```
+
+## Desired results
+
+- [ ] IKEv2 SA and IPsec SA up (`show crypto ikev2 sa`, `show crypto ipsec sa`)
+- [ ] Loopback-to-loopback ping works through **both** the VTI and the crypto map
+- [ ] Encrypt/decrypt counters increment on both peers (`show crypto ipsec sa`)
+- [ ] Wireshark: IKEv2 negotiation readable (both phases), ESP unreadable — screenshots of both
+- [ ] Break/fix documented: mismatched proposal → SA fails → fixed; wrong PSK → fails → fixed
+- [ ] NAT on R-INET enabled → tunnel still up via **NAT-T**, ESP now inside UDP/4500 (seen in Wireshark)
+
+## Build & configure
+
+### Method A — VTI (build this first)
+
+```
+! R-A (mirror on R-B with its own addresses)
+crypto ikev2 proposal PROP
+ encryption aes-gcm-256
+ prf sha384
+ group 19
+crypto ikev2 policy POL
+ match fvrf any
+ proposal PROP
+crypto ikev2 keyring KEY
+ peer R-B
+  address 203.0.113.2
+  pre-shared-key SuperSecret123
+crypto ikev2 profile PROF
+ match fvrf any
+ match identity remote address 203.0.113.2 255.255.255.255
+ authentication local pre-share
+ authentication remote pre-share
+ keyring local KEY
+crypto ipsec transform-set TS esp-gcm 256
+ mode tunnel
+crypto ipsec profile IPSP
+ set transform-set TS
+ set ikev2-profile PROF
+interface tunnel0
+ ip address 172.16.12.1 255.255.255.252
+ tunnel source gi0/0
+ tunnel destination 203.0.113.2
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile IPSP
+ip route 10.2.2.0 255.255.255.0 tunnel0
+ip route 203.0.113.0 255.255.255.252 198.51.100.1
+```
+
+### Method B — Crypto map (second tunnel pair, for comparison)
+
+```
+crypto map CMAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set TS
+ match address 100
+access-list 100 permit ip 10.1.1.0 0.0.0.255 10.2.2.0 0.0.0.255
+interface gi0/0
+ crypto map CMAP
+```
+
+### NAT on R-INET (for the NAT-T test)
+
+```
+interface gi0/0
+ ip nat inside
+interface gi0/1
+ ip nat outside
+access-list 10 permit any
+ip nat inside source list 10 interface gi0/1 overload
+```
+(Adjust inside/outside to match which interfaces carry the VPN peers.)
+
+## Break/fix drills
+
+- Change one side's proposal to `aes-cbc-128` → SA fails; read `show crypto ikev2 sa detail` and debug
+- Change one PSK → notify/verify failure; fix
+- Remove `tunnel protection` → traffic crosses in cleartext GRE; spot it in Wireshark
+
+## Stretch goals
+
+- Rebuild with **certificate** authentication instead of PSK (ties to your PKI knowledge)
+- IKEv1 vs IKEv2 side-by-side config comparison sheet
+
+## Evidence to keep
+
+`configs/` · `captures/` (IKEv2 SA_INIT/AUTH exchange, ESP capture, NAT-T capture) · `notes.md` (VTI vs crypto map comparison table: ACL management, multicast support, troubleshooting)
