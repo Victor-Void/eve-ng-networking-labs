@@ -1,0 +1,4 @@
+# lab evidence kept locally (binary/large)
+captures/
+*.pcap
+*.pcapng
