@@ -64,16 +64,67 @@ Loopbacks: R-BR1 Lo0 10.1.1.1/24 (area 1) · R-BR2 Lo0 10.2.2.1/24 (area 2)
 - [ ] Link-failure reconvergence timed; re-timed after `hello 3 / dead 9` tuning
 - [ ] Wireshark: adjacency capture mapping packets to each OSPF state
 
-## Build & configure
+## Step-by-step procedure
 
-### R-HQ (area 0, router-on-a-stick)
+### Step 1 — Create the lab
+
+1. EVE web UI → **Add a new lab** → Name `R1-OSPF-WAN` → Save → open it.
+
+### Step 2 — Add the nodes (**Object → Node**)
+
+| Node | Template | RAM |
+|---|---|---|
+| WAN | Cisco IOSv | 512 MB |
+| R-HQ | Cisco IOSv | 512 MB |
+| R-BR1 | Cisco IOSv | 512 MB |
+| R-BR2 | Cisco IOSv | 512 MB |
+| SW-HQ | Cisco IOSvL2 | 768 MB |
+
+### Step 3 — Cable
+
+Exactly the 4 links in the cabling list (WAN↔R-HQ, WAN↔R-BR1, WAN↔R-BR2, R-HQ Gi0/1↔SW-HQ Gi0/0).
+
+### Step 4 — Start and console in
+
+Select all → **Start**. Double-click each node for its console. Save configs with `write memory` as you go.
+
+### Step 5 — Configure WAN (the ABR)
 
 ```
+enable
+configure terminal
+hostname WAN
+interface gi0/0
+ ip address 10.0.0.2 255.255.255.252
+ ip ospf 1 area 0
+interface gi0/1
+ ip address 10.0.0.5 255.255.255.252
+ ip ospf 1 area 1
+interface gi0/2
+ ip address 10.0.0.9 255.255.255.252
+ ip ospf 1 area 2
+router ospf 1
+ router-id 1.1.1.1
+end
+write memory
+```
+
+### Step 6 — Configure R-HQ — but first, start the adjacency capture
+
+1. **Before** configuring R-HQ: right-click the WAN↔R-HQ link → **Start capture**. You are about to record a full OSPF adjacency forming.
+2. R-HQ console:
+
+```
+enable
+configure terminal
+hostname R-HQ
 interface gi0/0
  ip address 10.0.0.1 255.255.255.252
  ip ospf 1 area 0
  ip ospf authentication message-digest
  ip ospf message-digest-key 1 md5 OSPFKEY1
+interface gi0/1
+ no shutdown
 interface gi0/1.10
  encapsulation dot1Q 10
  ip address 10.10.10.1 255.255.255.0
@@ -91,29 +142,19 @@ router ospf 1
  passive-interface gi0/1.10
  passive-interface gi0/1.20
  passive-interface gi0/1.30
+end
+write memory
 ```
 
-### WAN (the ABR)
+✅ **Checkpoint:** on WAN `show ip ospf neighbor` → R-HQ in FULL. Open the capture: map packets to Down → Init → 2Way → ExStart → Exchange → Loading → Full (DBD exchange, LSR/LSU, hellos after).
 
-```
-interface gi0/0
- ip address 10.0.0.2 255.255.255.252
- ip ospf 1 area 0
-interface gi0/1
- ip address 10.0.0.5 255.255.255.252
- ip ospf 1 area 1
-interface gi0/2
- ip address 10.0.0.9 255.255.255.252
- ip ospf 1 area 2
-router ospf 1
- router-id 1.1.1.1
- area 1 range 10.1.0.0 255.255.0.0
- area 2 range 10.2.0.0 255.255.0.0
-```
+### Step 7 — Configure the branches
 
-### R-BR1 (area 1) — mirror for R-BR2 (area 2, router-id 5.5.5.5)
-
+R-BR1:
 ```
+enable
+configure terminal
+hostname R-BR1
 interface loopback0
  ip address 10.1.1.1 255.255.255.0
  ip ospf 1 area 1
@@ -123,11 +164,23 @@ interface gi0/0
 router ospf 1
  router-id 4.4.4.4
  passive-interface loopback0
+end
+write memory
 ```
 
-### SW-HQ (L2 switch with SVIs as simulated hosts)
+R-BR2 — same pattern with: hostname `R-BR2`, router-id `5.5.5.5`, Lo0 `10.2.2.1/24` in **area 2**, Gi0/0 `10.0.0.10/30` in **area 2**.
+
+✅ **Checkpoint:** WAN `show ip ospf neighbor` → 3 neighbors FULL, correct areas.
+
+### Step 8 — Configure SW-HQ (simulated hosts)
 
 ```
+enable
+configure terminal
+hostname SW-HQ
+interface gi0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
 interface vlan 10
  ip address 10.10.10.10 255.255.255.0
  ip ospf 1 area 0
@@ -137,13 +190,24 @@ interface vlan 20
 interface vlan 30
  ip address 10.30.30.10 255.255.255.0
  ip ospf 1 area 0
-interface gi0/0
- switchport trunk encapsulation dot1q
- switchport mode trunk
 ip routing
 router ospf 1
  router-id 6.6.6.6
+end
+write memory
 ```
+
+### Step 9 — Verify the routing design
+
+1. WAN: `show ip ospf database` — identify LSA types 1 and 3 per area (and router LSAs).
+2. R-BR1: `show ip route ospf` — the other branch appears as **one** inter-area route `10.2.0.0/16` (thanks to `area range`). Remove the range on WAN and count the difference.
+3. End-to-end: from SW-HQ `ping 10.1.1.1` and `ping 10.2.2.1`; from R-BR1 `ping 10.30.30.10`.
+
+### Step 10 — Failure test + tuning
+
+1. From R-BR1: `ping 10.2.2.1` (leave running). WAN: `interface gi0/1` → `shutdown` → watch route removal, count lost pings, `no shutdown`.
+2. Speed it up on both ends of the WAN↔R-BR1 link: `ip ospf hello-interval 3` + `ip ospf dead-interval 9` → repeat the failure test and compare timings.
+3. Auth drill: on R-BR1 change the key to `WRONGKEY` → adjacency drops (WAN side uses MD5) → restore.
 
 ## Break/fix drills
 
