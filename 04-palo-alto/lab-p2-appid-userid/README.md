@@ -1,0 +1,94 @@
+# Lab P2 — App-ID, User-ID & SSL Decryption
+
+| | |
+|---|---|
+| Track | 04 · Palo Alto |
+| RAM | ~11 GB (P1 topology + Samba-AD node) |
+| Prereqs | Lab P1 fully working |
+| Optional | Windows Server 2022 eval (in VMware, not EVE) instead of Samba |
+
+## Goal
+
+Make the firewall identity- and application-aware: enforce policy per **application** (block a sub-app while allowing the parent), per **user/group** (Active Directory integration via User-ID), and gain visibility into TLS with **forward proxy decryption**.
+
+## What it simulates
+
+A real enterprise edge: marketing can watch videos but can't upload, only IT may SSH to servers, and the security team can inspect encrypted traffic without breaking it. These are the three pillars that make a firewall "next-gen".
+
+## Technologies utilized
+
+- App-ID: app browser, app-dependency chain, sub-app blocking, custom application signatures
+- User-ID: AD/LDAP server profile, group mapping, IP-user mapping, user-based security rules
+- Samba AD DC (free) as the directory — or Windows Server eval
+- SSL forward proxy: forward-trust CA generation, decryption policy, client CA trust
+- Wireshark before/after decryption — what App-ID and Threat Prevention actually see
+
+## Topology (addition to Lab P1)
+
+```
+   trust zone addition:
+   CLI ── [DC] Ubuntu 22.04, Samba AD DC
+           10.10.10.5/24, CORP.LAB
+```
+
+All P1 cabling unchanged. The DC node joins the trust-side network.
+
+## Desired results
+
+- [ ] Sub-app blocked: parent app allowed (e.g. youtube OK) but its posting/uploading sub-app denied — proven in traffic logs
+- [ ] Custom application created (simple TCP signature) and matched on live traffic — visible in ACC and logs
+- [ ] User-ID: `show user ip-user-mapping all` shows CLI's user after login; group mapping pulls `CORP\IT` from the DC
+- [ ] User-based rule enforced: only the mapped group reaches the restricted target; other users denied with the rule name in the log
+- [ ] Decryption: browser certs on CLI now issued by your forward-trust CA; decryption logs show decrypted sessions
+- [ ] Wireshark proof: TLS payload readable with decryption enabled, unreadable without
+
+## Build & configure
+
+### 1. App-ID
+
+- Policies → edit rules with the **App browser**; inspect dependencies via CLI: `show app name youtube`
+- Add a deny rule above the allow rule blocking a sub-app (e.g. `youtube-posting`); commit; test from CLI
+- Create a **custom application** (Objects → Applications) with a simple TCP signature on a port you choose; generate matching traffic; confirm match in logs
+
+### 2. User-ID with Samba AD (free path)
+
+On the DC node (Ubuntu):
+
+```bash
+sudo apt install -y samba
+sudo samba-tool domain provision --realm=CORP.LAB --domain CORP --server-role=dc
+sudo samba-tool user create alice Passw0rd! --given-name=Alice
+sudo samba-tool group add IT && sudo samba-tool group addmembers IT alice
+```
+
+On the PAN (GUI):
+
+- Device → User Identification → **Server Profile** (Active Directory/LDAP → point at 10.10.10.5, realm CORP.LAB)
+- **Group Mapping** (LDAP): base `dc=corp,dc=lab`
+- Security rule with Source User `CORP\IT` for the restricted target (e.g. server VLAN SSH)
+- Test: `show user ip-user-mapping all`; authenticate from CLI and re-check
+
+*(Alternative: Windows Server 2022 eval as a separate VMware VM on the same LAN — identical PAN steps, real AD.)*
+
+### 3. SSL forward proxy
+
+- Device → Certificate Management → Certificates: generate CA `Lab-Forward-CA` (forward trust type), export it
+- On CLI: drop the CA into `/usr/local/share/ca-certificates/lab.crt` → `sudo update-ca-certificates`
+- Policies → **Decryption**: rule trust→untrust (exclude banking/health URL categories if you add them), action **decrypt**, profile **forward-proxy**
+- Commit → browse HTTPS from CLI → certificate issuer is now `Lab-Forward-CA`
+- Wireshark on the trust side: follow the HTTP stream (readable now) — save the with/without pair
+
+## Break/fix drills
+
+- Try to block `youtube` while a rule allows its dependency app → read the app-dependency warning; explain the chain
+- Wrong LDAP base DN → group mapping empty; read the user-id debug
+- Decryption rule that also catches the PAN's own update traffic → funny failures; scope rules properly
+
+## Stretch goals
+
+- Custom URL categories + block page
+- Data Filtering profile (DLP-style pattern match) on outbound traffic
+
+## Evidence to keep
+
+`configs/` (exported PAN config) · `captures/` (decrypted vs encrypted TLS) · `notes.md` (app-dependency chain, user mapping flow, decryption trust chain)
