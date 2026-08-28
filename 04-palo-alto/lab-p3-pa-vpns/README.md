@@ -112,6 +112,17 @@ sudo openconnect --protocol=gp https://198.51.100.2
 
 - Verify: `show global-protect-gateway current-user`; gateway/portal logs
 
+### Bonus — WireGuard remote-access variant (weave-in from Lab V3)
+
+Stand up a free, non-PAN remote-access path next to GlobalProtect and compare them honestly.
+
+1. Add node **WG-GW** (Linux Ubuntu, 1GB): `ens3` → a new R-EXT Gi0/2 link (public 203.0.114.0/24, WG-GW `.10`, R-EXT `.1`), `ens4` → the trust L2 (`10.10.10.254/24`).
+2. WireGuard server on WG-GW (full config from Lab V3): listen `51820`, tunnel `10.99.0.1/24`, `sysctl net.ipv4.ip_forward=1`.
+3. Client on **CLI**: peer `Endpoint = 203.0.114.10:51820`, `AllowedIPs = 10.10.10.0/24` (split tunnel).
+4. Test: `wg show`, then `ping 10.10.10.1` from CLI — traffic enters the trust segment via WG-GW.
+5. Document the design trade-off: this path **bypasses PA policy** (no App-ID/threat inspection on WG traffic) — a real decision point in enterprises.
+6. Comparison notes: GP agent + auth profiles + HIP checks vs WG native kernel + keypairs; split-tunnel control; handshake visibility (openconnect TLS vs silent UDP); config effort; per-user identity.
+
 ## Break/fix drills
 
 - Change the DH group on one side only → IKE fails; find the reason in both logs
