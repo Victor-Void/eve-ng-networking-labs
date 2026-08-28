@@ -28,15 +28,29 @@ An enterprise HQ campus — users, voice and servers segmented into VLANs, dual 
 ## Topology
 
 ```
-        [CORE1]═══ Po1 (LACP, Gi0/0+Gi0/1) ═══[CORE2]
-           │   ╲                          ╱   │
-           │     ╲    cross-links      ╱     │
-         trunk       ╲ (see cabling) ╱     trunk
-           │           ╲            ╱        │
-        [ACC1]            ╳                 [ACC2]
-           │            (crossing only —      │
-          ···            no ACC1↔ACC2 link)  ···
-        [PC1]                        (spare → KALI in Lab S2)
+        Po1 · LACP trunk · CORE1 Gi0/0+Gi0/1 ↔ CORE2 Gi0/0+Gi0/1
+┌──────────────┐                              ┌──────────────┐
+│    CORE1     │══════════════════════════════│    CORE2     │
+└─┬──────────┬─┘                              └─┬──────────┬─┘
+Gi0/3        Gi0/2                            Gi0/2        Gi0/3
+  │            │                              │            │
+  │            └─────────────┐    ┌───────────┘            │
+  │                          │    │                        │
+  │                     ┌────┴────┴────┐                   │
+  │                     │     ACC1     │                   │
+  │                     └─┬──────────┬─┘                   │
+  │                  Gi0/2│          │Gi0/3                │
+  │                       │          │                     │
+  │                   ┌───┴───┐  ┌───┴────┐                │
+  │                   │  PC1  │  │  KALI  │                │
+  │                   └───────┘  └────────┘                │
+  │                (KALI joins in Lab S2)                  │
+  │                                                        │
+  └─────────────────────┐                  ┌────────────────┘
+                        │                  │
+                   ┌────┴──────────────────┴────┐
+                   │            ACC2            │
+                   └────────────────────────────┘
 ```
 
 **Cabling (match exactly):**
@@ -61,12 +75,36 @@ ACC1  Gi0/3          ··  KALI (Lab S2 only)    access vlan 10 (10.10.10.66/24)
 - [ ] HSRP: CORE1 active / CORE2 standby on all three SVIs (`show standby brief`)
 - [ ] OSPF neighbors FULL between the cores; PC1 reaches all SVIs
 - [ ] Failure test: continuous ping from PC1 survives CORE1 Gi0/2 shutdown (track fires → CORE2 active); preemption returns CORE1 after recovery
-- [ ] MST conversion (Phase 4) keeps full connectivity
+- [ ] MST conversion keeps full connectivity
 - [ ] PC1 receives a DHCP lease from CORE1
 
-## Build & configure
+## Step-by-step procedure
 
-### Phase 1 — VLANs, trunks, EtherChannel (all 4 switches, adjust ports)
+### Step 1 — Create the lab
+
+1. EVE web UI (`http://<EVE-IP>`) → **Add a new lab** (folder icon) → Name `S1-Campus` → Save.
+2. Double-click the lab to open the topology canvas.
+
+### Step 2 — Add the nodes (**Object → Node**, one at a time)
+
+| Node | Template | RAM | Notes |
+|---|---|---|---|
+| CORE1 | Cisco IOSvL2 | 768 MB | 4 interfaces (default) |
+| CORE2 | Cisco IOSvL2 | 768 MB | |
+| ACC1 | Cisco IOSvL2 | 768 MB | |
+| ACC2 | Cisco IOSvL2 | 768 MB | |
+| PC1 | Linux (ubuntu) | 1024 MB | boot with the ISO the first time if not installed yet |
+
+### Step 3 — Cable
+
+Use the **Connect node** tool; make exactly the 6 links in the **Cabling** list (2× core-core, 2× CORE1→ACCs, 2× CORE2→ACCs, PC1 to ACC1 Gi0/2).
+
+### Step 4 — Start and console in
+
+1. Select all nodes → **Start**. IOSvL2 takes ~1–2 min each.
+2. Double-click each node → PuTTY telnet console. Keep one window per node open.
+
+### Step 5 — Configure CORE1 (L2)
 
 ```
 enable
@@ -82,7 +120,6 @@ vlan 30
 vlan 99
  name MGMT
 exit
-! Core-core EtherChannel (LACP)
 interface range gi0/0 - 1
  description Po1 TO-CORE2
  switchport trunk encapsulation dot1q
@@ -94,39 +131,81 @@ interface port-channel 1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20,30,99
-! Downlinks to access switches
 interface gi0/2
  description TO-ACC1
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20,30,99
  switchport nonegotiate
+interface gi0/3
+ description TO-ACC2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+ switchport nonegotiate
+end
+write memory
 ```
 
-Verify: `show etherchannel summary` (`SU/P`), `show interfaces trunk`.
+### Step 6 — Configure CORE2 (L2)
 
-### Phase 2 — STP: root placement + edge protection
+Same as Step 5 with: `hostname CORE2`, descriptions `Po1 TO-CORE1` / `TO-ACC1` / `TO-ACC2`.
+
+✅ **Checkpoint (on CORE1):** `show etherchannel summary` → Po1 flags `SU/P`; `show interfaces trunk` lists Po1, Gi0/2, Gi0/3 carrying 10,20,30,99.
+
+### Step 7 — Configure ACC1 and ACC2 (L2)
+
+ACC1:
 
 ```
-! CORE1
-spanning-tree mode rapid-pvst
-spanning-tree vlan 10,20,30 root primary
-! CORE2
-spanning-tree mode rapid-pvst
-spanning-tree vlan 10,20,30 root secondary
-! ACC1 & ACC2 — edge ports
+enable
+configure terminal
+hostname ACC1
+vtp mode transparent
+vlan 10,20,30,99
+exit
+interface range gi0/0 - 1
+ description UPLINKS
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+ switchport nonegotiate
 interface range gi0/2 - 3
+ description HOSTS
+ switchport mode access
+ switchport access vlan 10
  spanning-tree portfast
  spanning-tree bpduguard enable
+end
+write memory
 ```
 
-**Wireshark:** capture a trunk link — find BPDUs, identify root ID, costs, flags (proposal/agreement).
-**Failure test:** `ping 10.10.10.3 -t` from PC1, shut CORE1 Gi0/2, count lost pings, restore.
+ACC2 — identical, but `hostname ACC2` (access ports stay spare; Kali joins ACC1 Gi0/3 in Lab S2).
 
-### Phase 3 — L3 gateway: SVIs + HSRP + OSPF
+✅ **Checkpoint (ACC1):** `show interfaces trunk` shows both uplinks; `show spanning-tree` root port faces CORE1.
 
+### Step 8 — STP root placement
+
+CORE1:
 ```
-! CORE1
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30 root primary
+```
+CORE2:
+```
+configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30 root secondary
+```
+
+✅ **Checkpoint:** `show spanning-tree` on CORE1 → "This bridge is the root" for VLANs 10/20/30. Capture a trunk link in Wireshark and find the BPDU root ID.
+
+### Step 9 — L3: SVIs + HSRP + OSPF
+
+CORE1:
+```
+configure terminal
 ip routing
 track 1 interface gi0/2 line-protocol
 interface vlan 10
@@ -150,13 +229,44 @@ interface vlan 30
  standby 30 preempt
 router ospf 1
  router-id 1.1.1.1
+end
+write memory
 ```
 
+CORE2:
 ```
-! CORE2 — same SVIs with .3 addresses, priority 100, router-id 2.2.2.2
+configure terminal
+ip routing
+track 1 interface gi0/2 line-protocol
+interface vlan 10
+ ip address 10.10.10.3 255.255.255.0
+ ip ospf 1 area 0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 100
+ standby 10 preempt
+interface vlan 20
+ ip address 10.10.20.3 255.255.255.0
+ ip ospf 1 area 0
+ standby 20 ip 10.10.20.1
+ standby 20 priority 100
+ standby 20 preempt
+interface vlan 30
+ ip address 10.10.30.3 255.255.255.0
+ ip ospf 1 area 0
+ standby 30 ip 10.10.30.1
+ standby 30 priority 100
+ standby 30 preempt
+router ospf 1
+ router-id 2.2.2.2
+end
+write memory
 ```
 
-PC1 (Ubuntu) static IP — `/etc/netplan/01.yaml` then `sudo netplan apply`:
+✅ **Checkpoint:** `show standby brief` on both cores (CORE1 Active, CORE2 Standby on all three groups); `show ip ospf neighbor` → other core in FULL.
+
+### Step 10 — PC1 addressing + DHCP service
+
+PC1 (Ubuntu) — `/etc/netplan/01.yaml`, then `sudo netplan apply`:
 
 ```yaml
 network:
@@ -167,9 +277,32 @@ network:
       routes: [{to: default, via: 10.10.10.1}]
 ```
 
-### Phase 4 — MST variant (after rapid-pvst works)
+CORE1 (DHCP — also needed by Lab S2):
 
 ```
+configure terminal
+ip dhcp excluded-address 10.10.10.1 10.10.10.9
+ip dhcp pool VLAN10
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 1.1.1.1
+end
+```
+
+✅ **Checkpoint:** from PC1 `ping 10.10.10.1`, `ping 10.10.20.1`, `ping 10.10.30.1` — inter-VLAN routing works through the HSRP VIP.
+
+### Step 11 — Failure tests
+
+1. From PC1: `ping 10.10.10.3` (leave running).
+2. CORE1: `interface gi0/2` → `shutdown` → HSRP track fires, CORE2 becomes Active; count lost pings.
+3. CORE1: `no shutdown` → preemption returns CORE1 to Active.
+4. Wireshark on a trunk during both transitions — capture the HSRP hellos changing state.
+
+### Step 12 — MST conversion (after rapid-pvst works)
+
+All four switches:
+```
+configure terminal
 spanning-tree mode mst
 spanning-tree mst configuration
  name CAMPUS
@@ -177,22 +310,11 @@ spanning-tree mst configuration
  instance 1 vlan 10,20
  instance 2 vlan 30
 exit
-! CORE1
-spanning-tree mst 1 root primary
-spanning-tree mst 2 root secondary
-! CORE2 — the reverse
 ```
+CORE1: `spanning-tree mst 1 root primary` + `spanning-tree mst 2 root secondary`
+CORE2: the reverse.
 
-### Phase 5 — DHCP server (needed for Lab S2 rogue-DHCP test)
-
-```
-! CORE1
-ip dhcp excluded-address 10.10.10.1 10.10.10.9
-ip dhcp pool VLAN10
- network 10.10.10.0 255.255.255.0
- default-router 10.10.10.1
- dns-server 1.1.1.1
-```
+✅ **Checkpoint:** re-run the Step 10 pings and Step 11 failover — everything still works.
 
 ## Break/fix drills
 
