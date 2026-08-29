@@ -101,12 +101,10 @@ sudo systemctl restart isc-dhcp-server
 configure terminal
 ip dhcp snooping
 ip dhcp snooping vlan 10
-! ACC1/ACC2 uplinks:
+! ACC1/ACC2 — uplinks to the cores:
 interface range gi0/0 - 1
  ip dhcp snooping trust
-! CORE1/CORE2 uplinks (gi0/2-3) and Po1:
-interface range gi0/0 - 1
- ip dhcp snooping trust
+! CORE1/CORE2 — the Po1 bundle and the downlinks to the ACCs:
 interface po1
  ip dhcp snooping trust
 interface range gi0/2 - 3
