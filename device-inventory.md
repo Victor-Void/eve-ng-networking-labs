@@ -64,35 +64,40 @@ Extract into `/opt/unetlab/addons/qemu/vios-adventerprisek9-m-15.9/`, rename inn
 addons/  →  qemu/  →  Cisco vIOS/  →  viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz   (85.64 MB)
 ```
 Extract into `/opt/unetlab/addons/qemu/viosl2-adventerprisek9-m-15.2/`, rename → `virtioa.qcow2`, `fixpermissions`.
-*(Also available as ready folders in `qemu/`: `viosl2-15.2.4.55e`, `viosl2-adventerprisek9-m-15.2.4055`, `viosl2-adventerpriseK9-M_152_May_2018`.)*
 
-### 3. Palo Alto PA-VM
+### 3. Palo Alto PA-VM — **ready-made qemu image (preferred)**
 ```
-OVA/  →  vm-series-trial-esxi/  →  PA-VM-ESX-10.2.5.vm_eval.ova   (3.86 GB)
+addons/  →  qemu/  →  Palo Alto/  →  paloalto-11.2.5.tgz   (6.17 GB · PAN-OS 11.2.5)
 ```
-`tar -xf` the OVA, `qemu-img convert` the `.vmdk` → qcow2 into `/opt/unetlab/addons/qemu/pavm-10.2.5/virtioa.qcow2`, `fixpermissions`.
-*(Same folder also has `START UP _ FAQ for_ VM-Series 30-Day Trial 2023-04-04 - Copy.pdf` — the eval activation guide.)*
+Extract into `/opt/unetlab/addons/qemu/pavm-11.2.5/`, rename inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
+*(Alternative: `OVA/vm-series-trial-esxi/PA-VM-ESX-10.2.5.vm_eval.ova` — needs vmdk→qcow2 conversion. Warning: the folders `paloalto-10.2.5` and `paloalto-11.0.0` are **empty** — don't use them. Same folder also has `panorama-10.2.3.tgz` if you ever want Panorama.)*
 
-### 4. Ubuntu Server 22.04 — NOT on LabHub
-[ubuntu.com/download/server ↗](https://ubuntu.com/download/server) → `ubuntu-22.04.x-live-server-amd64.iso` (~2.5 GB).
-Install into `linux-ubuntu-22.04` qcow2 (platform guide §5).
-*(LabHub fallback only: `VMDK/ubuntu-20.04-vmdk.7z` 2.11 GB — convert with qemu-img if you want 20.04.)*
+### 4. Ubuntu Server 22.04 — **ready-made cloud image**
+```
+addons/  →  qemu/  →  ubuntu-22-04-20221028/  →  jammy-server-cloudimg-amd64.img   (634 MB)
+```
+Keep the folder name `ubuntu-22-04-20221028` (it also contains `ubuntu-22-04-20221028.yaml` — EVE-NG reads the yaml for cloud-init Linux nodes). You now have Ubuntu covered — **no ISO install needed**.
+*(Alternative: [ubuntu.com/download/server ↗](https://ubuntu.com/download/server) ISO if you prefer a manual install.)*
 
-### 5. Kali Linux — NOT on LabHub
-[kali.org/get-kali ↗](https://www.kali.org/get-kali/) → `kali-linux-2026.x-installer-amd64.iso` (~4 GB).
-Install into `linux-kali` qcow2, or clone the Ubuntu one.
+### 5. Kali Linux — **ready-made qemu image**
+```
+addons/  →  qemu/  →  kali/  →  kali-2020-epiol/  →  virtioa.qcow2   (4.74 GB)
+```
+Rename/place as `/opt/unetlab/addons/qemu/linux-kali/virtioa.qcow2`. A bit dated (2020) but all lab tools are present.
+*(Alternative: `addons/qemu/Linux/linux-kali-large-2019.3.tgz`, or a fresh ISO from [kali.org ↗](https://www.kali.org/get-kali/).)*
 
 ### 6. Splunk — NOT on LabHub
-[splunk.com/en_us/download.html ↗](https://www.splunk.com/en_us/download.html) → `splunk-9.x.x-<hash>-linux-amd64.tgz` (~500 MB).
-Install on the `linux-splunk` Ubuntu clone.
+[splunk.com/en_us/download.html ↗](https://www.splunk.com/en_us/download.html) → `splunk-9.x.x-<hash>-linux-amd64.tgz` (~500 MB). Install on the Ubuntu node.
 
-### 7. Cisco IOL — optional lighter alternative (lives in `addons/iol/bin/`)
-- `iol-xe-17-12-01` (dir) / `ioll2-xe-17-12-01` (dir) — IOL L3/L2 images
-- `.iourc` (37 bytes) + `CiscoIOUKeygen.py` — license setup
-- `i86bi_linux-adventerprisek9-ms.154-1.T_AntiGNS3.bin` — classic L3 IOL
+### 7. Extras worth grabbing (from `addons/qemu/Linux/`)
+- `linux-metasploitable-2.0.0.tgz` — Metasploitable 2, a deliberately vulnerable VM for the attack labs
+- `linux-debian-10.3.0.tgz`, `linux-ubuntu-18.04-server`, `linux-ubuntu-mate-20.04` — extra Linux nodes
 
-### 8. Dynamips — optional legacy alternative (`addons/dynamips/`)
-Pick one: `c7200-adventerprisek9-mz.152-4.S6.image` (89.01 MB) or `c7200-[2]-adventerprisek9-mz.152-4.M7.image` (122.52 MB).
+### 8. Cisco IOL — optional lighter alternative (`addons/iol/bin/`)
+`iol-xe-17-12-01` / `ioll2-xe-17-12-01` (dirs) · `.iourc` + `CiscoIOUKeygen.py` · `i86bi_linux-adventerprisek9-ms.154-1.T_AntiGNS3.bin`
 
-### 9. EVE-NG naming cheat sheet
-`Guides/  →  QEMU image naming/  →  README.md` (29.57 KB) — the official QEMU image-naming reference.
+### 9. Dynamips — optional legacy alternative (`addons/dynamips/`)
+`c7200-adventerprisek9-mz.152-4.S6.image` (89 MB) or `c7200-[2]-adventerprisek9-mz.152-4.M7.image` (122 MB)
+
+### 10. EVE-NG naming cheat sheet
+`Guides/  →  QEMU image naming/  →  README.md` (29.57 KB)
