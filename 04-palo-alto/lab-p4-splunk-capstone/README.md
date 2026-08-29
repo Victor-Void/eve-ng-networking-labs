@@ -27,14 +27,27 @@ A small SOC pipeline: network devices forward logs to a central SIEM, an analyst
 ## Topology
 
 ```
-   [PA-VM]────e1/1────[R-EXT]
-      │ e1/2
-   [CLI]          [SPLUNK] (Ubuntu, 4GB)
-                    ▲  ▲
-     syslog UDP/514─┘  └─── syslog from Cisco (logging host)
+        "untrust" L2 · 198.51.100.0/24 (enlarged from P1's /30)
+   ┌────────┐ e1/1         Gi0/0 ┌────────┐
+   │ PA-VM  ├────────────────────┤ R-EXT  │
+   └───┬────┘  .2               .1 └────────┘
+   e1/2 │
+   ┌────┴────┐
+   │   CLI   │  trust 10.10.10.50/24
+   └─────────┘
+                          ┌──────────────┐
+                          │    SPLUNK    │  Ubuntu 4GB
+                          │ ens3 .10/24  │ ← on the untrust L2 — reachable
+                          │ ens4 → pnet0 │    by both PA and R-EXT
+                          └──────────────┘    LAN IP for GUI + apt
+
+   syslog flows:  PA → 198.51.100.10:514 (via e1/1)
+                  R-EXT → `logging host 198.51.100.10`
 ```
 
-Reuse the P1 topology; add the SPLUNK node. For package downloads, attach SPLUNK's second NIC to **Cloud pnet0** (or WinSCP the tarball in).
+Reuse the P1 topology; enlarge the PA↔R-EXT link from /30 to **198.51.100.0/24** (PA e1/1 → 198.51.100.2/24, R-EXT Gi0/0 → 198.51.100.1/24) and add the SPLUNK node:
+- `ens3` → the untrust L2 segment (`198.51.100.10/24`, gw `198.51.100.2`) — this is where it receives syslog from both PA and R-EXT
+- `ens4` → **Cloud pnet0** (a LAN IP, e.g. `192.168.1.91`) — for `apt` downloads and for the Splunk web GUI from your Windows host (or WinSCP the tarball in if pnet0 is unavailable)
 
 ## Desired results
 
@@ -54,7 +67,21 @@ sudo tar -xzf /tmp/splunk.tgz -C /opt
 sudo /opt/splunk/bin/splunk start --accept-license --answer-yes    # set admin creds
 ```
 
-- Splunk web: `http://<splunk-ip>:8000`
+Static IPs (netplan) before starting Splunk — `ens3` for syslog, `ens4` for management:
+```yaml
+# /etc/netplan/01.yaml  →  sudo netplan apply
+network:
+  version: 2
+  ethernets:
+    ens3:
+      addresses: [198.51.100.10/24]
+      routes: [{to: default, via: 198.51.100.2}]
+    ens4:
+      addresses: [192.168.1.91/24]
+      routes: [{to: 192.168.1.0/24, via: 192.168.1.1}]
+```
+
+- Splunk web (from Windows): `http://192.168.1.91:8000`
 - Apps → Browse more apps → install **Palo Alto Networks Add-On for Splunk**
 
 ### Syslog receiver (rsyslog writes files, Splunk watches)
@@ -82,13 +109,14 @@ Splunk: Settings → Add Data → Files & Directories → monitor `/var/log/netw
 ### Cisco side
 
 ```
-logging host <splunk-ip>
+logging host 198.51.100.10
 logging trap informational
 ```
+(R-EXT reaches SPLUNK directly on the untrust L2 — same subnet, no routing needed.)
 
 ### PAN side (GUI)
 
-- Device → Server Profiles → **Syslog**: SPLUNK, UDP/514, facility LOG_LOCAL0
+- Device → Server Profiles → **Syslog**: SPLUNK, server `198.51.100.10`, UDP/514, facility LOG_LOCAL0 (PA sends from the dataplane over e1/1 — verify the server IP is routable from the untrust zone)
 - Device → Log Settings → System / Configuration → send via that profile
 - Objects → **Log Forwarding**: profile `to-splunk` (traffic + threat, all log types) → attach to your security rules
 
