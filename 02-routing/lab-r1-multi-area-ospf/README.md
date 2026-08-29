@@ -100,9 +100,13 @@ interface gi0/0
 interface gi0/1
  ip address 10.0.0.5 255.255.255.252
  ip ospf 1 area 1
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OSPFKEY1
 interface gi0/2
  ip address 10.0.0.9 255.255.255.252
  ip ospf 1 area 2
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OSPFKEY1
 router ospf 1
  router-id 1.1.1.1
 end
@@ -161,6 +165,8 @@ interface loopback0
 interface gi0/0
  ip address 10.0.0.6 255.255.255.252
  ip ospf 1 area 1
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OSPFKEY1
 router ospf 1
  router-id 4.4.4.4
  passive-interface loopback0
@@ -168,7 +174,7 @@ end
 write memory
 ```
 
-R-BR2 — same pattern with: hostname `R-BR2`, router-id `5.5.5.5`, Lo0 `10.2.2.1/24` in **area 2**, Gi0/0 `10.0.0.10/30` in **area 2**.
+R-BR2 — same pattern with: hostname `R-BR2`, router-id `5.5.5.5`, Lo0 `10.2.2.1/24` in **area 2**, Gi0/0 `10.0.0.10/30` in **area 2** — including the same two MD5 auth lines on Gi0/0.
 
 ✅ **Checkpoint:** WAN `show ip ospf neighbor` → 3 neighbors FULL, correct areas.
 
