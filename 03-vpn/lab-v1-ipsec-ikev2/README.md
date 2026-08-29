@@ -88,7 +88,16 @@ ip route 10.2.2.0 255.255.255.0 tunnel0
 ip route 203.0.113.0 255.255.255.252 198.51.100.1
 ```
 
-### Method B — Crypto map (second tunnel pair, for comparison)
+### Method B — Crypto map (comparison)
+
+> **Before Method B, tear down Method A** or both will fight over the same traffic (the VTI's tunnel route and the crypto-map ACL both match LAN-to-LAN):
+> ```
+> no interface tunnel0
+> no ip route 10.2.2.0 255.255.255.0 tunnel0
+> clear crypto sa
+> clear crypto ikev2 sa
+> ```
+> Rebuild Method A afterward if you want to compare them live.
 
 ```
 crypto map CMAP 10 ipsec-isakmp
