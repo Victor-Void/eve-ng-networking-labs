@@ -40,3 +40,22 @@ Loading steps: `00-platform-setup/README.md` § 5. Per-lab RAM and roles: each l
 | A1 | 5 |
 | A2 | 4 |
 | A3 | 5 |
+
+---
+
+## Where to download each image (LabHub)
+
+Source: `https://labhub.eu.org/0:/` — open the folder in a browser and click **Download** on the file
+(download links are session tokens, so they must be fetched from the site UI).
+
+| Image | LabHub path → file | Size | What to do with it |
+|---|---|---|---|
+| Cisco IOSv | `addons/qemu/Cisco vIOS/` → **`vios-adventerprisek9-m.spa.159-3.m9.tgz`** | 54.18 MB | Extract into `/opt/unetlab/addons/qemu/vios-adventerprisek9-m-15.9/`, rename inner `*.qcow2` → `virtioa.qcow2`, `fixpermissions` |
+| Cisco IOSvL2 | `addons/qemu/Cisco vIOS/` → **`viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz`** | 85.64 MB | Extract into `/opt/unetlab/addons/qemu/viosl2-adventerprisek9-m-15.2/`, rename → `virtioa.qcow2`, `fixpermissions` |
+| Palo Alto PA-VM | `OVA/vm-series-trial-esxi/` → **`PA-VM-ESX-10.2.5.vm_eval.ova`** (official 30-day eval) | 3.86 GB | `tar -xf` the OVA, `qemu-img convert` the `.vmdk` → qcow2 into `/opt/unetlab/addons/qemu/pavm-10.2.5/virtioa.qcow2`, `fixpermissions` |
+| Ubuntu Server | **not on LabHub** — download the 22.04 server ISO from ubuntu.com | ~2.5 GB | Install into a `linux-ubuntu-22.04` qcow2 (see platform guide §5) |
+| Kali Linux | **not on LabHub** — download from kali.org | ~4 GB | Install into `linux-kali` qcow2 (or clone the Ubuntu one) |
+| Splunk | **not on LabHub** — download from splunk.com (free dev license) | ~500 MB | Install on the `linux-splunk` Ubuntu clone |
+| Cisco IOL *(lighter alternative to IOSv)* | `addons/iol/bin/` → `iol-xe-17-12-01`, `ioll2-xe-17-12-01`, `.iourc`, `CiscoIOUKeygen.py` | — | Optional; needs the iourc license file |
+| Dynamips *(legacy alternative)* | `addons/dynamips/` → `c7200-adventerprisek9-mz.152-4.S6.image` etc. | 30–120 MB | Optional; older IOS 15.2 images |
+| EVE-NG naming reference | `Guides/QEMU image naming/` → `README.md` | 29.57 KB | The official QEMU image-naming cheat sheet — grab it |
