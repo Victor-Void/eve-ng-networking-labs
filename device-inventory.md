@@ -3,6 +3,12 @@
 Every device model used across the 15 labs — what to download, where to put it in EVE-NG, and which labs need it.
 Loading steps: `00-platform-setup/README.md` § 5. Per-lab RAM and roles: each lab's `## Devices` table.
 
+**All devices run inside EVE-NG** — they are nodes on the EVE-NG VM (which itself runs inside VMware Workstation
+on the 32 GB Windows host). You never boot these images directly on Windows; you load them into EVE-NG's
+`/opt/unetlab/addons/` folders and add them as lab nodes. The only exception is the optional Windows Server
+2022 AD box for Lab P2, which runs as a separate VMware VM on the same LAN (noted below).
+
+
 | # | Model / image | EVE-NG template | Labs | RAM/node | EVE-NG folder → file | License / source |
 |---|---------------|----------------|------|----------|----------------------|------------------|
 | 1 | **Cisco IOSv** | `Cisco IOSv` | A1, A2, A3, P1, P3, P4, R1, R2, R3, V1, V2, V3 | 512 MB | `Cisco IOSv` folder per §5 | see §5 |
