@@ -41,7 +41,7 @@ networking-labs/
 5. Do the **Break/fix** drills (this is where learning sticks)
 6. Save evidence inside the lab folder: `configs/`, `captures/`, `notes.md`
 
-## Suggested order (≈ 12 weeks part-time)
+## Suggested order (≈ 15 weeks part-time)
 
 | Weeks | Lab | Track |
 |---|---|---|
