@@ -6,6 +6,15 @@
 | RAM | ~9 GB (PA-VM 6G + 2× IOSv + Ubuntu) |
 | Prereqs | Lab P1 fully working; IKEv2 concepts from Lab V1 |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| PA-VM | Palo Alto PA-VM | 6144 MB | from P1 |
+| R-EXT, R-CISCO | Cisco IOSv | 512 MB | internet sim / IPsec peer |
+| CLI | Linux (Ubuntu) | 1024 MB | GlobalProtect client (openconnect) |
+| WG-GW (bonus) | Linux (Ubuntu) | 1024 MB | WireGuard variant — 2 NICs |
+
 ## Goal
 
 Build a **multi-vendor site-to-site IPsec tunnel** (Palo Alto ↔ Cisco IOS, IKEv2) and a **GlobalProtect remote-access VPN** with split tunneling and HIP checks — then push both through NAT and break/fix the IKE negotiation.
@@ -26,17 +35,23 @@ A hybrid enterprise: a branch running Cisco gear connects to a Palo-Alto-protect
 ## Topology
 
 ```
-                    ┌───────────┐
-        ┌───────────┤   R-EXT   ├───────────┐
-        │ Gi0/0     └───────────┘     Gi0/1 │
-  e1/1  │                                   │ Gi0/0
-  ┌─────┴─────┐                       ┌─────┴──────┐
-  │   PA-VM   │                       │  R-CISCO   │
-  └─────┬─────┘                       └─────┬──────┘
-  e1/2  │                                   │
-  ┌─────┴─────┐                    (Lo0 10.200.200.1/24 — its "LAN")
-  │    CLI    │ ← GlobalProtect client (openconnect)
-  └───────────┘
+            ┌────────────┐
+    ┌───────┤   R-EXT    ├──────┘
+    │       │   (IOSv)   │      │
+    │       └────────────┘      │
+    │ e1/1 untrust              │ Gi0/0
+    │                           │
+┌───┴──────┐                ┌───┴────────┐
+│  PA-VM   │                │  R-CISCO   │
+│ (PA-VM)  │                │   (IOSv)   │
+└─────┬────┘                └────────────┘
+      │                     Lo0 10.200.200.1/24 (its LAN)
+      │ e1/2 · trust · 10.10.10.0/24
+      │
+ ┌────┴─────┐
+ │   CLI    │
+ │GP client │
+ └──────────┘
 ```
 
 **Cabling / addressing:**

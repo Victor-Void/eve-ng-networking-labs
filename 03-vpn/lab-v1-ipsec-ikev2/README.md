@@ -6,6 +6,12 @@
 | RAM | ~1.5 GB (3× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| R-A, R-B, R-INET | Cisco IOSv | 512 MB | branches + internet sim |
+
 ## Goal
 
 Build the same branch-to-branch IPsec VPN twice: once with a classic **crypto map + interesting-traffic ACL**, once with a modern **VTI (tunnel interface)**. Verify SAs, watch IKEv2 negotiation and ESP on the wire, break the tunnel on purpose (proposal mismatch, wrong PSK, NAT between peers), and observe NAT-T.
@@ -26,10 +32,14 @@ Two branch offices connected over an ISP: encrypted LAN-to-LAN traffic across un
 ## Topology
 
 ```
-   ┌──────┐                ┌────────┐                ┌──────┐
-   │ R-A  ├────────────────┤ R-INET ├────────────────┤  R-B │
-   └──────┘  198.51.100.0/30 └────────┘ 203.0.113.0/30 └──────┘
-   Lo0 10.1.1.1/24 (LAN A)              Lo0 10.2.2.1/24 (LAN B)
+┌────────┐       ┌──────────┐       ┌────────┐
+│  R-A   ├───────┤  R-INET  ├───────┤  R-B   │
+│ (IOSv) │       │  (IOSv)  │       │ (IOSv) │
+└────────┘       └──────────┘       └────────┘
+         198.51.100.0/30    203.0.113.0/30
+Lo0 10.1.1.1/24 (LAN A)             Lo0 10.2.2.1/24 (LAN B)
+
+Overlay: R-A Tu0 172.16.12.1 ⇄ R-B Tu0 172.16.12.2
 ```
 
 **Cabling / addressing:**

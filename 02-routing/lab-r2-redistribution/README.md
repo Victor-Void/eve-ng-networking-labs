@@ -6,6 +6,12 @@
 | RAM | ~2 GB (4× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| R-E1, R-E2, R-O1, R-O2 | Cisco IOSv | 512 MB | EIGRP/OSPF domains, two boundaries |
+
 ## Goal
 
 Run EIGRP and OSPF side by side as two separate domains, redistribute between them through **two** boundary routers, create a routing loop on purpose, then fix it with route tags and route-maps.
@@ -26,15 +32,15 @@ A company merger or platform migration: the acquired network runs EIGRP, yours r
 ## Topology
 
 ```
-   ┌────────┐  10.0.12.0/30  ┌────────┐
-   │  R-E1  ├────────────────┤  R-E2  │    EIGRP AS 100
-   └───┬────┘                └───┬────┘
-       │ 10.0.13.0/30            │ 10.0.24.0/30
-   ┌───┴────┐                ┌───┴────┐
-   │  R-O1  ├────────────────┤  R-O2  │    OSPF 1
-   └────────┘  10.0.23.0/30  └────────┘
-
-   Boundaries: R-E1↔R-O1 and R-E2↔R-O2
+   ┌────────┐ 10.0.12.0/30   ┌────────┐
+   │  R-E1  │────────────────│  R-E2  │ EIGRP AS 100
+   └────┬───┘                └────┬───┘
+        │                         │
+        │ 10.0.13.0/30            │ 10.0.24.0/30
+   ┌────┴───┐ 10.0.23.0/30   ┌────┴───┐
+   │  R-O1  ├────────────────┤  R-O2  │ OSPF 1
+   └────────┘                └────────┘
+Boundaries: R-E1↔R-O1 · R-E2↔R-O2
 ```
 
 **Cabling:**

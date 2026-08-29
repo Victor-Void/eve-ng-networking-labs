@@ -7,6 +7,12 @@
 | Prereqs | Lab P1 fully working |
 | Optional | Windows Server 2022 eval (in VMware, not EVE) instead of Samba |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| DC | Linux (Ubuntu) | 1024 MB | Samba AD DC — added to P1 trust side |
+
 ## Goal
 
 Make the firewall identity- and application-aware: enforce policy per **application** (block a sub-app while allowing the parent), per **user/group** (Active Directory integration via User-ID), and gain visibility into TLS with **forward proxy decryption**.
@@ -26,11 +32,12 @@ A real enterprise edge: marketing can watch videos but can't upload, only IT may
 ## Topology (addition to Lab P1)
 
 ```
-        "trust" L2 · 10.10.10.0/24 (PA e1/2, from Lab P1)
-   ┌──────────┐                ┌──────────┐
-   │   CLI    │                │    DC    │
-   └──────────┘                └──────────┘
-   10.10.10.50 (P1 client)     10.10.10.5 · Ubuntu Samba AD DC · realm CORP.LAB
+┌──────────┐  ┌────────────────┐
+│   CLI    │  │       DC       │
+│(from P1) │  │  Samba AD DC   │
+└──────────┘  └────────────────┘
+10.10.10.50     10.10.10.5
+both on trust L2 · 10.10.10.0/24 (PA e1/2) · realm CORP.LAB
 ```
 
 All P1 cabling unchanged. The DC node joins the trust-side network.

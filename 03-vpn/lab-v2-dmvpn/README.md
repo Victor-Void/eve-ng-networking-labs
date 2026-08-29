@@ -6,6 +6,12 @@
 | RAM | ~2 GB (4× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`); IPsec profile from Lab V1 |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| R-HUB, R-S1, R-S2, R-INET | Cisco IOSv | 512 MB | DMVPN hub/spokes + internet sim |
+
 ## Goal
 
 Build a DMVPN: mGRE + NHRP on a hub, spokes registering to it, IPsec protection on top, EIGRP running through it. Walk the design through Phase 1 (all traffic via hub) → Phase 2 (dynamic spoke-to-spoke) → Phase 3 (NHRP redirect/shortcut), verifying the traffic path change at every step.
@@ -27,24 +33,28 @@ The classic enterprise WAN overlay: many branches, one hub, and the requirement 
 
 ```
 UNDERLAY (physical):
-┌────────┐              ┌────────┐              ┌──────┐
-│ R-HUB  ├──────────────┤ R-INET ├──────────────┤ R-S1 │
-└────────┘              └───┬────┘              └──────┘
-  198.51.100.0/30    203.0.113.0/30
-                     Gi0/2│
-                ┌─────────┴─────────┐
-                │       R-S2        │   203.0.114.0/30
-                └───────────────────┘
-
+┌────────┐       ┌──────────┐       ┌────────┐
+│ R-HUB  ├───────│  R-INET  │───────┤  R-S1  │
+│ (IOSv) │       │  (IOSv)  │       │ (IOSv) │
+└────────┘       └─────┬────┘       └────────┘
+198.51.100.0/30        │            203.0.113.0/30
+                       │ 203.0.114.0/30
+                       │
+                 ┌─────┴────┐
+                 │   R-S2   │
+                 │  (IOSv)  │
 OVERLAY (mGRE tunnels, NHRP net-id 1, EIGRP 100):
-              ┌───────────────┐
-              │    R-HUB      │ Tu0 172.16.0.1/24 (NHS)
-              └───┬───────┬───┘
-        172.16.0.2│       │172.16.0.3
-            ┌─────┴──┐ ┌──┴──────┐
-            │  R-S1  │ │  R-S2   │
-            └────────┘ └─────────┘
-        Phase 2/3: S1 ⇢ S2 directly (dynamic NHRP shortcut)
+      ┌────────────┐
+      │   R-HUB    │
+      │Tu0 .1 (NHS)│
+      └──┬────────┬┘
+         │        │
+         │        │
+ ┌───────┴┐   ┌───┴────┐
+ │  R-S1  │   │  R-S2  │
+ │ Tu0 .2 │   │ Tu0 .3 │
+ └────────┘   └────────┘
+Phase 2/3: S1 ⇢ S2 directly (dynamic NHRP shortcut)
 ```
 
 **Cabling / addressing:**

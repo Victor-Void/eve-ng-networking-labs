@@ -6,6 +6,14 @@
 | RAM | ~4 GB (2× Ubuntu + 1× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| SRV | Linux (Ubuntu) | 2048 MB | VPN server — 2 NICs |
+| CLI | Linux (Ubuntu) | 1024 MB | remote-worker client |
+| R-INET | Cisco IOSv | 512 MB | routes inet/corp, Lo0 = target |
+
 ## Goal
 
 Build remote-access VPNs yourself on Linux — OpenVPN with your own PKI (certificate-based) and WireGuard (key-based) — configure split vs full tunnel, inspect both handshakes in Wireshark, and compare them. Later, Lab P3 recreates the same use case on Palo Alto GlobalProtect for comparison.
@@ -25,21 +33,14 @@ A remote worker connecting over the Internet into the corporate LAN. You control
 ## Topology
 
 ```
-┌──────────────┐            ┌──────────────┐            ┌──────────────┐
-│     SRV      │            │    R-INET    │            │     CLI      │
-│  Ubuntu 2GB  │            │    IOSv      │            │  Ubuntu 1GB  │
-│  VPN server  │            │              │            │ remote user  │
-└──┬──────┬────┘            └──┬──────┬────┘            └──────┬───────┘
- ens4    ens3                Gi0/1  Gi0/0                    ens3
-   │       │                  │      │                        │
-   │       └──────────────────┘      │                        │
-   │        "corp" rail · 10.20.0.0/24                        │
-   │        (SRV ens3 .254 ↔ R-INET Gi0/1 .1)                 │
-   │                                                          │
-   └──────────────────────────────┴───────────────────────────┘
-        "inet" rail · 203.0.113.0/24
-        (SRV ens4 .10 · R-INET Gi0/0 .1 · CLI .20)
-        R-INET Lo0 10.20.1.1/24 = extra corporate target
+┌──────────────┐      ┌────────────┐     ┌────────────┐
+│     SRV      ├──────┤   R-INET   ├─────┤    CLI     │
+│  VPN server  │      │   (IOSv)   │     │remote user │
+└──────────────┘      └────────────┘     └────────────┘
+ens4 · 203.0.113.10   Gi0/0 · 203.0.113.1 ens3 · 203.0.113.20
+ens3 · 10.20.0.254    Gi0/1 · 10.20.0.1
+"corp" L2 · 10.20.0.0/24 (SRV ens3 ↔ R-INET Gi0/1)
+                      Lo0 10.20.1.1/24 = corporate target
 ```
 
 **Cabling:**

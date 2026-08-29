@@ -7,6 +7,14 @@
 | Prereqs | Platform ready (`00-platform-setup`); PA-VM image loaded |
 | Access | PA mgmt GUI from Windows browser |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| PA-VM | Palo Alto PA-VM | 6144 MB | set Interfaces = 4 (mgmt + e1/1-3) |
+| R-EXT | Cisco IOSv | 512 MB | internet sim, Lo0 8.8.8.8 |
+| CLI, WEB-DMZ | Linux (Ubuntu) | 1024 MB | trust client / dmz server (ens3) |
+
 ## Goal
 
 Deploy a PA-VM and build the fundamental NGFW config: L3 interfaces in security zones, a virtual router with default route, a security policy starting from interzone default-deny, source NAT for outbound and destination NAT for an inbound-published DMZ server — then verify everything with PAN-OS session/CLI tools.
@@ -27,20 +35,23 @@ An internet edge firewall protecting an internal user LAN and a published DMZ we
 ## Topology
 
 ```
-                    ┌─────────┐   Lo0 8.8.8.8/32
-                    │  R-EXT  │   (the "Internet")
-                    └────┬────┘
-              198.51.100.0/30
-           e1/1 untrust│ (PA .2 / R-EXT .1)
-                    ┌──┴────────┐   mgmt (pnet0) → https://192.168.1.90
-                    │   PA-VM   │── browsed from Windows
-                    └──┬─────┬──┘
-         e1/2 trust    │     │ e1/3 dmz
-        10.10.10.0/24  │     │ 172.16.1.0/24
-                  ┌────┴─┐ ┌─┴───────┐
-                  │ CLI  │ │ WEB-DMZ │
-                  │ .50  │ │  .10    │
-                  └──────┘ └─────────┘
+        ┌──────────┐
+        │  R-EXT   │ Lo0 8.8.8.8 (internet)
+        │  (IOSv)  │
+        └─────┬────┘
+              │ e1/1 untrust · 198.51.100.0/30
+              │
+        ┌─────┴────────┐
+        │    PA-VM     │
+        │ mgmt → pnet0 │
+        └───│──────│───┘
+e1/2 · trust│      │ e1/3 · dmz
+            │      │
+    ┌───────┴──┐ ┌─┴──────────┐
+    │   CLI    │ │  WEB-DMZ   │
+    │   .50    │ │    .10     │
+    └──────────┘ └────────────┘
+    10.10.10.0/24  172.16.1.0/24
 ```
 
 **Cabling:**

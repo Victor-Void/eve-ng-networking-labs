@@ -7,6 +7,12 @@
 | Prereqs | Lab S1 fully built and working |
 | Attacker | Kali Linux node, 2GB RAM |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| KALI | Linux (Kali) | 2048 MB | attacker — added to the S1 topology (eth0) |
+
 ## Goal
 
 Attack each classic Layer-2 weakness from a Kali box plugged into an access port, apply the Cisco mitigation, and **prove** the mitigation works with show commands and Wireshark captures. Attack → mitigate → prove, four times.
@@ -27,13 +33,17 @@ A hostile device plugged into an office/lobby switch port: MAC flooding to blow 
 ## Topology (addition to Lab S1)
 
 ```
-        ┌─────────┐
-        │   ACC1  │      (from Lab S1 — access switch)
-        └────┬────┘
-     Gi0/3 ··│ access vlan 10
-        ┌────┴─────┐
-        │   KALI   │      attacker · 10.10.10.66/24
-        └──────────┘
+┌──────────┐
+│   ACC1   │
+│ (IOSvL2) │
+└────┬─────┘
+     │
+     │ Gi0/3 ···· access vlan 10
+     │
+┌────┴────────┐
+│     KALI    │
+│ 10.10.10.66 │
+└─────────────┘
 ```
 
 Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/gateway user.

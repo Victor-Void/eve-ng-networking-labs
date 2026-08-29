@@ -7,6 +7,14 @@
 | Prereqs | Platform ready (`00-platform-setup`) |
 | Console | Telnet via EVE-NG client pack |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| CORE1, CORE2 | Cisco IOSvL2 | 768 MB | campus cores |
+| ACC1, ACC2 | Cisco IOSvL2 | 768 MB | access switches |
+| PC1 | Linux (Ubuntu) | 1024 MB | test client (ens3) |
+
 ## Goal
 
 Build a resilient two-tier campus: 2 core + 2 access switches with redundant trunks, an LACP EtherChannel between the cores, deliberate STP root placement, first-hop gateway redundancy (HSRP with interface tracking), OSPF between the cores, and an IOS DHCP service.
@@ -28,29 +36,31 @@ An enterprise HQ campus — users, voice and servers segmented into VLANs, dual 
 ## Topology
 
 ```
-        Po1 · LACP trunk · CORE1 Gi0/0+Gi0/1 ↔ CORE2 Gi0/0+Gi0/1
-┌──────────────┐                              ┌──────────────┐
-│    CORE1     │══════════════════════════════│    CORE2     │
-└─┬──────────┬─┘                              └─┬──────────┬─┘
-Gi0/3        Gi0/2                            Gi0/2        Gi0/3
-  │            │                              │            │
-  │            └─────────────┐    ┌───────────┘            │
-  │                          │    │                        │
-  │                     ┌────┴────┴────┐                   │
-  │                     │     ACC1     │                   │
-  │                     └─┬──────────┬─┘                   │
-  │                  Gi0/2│          │Gi0/3                │
-  │                       │          │                     │
-  │                   ┌───┴───┐  ┌───┴────┐                │
-  │                   │  PC1  │  │  KALI  │                │
-  │                   └───────┘  └────────┘                │
-  │                (KALI joins in Lab S2)                  │
-  │                                                        │
-  └─────────────────────┐                  ┌────────────────┘
-                        │                  │
-                   ┌────┴──────────────────┴────┐
-                   │            ACC2            │
-                   └────────────────────────────┘
+              Po1 · LACP · Gi0/0+Gi0/1
+┌──────────────┐               ┌──────────────┐
+│    CORE1     │═══════════════│    CORE2     │
+│   (IOSvL2)   │               │   (IOSvL2)   │
+└─┬─────────┬──┘               └─┬──────────┬─┘
+  │ Gi0/3   │ Gi0/2              │ Gi0/2    │ Gi0/3
+  │         │                    │          │
+  │         └────────┐        ┌──┘          │
+  │                  │        │             │
+  │              ┌───┴────────┴─┐           │
+  │              │     ACC1     │           │
+  │              │   (IOSvL2)   │           │
+  │              └──┬────────┬──┘           │
+  │               Gi0/2    Gi0/3            │
+  │                 │        │              │
+  │                 │        │              │
+  │            ┌────┴───┐ ┌──┴─────┐        │
+  │            │  PC1   │ │  KALI  │        │
+  │            │(Ubuntu)│ │ (Kali) │        │
+  │            └────────┘ └────────┘        │
+  │            (KALI joins in Lab S2)       │
+┌─┴────────────────────────────────────────┴─┐
+│                    ACC2                    │
+│                  (IOSvL2)                  │
+└────────────────────────────────────────────┘
 ```
 
 **Cabling (match exactly):**

@@ -7,6 +7,15 @@
 | Prereqs | Lab P1 fully working; Kali optional for the attack story |
 | This is | The capstone — ties firewall, network and SIEM skills together |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| PA-VM | Palo Alto PA-VM | 6144 MB | from P1 |
+| R-EXT | Cisco IOSv | 512 MB | internet sim — logging host |
+| CLI | Linux (Ubuntu) | 1024 MB | trust client |
+| SPLUNK | Linux (Ubuntu) | 4096 MB | Splunk Enterprise — 2 NICs (untrust .10 + pnet0) |
+
 ## Goal
 
 Ship Palo Alto traffic/threat/system logs and Cisco syslog into Splunk, build searches and alerts, then run a controlled attack through the firewall and follow it end-to-end in Splunk — event → firewall log → SIEM detection timeline. This is your detection-engineering origin story.
@@ -27,22 +36,18 @@ A small SOC pipeline: network devices forward logs to a central SIEM, an analyst
 ## Topology
 
 ```
-        "untrust" L2 · 198.51.100.0/24 (enlarged from P1's /30)
-   ┌────────┐ e1/1         Gi0/0 ┌────────┐
-   │ PA-VM  ├────────────────────┤ R-EXT  │
-   └───┬────┘  .2               .1 └────────┘
-   e1/2 │
-   ┌────┴────┐
-   │   CLI   │  trust 10.10.10.50/24
-   └─────────┘
-                          ┌──────────────┐
-                          │    SPLUNK    │  Ubuntu 4GB
-                          │ ens3 .10/24  │ ← on the untrust L2 — reachable
-                          │ ens4 → pnet0 │    by both PA and R-EXT
-                          └──────────────┘    LAN IP for GUI + apt
-
-   syslog flows:  PA → 198.51.100.10:514 (via e1/1)
-                  R-EXT → `logging host 198.51.100.10`
+"untrust" L2 · 198.51.100.0/24
+┌──────────────────────────────────────────────────┐
+│ ┌────────────┐   ┌────────────┐   ┌────────────┐ │
+│ │ PA-VM · .2 │   │ R-EXT · .1 │   │SPLUNK · .10│ │
+│ └────────────┘   └────────────┘   └────────────┘ │
+└───────┬──────────────────────────────────────────┘
+        │ e1/2 · trust · 10.10.10.0/24
+   ┌──────────┐
+   │   CLI    │
+   │   .50    │
+   └──────────┘
+syslog UDP/514: PA → 198.51.100.10 · R-EXT `logging host 198.51.100.10`
 ```
 
 Reuse the P1 topology; enlarge the PA↔R-EXT link from /30 to **198.51.100.0/24** (PA e1/1 → 198.51.100.2/24, R-EXT Gi0/0 → 198.51.100.1/24) and add the SPLUNK node:

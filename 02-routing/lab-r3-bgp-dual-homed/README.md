@@ -6,6 +6,12 @@
 | RAM | ~2 GB (4× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| ISP1, ISP2, ENT1, ENT2 | Cisco IOSv | 512 MB | two ISPs + enterprise pair |
+
 ## Goal
 
 Connect an enterprise (AS 65000) to two fake ISPs (AS 65001, AS 65002) with eBGP, run iBGP inside the enterprise, and deliberately control **outbound** traffic with local-preference and **inbound** traffic with AS-path prepending — then fail over and back.
@@ -26,15 +32,18 @@ A company paying two ISPs for redundancy. You decide which ISP carries outbound 
 ## Topology
 
 ```
-   ┌────────┐  10.0.12.0/30  ┌────────┐
-   │  ISP1  ├────────────────┤  ISP2  │    eBGP (65001 ↔ 65002)
-   │ AS65001│                │ AS65002│
-   └───┬────┘                └───┬────┘
-       │ 10.0.13.0/30            │ 10.0.24.0/30
-       │ eBGP                    │ eBGP
-   ┌───┴────┐   10.0.34.0/30  ┌───┴────┐
-   │  ENT1  ├─────────────────┤  ENT2  │    iBGP (AS 65000)
-   └────────┘                 └────────┘
+   ┌──────────┐ 10.0.12.0/30   ┌──────────┐
+   │   ISP1   ├────────────────┤   ISP2   │
+   │ AS65001  │                │ AS65002  │
+   └────┬─────┘                └────┬─────┘
+        │ 10.0.13.0/30              │ 10.0.24.0/30
+        │ eBGP                      │ eBGP
+        │       10.0.34.0/30 (iBGP) │
+   ┌────┴─────┐                ┌────┴─────┐
+   │   ENT1   ├────────────────┤   ENT2   │
+   │ AS65000  │                │ AS65000  │
+   └──────────┘                └──────────┘
+Loopbacks (router-ids): ISP1 1.1.1.1 · ISP2 2.2.2.2 · ENT1 3.3.3.3 · ENT2 4.4.4.4
 ```
 
 **Cabling / addressing:**

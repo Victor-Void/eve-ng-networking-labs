@@ -7,6 +7,15 @@
 | Prereqs | Lab S2 recommended (same toolchain and mitigations) |
 | Attacker | Kali — **local/insider** (plugged into the switch) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| R-EDGE | Cisco IOSv | 512 MB | gateway + DHCP |
+| SW1, SW2 | Cisco IOSvL2 | 768 MB | access/target switches |
+| SRV, PC1 | Linux (Ubuntu) | 1024 MB | server VLAN / victim (ens3) |
+| KALI | Linux (Kali) | 2048 MB | attacker (eth0) |
+
 ## Goal
 
 Run a complete Layer-2 attack campaign against a branch that **also hosts a server VLAN**: recon, rogue DHCP + DHCP starvation, ARP MITM against the gateway, cross-VLAN ARP probing, STP root hijack, VLAN hopping — then harden the switch and prove every mitigation stops the attack.
@@ -28,18 +37,26 @@ An insider threat or planted device in a branch office whose switch also carries
 ## Topology
 
 ```
-                 ┌────────────┐
-        ┌────────┤   R-EDGE   │   GW: 10.30.10.1 / 10.30.20.1 · Lo0 10.30.99.1
-        │ Gi0/0  └─────┬──────┘
-                       │ trunk dot1q 10,20
-                  ┌────┴─────┐   trunk (10,20)   ┌─────────┐
-                  │   SW1    ├───────────────────┤   SW2   │
-                  └┬───┬──┬──┘                   └────┬────┘
-                   │   │  │                          │ ens3
-              ┌────┴─┐ ┌┴───┐ ┌────────┐       ┌─────┴─────┐
-              │ PC1  │ │KALI│ │(spare) │       │    SRV    │
-              └──────┘ └────┘ └────────┘       └───────────┘
-              10.30.10.50 10.30.10.66        10.30.20.10 (nginx + ssh)
+         ┌────────────┐
+         │   R-EDGE   │
+         │ DHCP + GW  │
+         └──────│─────┘
+                │ Gi0/0 · trunk (10,20)
+                │
+         ┌──────┴─────┐   ┌────────────┐
+         │    SW1     ├───┤    SW2     │
+         │  (IOSvL2)  │   │  (IOSvL2)  │
+         └──────┬─────┘   └────────────┘
+                │      trunk     │
+                │                │
+                │ access vlan 10 │ access vlan 20
+┌───────────────┴────────┐ ┌─────┴──────┐
+│    VLAN 10 (access)    │ │    SRV     │
+│┌─────────┐ ┌──────────┐│ │10.30.20.10 │
+││PC1 · .50│ │KALI · .66││ └────────────┘
+│└─────────┘ └──────────┘│
+└────────────────────────┘
+(SW1 Gi0/3 spare — KALI arrives in Lab S2)
 ```
 
 **Cabling / addressing:**

@@ -6,6 +6,13 @@
 | RAM | ~2.5 GB (4× IOSv + 1× IOSvL2) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| WAN, R-HQ, R-BR1, R-BR2 | Cisco IOSv | 512 MB | WAN router is the ABR |
+| SW-HQ | Cisco IOSvL2 | 768 MB | HQ switch — SVIs act as simulated hosts |
+
 ## Goal
 
 Build a 3-site enterprise WAN — HQ (area 0), Branch1 (area 1), Branch2 (area 2) — with a WAN router acting as ABR, inter-VLAN routing at HQ via router-on-a-stick, inter-area summarization, MD5 authentication, and passive-interface discipline. Then watch OSPF fail and heal.
@@ -27,19 +34,23 @@ A company with a headquarters and two branch offices connected over a WAN. You o
 ## Topology
 
 ```
-               ┌────────────┐
-               │    WAN     │   (ABR)
-               └┬────┬────┬─┘
-          area1 │    │    │ area2
-          area0 │    │    │
-        ┌──────┴┐ ┌─┴───┐ ┌┴──────┐
-        │ R-BR1 │ │R-HQ │ │ R-BR2 │
-        │10.1.1.1│ │ area0│ │10.2.2.1│
-        └───────┘ └──┬───┘ └───────┘
-                     │ Gi0/1 trunk (dot1q 10/20/30)
-               ┌─────┴─────┐
-               │   SW-HQ   │   SVIs = simulated hosts
-               └───────────┘
+┌──────────────────────────────────────────────────┐
+│                    WAN (ABR)                     │
+└───────┬─────────────────┬─────────────────┬──────┘
+        │                 │                 │
+        │ area 1          │ area 0          │ area 2
+        │                 │                 │
+        │                 │                 │
+┌───────┴──────┐  ┌───────┴──────┐  ┌───────┴──────┐
+│    R-BR1     │  │     R-HQ     │  │    R-BR2     │
+│ Lo0 10.1.1.1 │  │ Gi0/1→SW-HQ  │  │ Lo0 10.2.2.1 │
+└──────────────┘  └───────┬──────┘  └──────────────┘
+                          │
+                          │ Gi0/1 trunk (dot1q 10/20/30)
+                  ┌───────┴──────┐
+                  │    SW-HQ     │
+                  │ SVIs = hosts │
+                  └──────────────┘
 ```
 
 **Cabling / addressing:**

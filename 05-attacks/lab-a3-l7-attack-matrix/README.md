@@ -7,6 +7,15 @@
 | Prereqs | Lab A1 (on-path ARP skills), Lab V3 (WireGuard) |
 | Attacker | Kali — local on-path (same segment as the victim) |
 
+## Devices
+
+| Device | EVE-NG template | RAM | Notes |
+|---|---|---|---|
+| R-EDGE | Cisco IOSv | 512 MB | gateway + DHCP + NAT |
+| SW1 | Cisco IOSvL2 | 768 MB | flat access switch |
+| SRV-WEB, PC1 | Linux (Ubuntu) | 1024 MB | victim server / victim user (ens3) |
+| KALI | Linux (Kali) | 2048 MB | on-path attacker (eth0) |
+
 ## Goal
 
 Run application-layer attacks from an on-path position — ARP-MITM traffic capture, transparent MITM proxying, DNS spoofing, credential brute force, slow HTTP DoS — then **detect every single one**: fail2ban bans, log artifacts, and an optional Splunk dashboard. Red team and blue team in one lab.
@@ -27,18 +36,18 @@ An attacker inside a small office LAN: a colleague's machine and an internal web
 ## Topology
 
 ```
-                 ┌────────────┐
-        ┌────────┤   R-EDGE   │   DHCP + NAT · Lo0 100.64.0.1 (internet)
-        │ Gi0/0  └─────┬──────┘
-                       │ access vlan 10
-                  ┌────┴─────┐
-                  │   SW1    │   flat VLAN 10 — everyone on-path
-                  └┬───┬──┬──┘
-                   │   │  │
-              ┌────┴─┐ ┌┴───┐ ┌┴───────┐
-              │ PC1  │ │KALI│ │SRV-WEB │
-              └──────┘ └────┘ └────────┘
-              10.50.10.50 10.50.10.66 10.50.10.10 (nginx + ssh + /admin)
+         ┌────────────┐
+         │   R-EDGE   │
+         │ DHCP + NAT │
+         └──────│─────┘
+                │ Gi0/0 · access vlan 10
+                │
+┌───────────────┴────────────────────────────┐
+│   flat VLAN 10 · 10.50.10.0/24 — on-path   │
+│ ┌──────────┐  ┌──────────┐ ┌─────────────┐ │
+│ │PC1 · .50 │  │KALI · .66│ │SRV-WEB · .10│ │
+│ └──────────┘  └──────────┘ └─────────────┘ │
+└────────────────────────────────────────────┘
 ```
 
 **Cabling / addressing:**
