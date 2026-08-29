@@ -19,13 +19,13 @@ on the 32 GB Windows host). You never boot these images directly on Windows; you
 
 ## Download checklist (exact EVE-NG paths)
 
-| Model | LabHub / download link | File to place | RAM/node | Used in | License / source |
+| Model | **Exact file on LabHub (version)** | LabHub link | RAM/node | Used in | License / source |
 |---|---|---|---|---|---|
-| Cisco IOSv | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | virtioa.qcow2 (rename from vios-adventerprisek9-m*.qcow2) | 512 MB | A1, A2, A3, P1, P3, P4, R1, R2, R3, V1, V2, V3 | Cisco CML-Personal / DevNet channels |
-| Cisco IOSvL2 | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | virtioa.qcow2 (rename from vios_l2-adventerprisek9-m*.qcow2) | 768 MB | A1, A3, R1, S1 | Cisco CML-Personal / DevNet channels |
-| Palo Alto PA-VM | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Palo%20Alto/) | virtioa.qcow2 (qemu-img convert if you get a .vmdk) | 6144 MB | P1, P3, P4 | PA support portal or official VM-Series 30-day eval |
-| Linux (Ubuntu) | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/ubuntu-22-04-20221028/) | virtioa.qcow2 (qemu-img create 40G, install from 22.04 ISO) + the ISO | 1024 MB | A1, A2, A3, P1, P2, P3, P4, S1, V3 | ubuntu.com — free |
-| Linux (Kali) | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/kali/kali-2020-epiol/) | virtioa.qcow2 (install from Kali ISO, or clone the Ubuntu qcow2) | 2048 MB | A1, A2, A3, S2 | kali.org — free |
+| **Cisco IOSv** | `vios-adventerprisek9-m.spa.159-3.m9.tgz` (54.18 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 512 MB | R1, R2, R3, V1, V2, V3, P1, P3, P4, A1, A2, A3 | Cisco CML / DevNet channels |
+| **Cisco IOSvL2** | `viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz` (85.64 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 768 MB | S1, R1, A1, A3 | Cisco CML / DevNet channels |
+| **Palo Alto PA-VM** | `paloalto-11.2.5.tgz` (6.17 GB) · PAN-OS **11.2.5** · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Palo%20Alto/) | 6144 MB | P1, P2, P3, P4 | PA VM-Series 30-day eval (image includes eval) |
+| **Linux (Ubuntu)** | `jammy-server-cloudimg-amd64.img` (634 MB) · Ubuntu **22.04** cloud img + `ubuntu-22-04-20221028.yaml` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/ubuntu-22-04-20221028/) | 1024 MB | S1, V3, P1, P2, P3, P4, A1, A2, A3 | Ubuntu — free |
+| **Linux (Kali)** | `virtioa.qcow2` (4.74 GB) · **Kali 2020** (folder `kali-2020-epiol`) | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/kali/kali-2020-epiol/) | 2048 MB | S2, A1, A2, A3 | Kali — free |
 
 ## Per-lab device counts
 
