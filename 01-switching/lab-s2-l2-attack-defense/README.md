@@ -45,7 +45,7 @@ A hostile device plugged into an office/lobby switch port: MAC flooding to blow 
 │ 10.10.10.66 │
 └─────────────┘
 ```
-![Editorial diagram](../../diagrams/s2-l2-attack-defense.png) — click to open the [standalone diagram](../../diagrams/s2-l2-attack-defense.html)
+![Editorial diagram](../../diagrams/s2-l2-attack-defense.png)
 
 
 Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/gateway user.

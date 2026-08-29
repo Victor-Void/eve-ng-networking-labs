@@ -54,7 +54,7 @@ R-INET Lo0 8.8.8.8 = attack target         │               │
                                              └──────────────────────────┘
 KALI → WireGuard → SRV-STAGE (.10) · WG server = 10.99.0.1
 ```
-![Editorial diagram](../../diagrams/a2-l3-l4-attack-matrix.png) — click to open the [standalone diagram](../../diagrams/a2-l3-l4-attack-matrix.html)
+![Editorial diagram](../../diagrams/a2-l3-l4-attack-matrix.png)
 
 
 **Cabling / addressing:**

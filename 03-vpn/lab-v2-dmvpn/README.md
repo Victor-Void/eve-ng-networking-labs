@@ -56,7 +56,7 @@ OVERLAY (mGRE tunnels, NHRP net-id 1, EIGRP 100):
  └────────┘   └────────┘
 Phase 2/3: S1 ⇢ S2 directly (dynamic NHRP shortcut)
 ```
-![Editorial diagram](../../diagrams/v2-dmvpn.png) — click to open the [standalone diagram](../../diagrams/v2-dmvpn.html)
+![Editorial diagram](../../diagrams/v2-dmvpn.png)
 
 
 **Cabling / addressing:**

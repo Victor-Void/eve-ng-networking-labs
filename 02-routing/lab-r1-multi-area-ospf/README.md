@@ -52,7 +52,7 @@ A company with a headquarters and two branch offices connected over a WAN. You o
                   │ SVIs = hosts │
                   └──────────────┘
 ```
-![Editorial diagram](../../diagrams/r1-multi-area-ospf.png) — click to open the [standalone diagram](../../diagrams/r1-multi-area-ospf.html)
+![Editorial diagram](../../diagrams/r1-multi-area-ospf.png)
 
 
 **Cabling / addressing:**

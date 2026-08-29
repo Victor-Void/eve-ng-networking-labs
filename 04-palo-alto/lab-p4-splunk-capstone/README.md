@@ -49,7 +49,7 @@ A small SOC pipeline: network devices forward logs to a central SIEM, an analyst
    └──────────┘
 syslog UDP/514: PA → 198.51.100.10 · R-EXT `logging host 198.51.100.10`
 ```
-![Editorial diagram](../../diagrams/p4-splunk-capstone.png) — click to open the [standalone diagram](../../diagrams/p4-splunk-capstone.html)
+![Editorial diagram](../../diagrams/p4-splunk-capstone.png)
 
 
 Reuse the P1 topology; enlarge the PA↔R-EXT link from /30 to **198.51.100.0/24** (PA e1/1 → 198.51.100.2/24, R-EXT Gi0/0 → 198.51.100.1/24) and add the SPLUNK node:

@@ -53,7 +53,7 @@ e1/2 · trust│      │ e1/3 · dmz
     └──────────┘ └────────────┘
     10.10.10.0/24  172.16.1.0/24
 ```
-![Editorial diagram](../../diagrams/p1-pavm-build.png) — click to open the [standalone diagram](../../diagrams/p1-pavm-build.html)
+![Editorial diagram](../../diagrams/p1-pavm-build.png)
 
 
 **Cabling:**
