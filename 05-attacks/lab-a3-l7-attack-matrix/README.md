@@ -27,16 +27,18 @@ An attacker inside a small office LAN: a colleague's machine and an internal web
 ## Topology
 
 ```
-                  ┌──────────┐
-        ┌─────────┤  R-EDGE  │ DHCP + NAT + Lo0 "internet"
-        │ Gi0/0   └──────────┘
-   ┌────┴────┐
-   │   SW1   │   flat VLAN 10 — everyone on one segment (on-path!)
-   └┬───┬──┬─┘
-    │   │  │
-   PC1  KALI SRV-WEB
-   .50  .66  .10  (nginx :80 + /admin basic-auth + ssh :22)
-        10.50.10.0/24 · GW 10.50.10.1 (R-EDGE, DHCP server)
+                 ┌────────────┐
+        ┌────────┤   R-EDGE   │   DHCP + NAT · Lo0 100.64.0.1 (internet)
+        │ Gi0/0  └─────┬──────┘
+                       │ access vlan 10
+                  ┌────┴─────┐
+                  │   SW1    │   flat VLAN 10 — everyone on-path
+                  └┬───┬──┬──┘
+                   │   │  │
+              ┌────┴─┐ ┌┴───┐ ┌┴───────┐
+              │ PC1  │ │KALI│ │SRV-WEB │
+              └──────┘ └────┘ └────────┘
+              10.50.10.50 10.50.10.66 10.50.10.10 (nginx + ssh + /admin)
 ```
 
 **Cabling / addressing:**

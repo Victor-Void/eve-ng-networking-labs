@@ -32,7 +32,7 @@ A company paying two ISPs for redundancy. You decide which ISP carries outbound 
    └───┬────┘                └───┬────┘
        │ 10.0.13.0/30            │ 10.0.24.0/30
        │ eBGP                    │ eBGP
-   ┌───▼────┐   10.0.34.0/30  ┌───▼────┐
+   ┌───┴────┐   10.0.34.0/30  ┌───┴────┐
    │  ENT1  ├─────────────────┤  ENT2  │    iBGP (AS 65000)
    └────────┘                 └────────┘
 ```

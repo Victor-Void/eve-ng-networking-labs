@@ -27,18 +27,27 @@ An internet-facing attack against a small data center edge. You play both sides:
 ## Topology
 
 ```
-        "wan" L2 (203.0.114.0/24) — one shared segment
-   ┌──────────┐      ┌────────────┐      ┌──────────┐
-   │  R-INET  │      │ SRV-STAGE  │      │  R-HOME  │
-   │  (IOSv)  │      │  (Ubuntu)  │      │  (IOSv)  │
-   │  Lo0     │      │  attacker  │      │  home    │
-   │ 8.8.8.8  │      │  VPS + WG  │      │  NAT     │
-   └────┬─────┘      └────────────┘      └────┬─────┘
-     Gi0/1                                   │ Gi0/1
-        "upstream" L2              192.168.99.0/24 (KALI .66)
-        (empty — Lo0 is the target)          │
-                                          KALI eth0
-   R-EDGE (IOSv) Gi0/0 ── wan L2 (.2) · Gi0/1 ── "inside" L2 (10.40.0.0/24)
+   "wan" L2 · 203.0.114.0/24 — one shared segment
+   ┌──────────┐   ┌────────────┐   ┌──────────┐   ┌─────────┐
+   │  R-INET  │   │ SRV-STAGE  │   │  R-HOME  │   │  R-EDGE │
+   │  (IOSv)  │   │  (Ubuntu)  │   │  (IOSv)  │   │  (IOSv) │
+   │ Lo0 8.8.8.8   │  WG server │   │  NAT     │   │  wan .2 │
+   └──────────┘   └────────────┘   └────┬─────┘   └────┬────┘
+    wan .1              wan .10         wan .66         │ Gi0/1
+                                        │               │
+                            "home" L2   │               │
+                           192.168.99.0/24              │
+                               ┌───────┴─────┐           │
+                               │    KALI     │ .66      │
+                               └─────────────┘           │
+                                                        │
+        "inside" L2 · 10.40.0.0/24  ┌────────────────────┘
+        ┌───────────────────────────┴────────────────────┐
+        │  ┌─────────┐ ┌─────────┐ ┌───────────┐         │
+        │  │ SRV-WEB │ │ SRV-DB  │ │ PC-ADMIN  │         │
+        │  └─────────┘ └─────────┘ └───────────┘         │
+        │   .10 (nginx+ssh)  .20 (ssh)   .50             │
+        └─────────────────────────────────────────────────┘
 ```
 
 **Cabling / addressing:**

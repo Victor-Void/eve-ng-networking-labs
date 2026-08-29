@@ -27,21 +27,19 @@ A company with a headquarters and two branch offices connected over a WAN. You o
 ## Topology
 
 ```
-                      ┌──────────┐
-      ┌───────────────┤   WAN    ├───────────────┐
-      │ 10.0.0.4/30   │  (ABR)   │  10.0.0.8/30  │
-      │    area 1     └────┬─────┘     area 2     │
- ┌────┴─────┐              │ 10.0.0.0/30     ┌────┴─────┐
- │  R-BR1   │              │     area 0      │  R-BR2   │
- │ Lo0      │              └────┬─────┘         │ Lo0      │
- │ 10.1.1.1 │                   │               │ 10.2.2.1 │
- └──────────┘              ┌────┴─────┐         └──────────┘
-                           │   R-HQ   │
-                           └────┬─────┘
-                     Gi0/1 trunk (dot1q 10/20/30)
-                           ┌────┴─────┐
-                           │  SW-HQ   │  SVIs = simulated hosts
-                           └──────────┘
+               ┌────────────┐
+               │    WAN     │   (ABR)
+               └┬────┬────┬─┘
+          area1 │    │    │ area2
+          area0 │    │    │
+        ┌──────┴┐ ┌─┴───┐ ┌┴──────┐
+        │ R-BR1 │ │R-HQ │ │ R-BR2 │
+        │10.1.1.1│ │ area0│ │10.2.2.1│
+        └───────┘ └──┬───┘ └───────┘
+                     │ Gi0/1 trunk (dot1q 10/20/30)
+               ┌─────┴─────┐
+               │   SW-HQ   │   SVIs = simulated hosts
+               └───────────┘
 ```
 
 **Cabling / addressing:**

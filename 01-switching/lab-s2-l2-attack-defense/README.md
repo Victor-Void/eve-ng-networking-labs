@@ -27,7 +27,13 @@ A hostile device plugged into an office/lobby switch port: MAC flooding to blow 
 ## Topology (addition to Lab S1)
 
 ```
-   ACC1 Gi0/3 ··· [KALI]   attacker · 10.10.10.66/24 · access vlan 10
+        ┌─────────┐
+        │   ACC1  │      (from Lab S1 — access switch)
+        └────┬────┘
+     Gi0/3 ··│ access vlan 10
+        ┌────┴─────┐
+        │   KALI   │      attacker · 10.10.10.66/24
+        └──────────┘
 ```
 
 Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/gateway user.

@@ -30,7 +30,7 @@ A company merger or platform migration: the acquired network runs EIGRP, yours r
    │  R-E1  ├────────────────┤  R-E2  │    EIGRP AS 100
    └───┬────┘                └───┬────┘
        │ 10.0.13.0/30            │ 10.0.24.0/30
-   ┌───▼────┐                ┌───▼────┐
+   ┌───┴────┐                ┌───┴────┐
    │  R-O1  ├────────────────┤  R-O2  │    OSPF 1
    └────────┘  10.0.23.0/30  └────────┘
 

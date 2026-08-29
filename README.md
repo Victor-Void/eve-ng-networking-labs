@@ -97,6 +97,9 @@ Keep running node RAM ≤ 18GB — the largest lab (P4) uses ~12GB. Stop labs yo
 
 ## Diagram legend (used in every lab README)
 
-`[NODE]` = EVE node · `═══` EtherChannel · `───` trunk or routed link · `···` access port.
-Every lab has a **Cabling** list with exact interfaces — cable exactly as listed.
-Diagrams are drawn orthogonally: each line is one cable, corners (`└ ┐ ┘ ┌`) are turns, `┴` marks a cable landing on a node — lines never merge, and anything ambiguous is settled by the Cabling list.
+- **Node boxes:** `┌─┐` `│ │` `└─┘` — routers, switches, firewalls and hosts all use the same box
+- **Links:** `───` trunk/routed · `═══` EtherChannel · `···` access
+- **Stubs:** `┴` link lands on a box's **top** edge · `┬` link leaves a box's **bottom** edge · `├`/`┤` link enters/leaves the **side**
+- **Shared L2 segments** (rails/clouds) are drawn as a wide box holding the nodes on that segment
+- Diagrams are **orthogonal only** (no diagonals); every line is one cable, corners (`└ ┐ ┘ ┌`) are turns
+- Every lab has a **Cabling** list with exact interfaces — cable exactly as listed

@@ -26,9 +26,11 @@ A real enterprise edge: marketing can watch videos but can't upload, only IT may
 ## Topology (addition to Lab P1)
 
 ```
-   trust zone addition:
-   CLI ── [DC] Ubuntu 22.04, Samba AD DC
-           10.10.10.5/24, CORP.LAB
+        "trust" L2 · 10.10.10.0/24 (PA e1/2, from Lab P1)
+   ┌──────────┐                ┌──────────┐
+   │   CLI    │                │    DC    │
+   └──────────┘                └──────────┘
+   10.10.10.50 (P1 client)     10.10.10.5 · Ubuntu Samba AD DC · realm CORP.LAB
 ```
 
 All P1 cabling unchanged. The DC node joins the trust-side network.
