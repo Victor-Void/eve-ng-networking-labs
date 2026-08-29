@@ -41,6 +41,8 @@ Lo0 10.1.1.1/24 (LAN A)             Lo0 10.2.2.1/24 (LAN B)
 
 Overlay: R-A Tu0 172.16.12.1 ⇄ R-B Tu0 172.16.12.2
 ```
+![Editorial diagram](../../diagrams/v1-ipsec-ikev2.png) — click to open the [standalone diagram](../../diagrams/v1-ipsec-ikev2.html)
+
 
 **Cabling / addressing:**
 

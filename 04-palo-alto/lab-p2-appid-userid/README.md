@@ -39,6 +39,8 @@ A real enterprise edge: marketing can watch videos but can't upload, only IT may
 10.10.10.50     10.10.10.5
 both on trust L2 · 10.10.10.0/24 (PA e1/2) · realm CORP.LAB
 ```
+![Editorial diagram](../../diagrams/p2-appid-userid.png) — click to open the [standalone diagram](../../diagrams/p2-appid-userid.html)
+
 
 All P1 cabling unchanged. The DC node joins the trust-side network.
 

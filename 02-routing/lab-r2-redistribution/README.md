@@ -42,6 +42,8 @@ A company merger or platform migration: the acquired network runs EIGRP, yours r
    └────────┘                └────────┘
 Boundaries: R-E1↔R-O1 · R-E2↔R-O2
 ```
+![Editorial diagram](../../diagrams/r2-redistribution.png) — click to open the [standalone diagram](../../diagrams/r2-redistribution.html)
+
 
 **Cabling:**
 

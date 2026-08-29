@@ -53,6 +53,8 @@ A hybrid enterprise: a branch running Cisco gear connects to a Palo-Alto-protect
  │GP client │
  └──────────┘
 ```
+![Editorial diagram](../../diagrams/p3-pa-vpns.png) — click to open the [standalone diagram](../../diagrams/p3-pa-vpns.html)
+
 
 **Cabling / addressing:**
 

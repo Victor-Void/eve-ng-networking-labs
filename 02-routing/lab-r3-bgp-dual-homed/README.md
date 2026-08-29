@@ -45,6 +45,8 @@ A company paying two ISPs for redundancy. You decide which ISP carries outbound 
    └──────────┘                └──────────┘
 Loopbacks (router-ids): ISP1 1.1.1.1 · ISP2 2.2.2.2 · ENT1 3.3.3.3 · ENT2 4.4.4.4
 ```
+![Editorial diagram](../../diagrams/r3-bgp-dual-homed.png) — click to open the [standalone diagram](../../diagrams/r3-bgp-dual-homed.html)
+
 
 **Cabling / addressing:**
 

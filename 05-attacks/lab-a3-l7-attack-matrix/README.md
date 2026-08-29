@@ -49,6 +49,8 @@ An attacker inside a small office LAN: a colleague's machine and an internal web
 │ └──────────┘  └──────────┘ └─────────────┘ │
 └────────────────────────────────────────────┘
 ```
+![Editorial diagram](../../diagrams/a3-l7-attack-matrix.png) — click to open the [standalone diagram](../../diagrams/a3-l7-attack-matrix.html)
+
 
 **Cabling / addressing:**
 

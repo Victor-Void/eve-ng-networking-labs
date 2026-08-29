@@ -62,6 +62,8 @@ An enterprise HQ campus — users, voice and servers segmented into VLANs, dual 
 │                  (IOSvL2)                  │
 └────────────────────────────────────────────┘
 ```
+![Editorial diagram](../../diagrams/s1-campus-core.png) — click to open the [standalone diagram](../../diagrams/s1-campus-core.html)
+
 
 **Cabling (match exactly):**
 

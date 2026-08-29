@@ -42,6 +42,8 @@ ens3 · 10.20.0.254    Gi0/1 · 10.20.0.1
 "corp" L2 · 10.20.0.0/24 (SRV ens3 ↔ R-INET Gi0/1)
                       Lo0 10.20.1.1/24 = corporate target
 ```
+![Editorial diagram](../../diagrams/v3-openvpn-wireguard.png) — click to open the [standalone diagram](../../diagrams/v3-openvpn-wireguard.html)
+
 
 **Cabling:**
 

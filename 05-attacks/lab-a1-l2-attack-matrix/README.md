@@ -58,6 +58,8 @@ An insider threat or planted device in a branch office whose switch also carries
 └────────────────────────┘
 (SW1 Gi0/3 spare — KALI arrives in Lab S2)
 ```
+![Editorial diagram](../../diagrams/a1-l2-attack-matrix.png) — click to open the [standalone diagram](../../diagrams/a1-l2-attack-matrix.html)
+
 
 **Cabling / addressing:**
 
