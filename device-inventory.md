@@ -51,17 +51,48 @@ on the 32 GB Windows host). You never boot these images directly on Windows; you
 
 ## Where to download each image (LabHub)
 
-Source: `https://labhub.eu.org/0:/` — open the folder in a browser and click **Download** on the file
-(download links are session tokens, so they must be fetched from the site UI).
+Site: `https://labhub.eu.org/0:/` — navigate exactly as below, then click **Download** on the file (links are session tokens, so downloads must be started from the site).
 
-| Image | LabHub link → file | Size | What to do with it |
-|---|---|---|---|
-| Cisco IOSv | [addons/qemu/Cisco vIOS ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) → **`vios-adventerprisek9-m.spa.159-3.m9.tgz`** | 54.18 MB | Extract into `/opt/unetlab/addons/qemu/vios-adventerprisek9-m-15.9/`, rename inner `*.qcow2` → `virtioa.qcow2`, `fixpermissions` |
-| Cisco IOSvL2 | [addons/qemu/Cisco vIOS ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) → **`viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz`** | 85.64 MB | Extract into `/opt/unetlab/addons/qemu/viosl2-adventerprisek9-m-15.2/`, rename → `virtioa.qcow2`, `fixpermissions` |
-| Palo Alto PA-VM | [OVA/vm-series-trial-esxi ↗](https://labhub.eu.org/0:/OVA/vm-series-trial-esxi/) → **`PA-VM-ESX-10.2.5.vm_eval.ova`** (official 30-day eval) | 3.86 GB | `tar -xf` the OVA, `qemu-img convert` the `.vmdk` → qcow2 into `/opt/unetlab/addons/qemu/pavm-10.2.5/virtioa.qcow2`, `fixpermissions` |
-| Ubuntu Server | [ubuntu.com ↗](https://ubuntu.com/download/server) | ~2.5 GB | Install into a `linux-ubuntu-22.04` qcow2 (see platform guide §5) |
-| Kali Linux | [kali.org ↗](https://www.kali.org/get-kali/) | ~4 GB | Install into `linux-kali` qcow2 (or clone the Ubuntu one) |
-| Splunk | [splunk.com ↗](https://www.splunk.com/en_us/download.html) | ~500 MB | Install on the `linux-splunk` Ubuntu clone |
-| Cisco IOL *(lighter alternative to IOSv)* | [addons/iol/bin ↗](https://labhub.eu.org/0:/addons/iol/bin/) → `iol-xe-17-12-01`, `ioll2-xe-17-12-01`, `.iourc`, `CiscoIOUKeygen.py` | — | Optional; needs the iourc license file |
-| Dynamips *(legacy alternative)* | [addons/dynamips ↗](https://labhub.eu.org/0:/addons/dynamips/) → `c7200-adventerprisek9-mz.152-4.S6.image` etc. | 30–120 MB | Optional; older IOS 15.2 images |
-| EVE-NG naming reference | [Guides/QEMU image naming ↗](https://labhub.eu.org/0:/Guides/QEMU%20image%20naming/) → `README.md` | 29.57 KB | The official QEMU image-naming cheat sheet — grab it |
+### 1. Cisco IOSv (router)
+```
+addons/  →  qemu/  →  Cisco vIOS/  →  vios-adventerprisek9-m.spa.159-3.m9.tgz   (54.18 MB)
+```
+Extract into `/opt/unetlab/addons/qemu/vios-adventerprisek9-m-15.9/`, rename inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
+
+### 2. Cisco IOSvL2 (switch)
+```
+addons/  →  qemu/  →  Cisco vIOS/  →  viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz   (85.64 MB)
+```
+Extract into `/opt/unetlab/addons/qemu/viosl2-adventerprisek9-m-15.2/`, rename → `virtioa.qcow2`, `fixpermissions`.
+*(Also available as ready folders in `qemu/`: `viosl2-15.2.4.55e`, `viosl2-adventerprisek9-m-15.2.4055`, `viosl2-adventerpriseK9-M_152_May_2018`.)*
+
+### 3. Palo Alto PA-VM
+```
+OVA/  →  vm-series-trial-esxi/  →  PA-VM-ESX-10.2.5.vm_eval.ova   (3.86 GB)
+```
+`tar -xf` the OVA, `qemu-img convert` the `.vmdk` → qcow2 into `/opt/unetlab/addons/qemu/pavm-10.2.5/virtioa.qcow2`, `fixpermissions`.
+*(Same folder also has `START UP _ FAQ for_ VM-Series 30-Day Trial 2023-04-04 - Copy.pdf` — the eval activation guide.)*
+
+### 4. Ubuntu Server 22.04 — NOT on LabHub
+[ubuntu.com/download/server ↗](https://ubuntu.com/download/server) → `ubuntu-22.04.x-live-server-amd64.iso` (~2.5 GB).
+Install into `linux-ubuntu-22.04` qcow2 (platform guide §5).
+*(LabHub fallback only: `VMDK/ubuntu-20.04-vmdk.7z` 2.11 GB — convert with qemu-img if you want 20.04.)*
+
+### 5. Kali Linux — NOT on LabHub
+[kali.org/get-kali ↗](https://www.kali.org/get-kali/) → `kali-linux-2026.x-installer-amd64.iso` (~4 GB).
+Install into `linux-kali` qcow2, or clone the Ubuntu one.
+
+### 6. Splunk — NOT on LabHub
+[splunk.com/en_us/download.html ↗](https://www.splunk.com/en_us/download.html) → `splunk-9.x.x-<hash>-linux-amd64.tgz` (~500 MB).
+Install on the `linux-splunk` Ubuntu clone.
+
+### 7. Cisco IOL — optional lighter alternative (lives in `addons/iol/bin/`)
+- `iol-xe-17-12-01` (dir) / `ioll2-xe-17-12-01` (dir) — IOL L3/L2 images
+- `.iourc` (37 bytes) + `CiscoIOUKeygen.py` — license setup
+- `i86bi_linux-adventerprisek9-ms.154-1.T_AntiGNS3.bin` — classic L3 IOL
+
+### 8. Dynamips — optional legacy alternative (`addons/dynamips/`)
+Pick one: `c7200-adventerprisek9-mz.152-4.S6.image` (89.01 MB) or `c7200-[2]-adventerprisek9-mz.152-4.M7.image` (122.52 MB).
+
+### 9. EVE-NG naming cheat sheet
+`Guides/  →  QEMU image naming/  →  README.md` (29.57 KB) — the official QEMU image-naming reference.
