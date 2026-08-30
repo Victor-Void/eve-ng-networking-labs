@@ -24,7 +24,7 @@ on the 32 GB Windows host). You never boot these images directly on Windows; you
 | **Cisco IOSv** | `vios-adventerprisek9-m.spa.159-3.m9.tgz` (54.18 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 512 MB | R1, R2, R3, V1, V2, V3, P1, P3, P4, A1, A2, A3 | Cisco CML / DevNet channels |
 | **Cisco IOSvL2** | `viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz` (85.64 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 768 MB | S1, R1, A1, A3 | Cisco CML / DevNet channels |
 | **Palo Alto PA-VM** | `paloalto-11.2.5.tgz` (6.17 GB) · PAN-OS **11.2.5** · extract → `virtioa.qcow2` · **login: `admin` / `admin`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Palo%20Alto/) | 6144 MB | P1, P2, P3, P4 | PA VM-Series 30-day eval (image includes eval) |
-| **Linux (Debian)** | use your existing `Linux/linux-debian-10/virtioa.qcow2` · login **`user` / `Test123`** | local (already on your Windows drive) | 1024 MB | S1, V3, P1, P2, P3, P4, A1, A2, A3 | Debian — free |
+| **Linux (Debian)** | `linux-debian-10.3.0.tgz` (extract → `virtioa.qcow2`) · login **`user` / `Test123`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Linux/) | 1024 MB | S1, V3, P1, P2, P3, P4, A1, A2, A3 | Debian — free |
 | **Linux (Kali)** | `virtioa.qcow2` (4.74 GB) · **Kali 2020** (folder `kali-2020-epiol`) · **login: `epiol` / `123456`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/kali/kali-2020-epiol/) | 2048 MB | S2, A1, A2, A3 | Kali — free |
 
 ## Per-lab device counts
@@ -75,13 +75,14 @@ addons/  →  qemu/  →  Palo Alto/  →  paloalto-11.2.5.tgz   (6.17 GB · PAN
 Extract into `/opt/unetlab/addons/qemu/pavm-11.2.5/`, rename inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
 *(Alternative: `OVA/vm-series-trial-esxi/PA-VM-ESX-10.2.5.vm_eval.ova` — needs vmdk→qcow2 conversion. Warning: the folders `paloalto-10.2.5` and `paloalto-11.0.0` are **empty** — don't use them. Same folder also has `panorama-10.2.3.tgz` if you ever want Panorama.)*
 
-### 4. Linux node — **use Debian 10 (local, no download)**
-
-Your existing `Documents/EVE-NG Files/Linux/linux-debian-10/virtioa.qcow2` is the standard Linux node for every lab.
+### 4. Linux node — Debian 10
+```
+addons/  →  qemu/  →  Linux/  →  linux-debian-10.3.0.tgz
+```
+[open folder ↗](https://labhub.eu.org/0:/addons/qemu/Linux/)
+Extract into `/opt/unetlab/addons/qemu/linux-debian-10/`, rename inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
 Login **`user` / `Test123`** · static IPs via `ip addr add` (or `apt install netplan.io` for the netplan snippets).
 Clone the qcow2 for the Splunk node (`linux-splunk`).
-
-*(The LabHub `jammy-server-cloudimg-amd64.img` is a VIRL²/CML definition with no working login — skip it.)*
 
 ### 5. Kali Linux — **ready-made qemu image**
 ```
