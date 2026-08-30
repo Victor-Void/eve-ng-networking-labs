@@ -95,7 +95,9 @@ qemu-img convert -f vmdk -O qcow2 pa-vm-11.1.2.vmdk virtioa.qcow2
 
 ### Debian 10 (the standard Linux node — replaces Ubuntu)
 
-The labs use **Debian 10** (`Linux/linux-debian-10/virtioa.qcow2` on the Windows side, login **`user` / `Test123`**).
+The labs use **Debian 10** (login **`user` / `Test123`**).
+Download: `addons/ → qemu/ → Linux/ → linux-debian-10.3.0.tgz` on [LabHub](https://labhub.eu.org/0:/addons/qemu/Linux/), extract into `/opt/unetlab/addons/qemu/linux-debian-10/`, rename the inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
+(If you already have the image on the Windows drive at `Documents/EVE-NG Files/Linux/linux-debian-10/`, upload that instead.)
 It is apt-based, so every lab command (nginx, OpenVPN, WireGuard, Samba, Splunk) works as written.
 Clone it for the other Linux roles so every node boots with known credentials:
 
