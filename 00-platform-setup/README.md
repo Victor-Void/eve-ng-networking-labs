@@ -94,6 +94,8 @@ qemu-img convert -f vmdk -O qcow2 pa-vm-11.1.2.vmdk virtioa.qcow2
 ```
 
 ### Ubuntu 22.04 (generic Linux node)
+
+**Route A — manual ISO install (known user/password, always works):**
 ```bash
 mkdir -p /opt/unetlab/addons/qemu/linux-ubuntu-22.04
 cd /opt/unetlab/addons/qemu/linux-ubuntu-22.04
@@ -106,6 +108,28 @@ When adding this node: template **Linux**, select the ISO in the "cdrom" field f
 cp /opt/unetlab/addons/qemu/linux-ubuntu-22.04/virtioa.qcow2 /opt/unetlab/addons/qemu/linux-splunk/virtioa.qcow2
 ```
 (Same trick for `linux-kali`.)
+
+**Route B — cloud image (`.img` + `.yaml`, no install):**
+The `jammy-server-cloudimg-amd64.img` from LabHub **is a qcow2** (cloud images ship with a `.img` extension). It has **no default user** — it only gets one when EVE-NG applies the yaml as cloud-init. To make it work:
+
+1. Place the folder **exactly** as `linux-ubuntu-22-04-20221028` (EVE-NG matches the yaml by folder name):
+   ```bash
+   mkdir -p /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028
+   # copy both files in:  jammy-server-cloudimg-amd64.img  +  ubuntu-22-04-20221028.yaml
+   /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
+   ```
+2. Add node → template **Linux** → select that image folder → **tick Cloud-Init** (CE 6.x+ shows it when a `.yaml` sits in the folder).
+3. First boot applies the yaml; login with the credentials inside it (EVE-NG cloud images use **root / eve** — verify: `cat /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/ubuntu-22-04-20221028.yaml`).
+
+**Route C — rescue: inject a known user into the image (works even without EVE cloud-init):**
+If you already booted it without Cloud-Init (login prompt, no credentials), patch the image once on the EVE host:
+```bash
+sudo apt install -y libguestfs-tools
+IMG=/opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/jammy-server-cloudimg-amd64.img
+sudo virt-customize -a "$IMG"   --root-password password:eve   --run-command 'useradd -m -s /bin/bash eve && echo "eve:eve" | chpasswd && usermod -aG sudo eve'   --hostname ubuntu-eve
+/opt/unetlab/wrappers/unl_wrapper -a fixpermissions
+```
+Boot it as a normal Linux node → **login `eve` / `eve`** (or root/eve). Root cause: cloud images ship with no user; they rely on cloud-init (the yaml) to create one — without it the login prompt is a dead end.
 
 ## 6. EVE-NG UI mechanics (used in every lab)
 
