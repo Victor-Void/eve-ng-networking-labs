@@ -80,7 +80,9 @@ Extract into `/opt/unetlab/addons/qemu/pavm-11.2.5/`, rename inner `.qcow2` → 
 addons/  →  qemu/  →  ubuntu-22-04-20221028/  →  jammy-server-cloudimg-amd64.img   (634 MB)
 ```
 [open folder ↗](https://labhub.eu.org/0:/addons/qemu/ubuntu-22-04-20221028/)
-Keep the folder name `ubuntu-22-04-20221028` (it also contains `ubuntu-22-04-20221028.yaml` — EVE-NG reads the yaml for cloud-init Linux nodes). You now have Ubuntu covered — **no ISO install needed**.
+Keep the folder name `ubuntu-22-04-20221028` (it also contains `ubuntu-22-04-20221028.yaml` — EVE-NG reads the yaml for cloud-init Linux nodes).
+**Usage:** rename the folder to `linux-ubuntu-22-04-20221028`, add a **Linux** node, select it and **tick Cloud-Init** — the yaml creates the login user (EVE-NG cloud images: `root`/`eve`; verify inside the yaml).
+**If you already booted it and the login rejects everything:** cloud images ship with **no user** — they only get one via cloud-init. Rescue with `virt-customize` on the EVE host (injects `eve`/`eve` + root password) — exact commands in `00-platform-setup/README.md` § 5 (Route C).
 *(Alternative: [ubuntu.com/download/server ↗](https://ubuntu.com/download/server) ISO if you prefer a manual install.)*
 
 ### 5. Kali Linux — **ready-made qemu image**
