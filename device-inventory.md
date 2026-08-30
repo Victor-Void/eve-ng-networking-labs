@@ -130,3 +130,24 @@ Credentials for the images used in these labs:
 | Cisco vIOS / vIOS L2 | (no login) | console prompt, no password |
 
 > Tip: any image that boots to a login prompt with no working creds — check `/passwords/` on LabHub before patching anything.
+
+
+---
+
+## Working Linux images already on your machine (no patching needed)
+
+These live in `Documents/EVE-NG Files/` (Windows side, copied into the EVE VM via WinSCP):
+
+| Image | EVE folder | Login | Notes |
+|---|---|---|---|
+| **Debian 10** — *the Ubuntu replacement* | `Linux/linux-debian-10/virtioa.qcow2` | `user` / `Test123` | apt-based; covers every Ubuntu role in the labs: OpenVPN/WireGuard server, web servers, Samba AD DC, Splunk host |
+| **Kali 2020** | `qemu/linux-kali/virtioa.qcow2` | `epiol` / `123456` | matches the LabHub `kali-2020-epiol` build (4.74 GB disk) |
+| Ubuntu 22.04 cloud img | `qemu/linux-ubuntu-22.04/virtioa.qcow2` | ❌ no usable login | the `.yaml` beside it is a VIRL²/CML definition, not EVE cloud-init — the image boots with no user. Replace with Debian, or patch via `patch_ubuntu.sh` (fixed, fast) |
+
+**Debian vs Ubuntu in the lab instructions — the only real difference:**
+- The labs set static IPs with **netplan** — Debian 10 doesn't ship it by default. Either `sudo apt install -y netplan.io` (then the netplan snippets work as written), or use the universal alternative:
+  ```bash
+  sudo ip addr add 10.10.10.50/24 dev ens3
+  sudo ip route add default via 10.10.10.1
+  ```
+- Everything else (apt packages, nginx, OpenVPN, WireGuard, Samba, Splunk) is identical.
