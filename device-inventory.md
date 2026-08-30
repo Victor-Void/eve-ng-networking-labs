@@ -24,7 +24,7 @@ on the 32 GB Windows host). You never boot these images directly on Windows; you
 | **Cisco IOSv** | `vios-adventerprisek9-m.spa.159-3.m9.tgz` (54.18 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 512 MB | R1, R2, R3, V1, V2, V3, P1, P3, P4, A1, A2, A3 | Cisco CML / DevNet channels |
 | **Cisco IOSvL2** | `viosl2-adventerprisek9-m.ssa.high_iron_20200929.tgz` (85.64 MB) · extract → `virtioa.qcow2` | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Cisco%20vIOS/) | 768 MB | S1, R1, A1, A3 | Cisco CML / DevNet channels |
 | **Palo Alto PA-VM** | `paloalto-11.2.5.tgz` (6.17 GB) · PAN-OS **11.2.5** · extract → `virtioa.qcow2` · **login: `admin` / `admin`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Palo%20Alto/) | 6144 MB | P1, P2, P3, P4 | PA VM-Series 30-day eval (image includes eval) |
-| **Linux (Ubuntu)** | `jammy-server-cloudimg-amd64.img` (634 MB) · Ubuntu **22.04** cloud img + `.yaml` · **login: `root` / `root`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/ubuntu-22-04-20221028/) | 1024 MB | S1, V3, P1, P2, P3, P4, A1, A2, A3 | Ubuntu — free |
+| **Linux (Debian)** | use your existing `Linux/linux-debian-10/virtioa.qcow2` · login **`user` / `Test123`** | local (already on your Windows drive) | 1024 MB | S1, V3, P1, P2, P3, P4, A1, A2, A3 | Debian — free |
 | **Linux (Kali)** | `virtioa.qcow2` (4.74 GB) · **Kali 2020** (folder `kali-2020-epiol`) · **login: `epiol` / `123456`** | [open folder ↗](https://labhub.eu.org/0:/addons/qemu/kali/kali-2020-epiol/) | 2048 MB | S2, A1, A2, A3 | Kali — free |
 
 ## Per-lab device counts
@@ -75,15 +75,13 @@ addons/  →  qemu/  →  Palo Alto/  →  paloalto-11.2.5.tgz   (6.17 GB · PAN
 Extract into `/opt/unetlab/addons/qemu/pavm-11.2.5/`, rename inner `.qcow2` → `virtioa.qcow2`, `fixpermissions`.
 *(Alternative: `OVA/vm-series-trial-esxi/PA-VM-ESX-10.2.5.vm_eval.ova` — needs vmdk→qcow2 conversion. Warning: the folders `paloalto-10.2.5` and `paloalto-11.0.0` are **empty** — don't use them. Same folder also has `panorama-10.2.3.tgz` if you ever want Panorama.)*
 
-### 4. Ubuntu Server 22.04 — **ready-made cloud image**
-```
-addons/  →  qemu/  →  ubuntu-22-04-20221028/  →  jammy-server-cloudimg-amd64.img   (634 MB)
-```
-[open folder ↗](https://labhub.eu.org/0:/addons/qemu/ubuntu-22-04-20221028/)
-Keep the folder name `ubuntu-22-04-20221028` (it also contains `ubuntu-22-04-20221028.yaml` — EVE-NG reads the yaml for cloud-init Linux nodes).
-**Usage:** rename the folder to `linux-ubuntu-22-04-20221028`, add a **Linux** node, select it and **tick Cloud-Init** — the yaml creates the login user (EVE-NG cloud images: `root`/`eve`; verify inside the yaml).
-**Working login for this image: `root` / `root`** (per LabHub's `Passwords - QEMU.xlsx`). If that rejects, try `root` / `Test123` or `root` / `eve`. If none work, the cloud image shipped without cloud-init applied — rescue with `virt-customize` on the EVE host (injects `eve`/`eve` + root password) — exact commands in `00-platform-setup/README.md` § 5 (Route C).
-*(Alternative: [ubuntu.com/download/server ↗](https://ubuntu.com/download/server) ISO if you prefer a manual install.)*
+### 4. Linux node — **use Debian 10 (local, no download)**
+
+Your existing `Documents/EVE-NG Files/Linux/linux-debian-10/virtioa.qcow2` is the standard Linux node for every lab.
+Login **`user` / `Test123`** · static IPs via `ip addr add` (or `apt install netplan.io` for the netplan snippets).
+Clone the qcow2 for the Splunk node (`linux-splunk`).
+
+*(The LabHub `jammy-server-cloudimg-amd64.img` is a VIRL²/CML definition with no working login — skip it.)*
 
 ### 5. Kali Linux — **ready-made qemu image**
 ```

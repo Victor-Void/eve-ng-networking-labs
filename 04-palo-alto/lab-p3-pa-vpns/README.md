@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 04 · Palo Alto |
-| RAM | ~9 GB (PA-VM 6G + 2× IOSv + Ubuntu) |
+| RAM | ~9 GB (PA-VM 6G + 2× IOSv + Debian) |
 | Prereqs | Lab P1 fully working; IKEv2 concepts from Lab V1 |
 
 ## Devices
@@ -12,8 +12,8 @@
 |---|---|---|---|
 | PA-VM | Palo Alto PA-VM | 6144 MB | from P1 |
 | R-EXT, R-CISCO | Cisco IOSv | 512 MB | internet sim / IPsec peer |
-| CLI | Linux (Ubuntu) | 1024 MB | GlobalProtect client (openconnect) |
-| WG-GW (bonus) | Linux (Ubuntu) | 1024 MB | WireGuard variant — 2 NICs |
+| CLI | Linux (Debian) | 1024 MB | GlobalProtect client (openconnect) |
+| WG-GW (bonus) | Linux (Debian) | 1024 MB | WireGuard variant — 2 NICs |
 
 ## Goal
 
@@ -133,7 +133,7 @@ sudo openconnect --protocol=gp https://198.51.100.2
 
 Stand up a free, non-PAN remote-access path next to GlobalProtect and compare them honestly.
 
-1. Add node **WG-GW** (Linux Ubuntu, 1GB): `ens3` → a new R-EXT Gi0/2 link (public 203.0.114.0/24, WG-GW `.10`, R-EXT `.1`), `ens4` → the trust L2 (`10.10.10.254/24`).
+1. Add node **WG-GW** (Linux Debian, 1GB): `ens3` → a new R-EXT Gi0/2 link (public 203.0.114.0/24, WG-GW `.10`, R-EXT `.1`), `ens4` → the trust L2 (`10.10.10.254/24`).
 2. WireGuard server on WG-GW (full config from Lab V3): listen `51820`, tunnel `10.99.0.1/24`, `sysctl net.ipv4.ip_forward=1`.
 3. Client on **CLI**: peer `Endpoint = 203.0.114.10:51820`, `AllowedIPs = 10.10.10.0/24` (split tunnel).
 4. Test: `wg show`, then `ping 10.10.10.1` from CLI — traffic enters the trust segment via WG-GW.

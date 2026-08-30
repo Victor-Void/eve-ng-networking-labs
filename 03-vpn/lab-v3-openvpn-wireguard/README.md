@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | Track | 03 · VPN |
-| RAM | ~4 GB (2× Ubuntu + 1× IOSv) |
+| RAM | ~4 GB (2× Debian + 1× IOSv) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 
 ## Devices
 
 | Device | EVE-NG template | RAM | Notes |
 |---|---|---|---|
-| SRV | Linux (Ubuntu) | 2048 MB | VPN server — 2 NICs |
-| CLI | Linux (Ubuntu) | 1024 MB | remote-worker client |
+| SRV | Linux (Debian) | 2048 MB | VPN server — 2 NICs |
+| CLI | Linux (Debian) | 1024 MB | remote-worker client |
 | R-INET | Cisco IOSv | 512 MB | routes inet/corp, Lo0 = target |
 
 ## Goal

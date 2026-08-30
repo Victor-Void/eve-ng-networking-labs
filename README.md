@@ -2,7 +2,7 @@
 
 Hands-on lab repo covering **Switching · Routing · VPNs · Palo Alto**.
 Platform: EVE-NG Community Edition inside VMware Workstation on a 32GB Windows host.
-Images are license-free in use (Cisco IOSv/IOSvL2, Palo Alto PA-VM eval, Ubuntu, Kali, Splunk dev).
+Images are license-free in use (Cisco IOSv/IOSvL2, Palo Alto PA-VM eval, Debian, Kali, Splunk dev).
 
 ## Repo map
 

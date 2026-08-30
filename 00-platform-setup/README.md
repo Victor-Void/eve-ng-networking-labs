@@ -93,45 +93,29 @@ qemu-img convert -f vmdk -O qcow2 pa-vm-11.1.2.vmdk virtioa.qcow2
 /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
 ```
 
-### Ubuntu 22.04 (generic Linux node)
+### Debian 10 (the standard Linux node — replaces Ubuntu)
 
-**Route A — manual ISO install (known user/password, always works):**
+The labs use **Debian 10** (`Linux/linux-debian-10/virtioa.qcow2` on the Windows side, login **`user` / `Test123`**).
+It is apt-based, so every lab command (nginx, OpenVPN, WireGuard, Samba, Splunk) works as written.
+Clone it for the other Linux roles so every node boots with known credentials:
+
 ```bash
-mkdir -p /opt/unetlab/addons/qemu/linux-ubuntu-22.04
-cd /opt/unetlab/addons/qemu/linux-ubuntu-22.04
-qemu-img create -f qcow2 virtioa.qcow2 40G
-# put ubuntu-22.04-live-server-amd64.iso in the same folder (offered as cdrom on first boot)
+cp /opt/unetlab/addons/qemu/linux-debian-10/virtioa.qcow2 /opt/unetlab/addons/qemu/linux-splunk/virtioa.qcow2
+cp /opt/unetlab/addons/qemu/linux-debian-10/virtioa.qcow2 /opt/unetlab/addons/qemu/linux-kali/virtioa.qcow2   # only if you skip the Kali image
 /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
 ```
-When adding this node: template **Linux**, select the ISO in the "cdrom" field for install; afterwards edit the node and clear the cdrom. Clone the installed qcow2 to save reinstall time:
+
+**Static IPs on Debian (the one adaptation vs Ubuntu):**
+Debian 10 does not ship netplan by default. Use the universal form (works on every Linux image):
+
 ```bash
-cp /opt/unetlab/addons/qemu/linux-ubuntu-22.04/virtioa.qcow2 /opt/unetlab/addons/qemu/linux-splunk/virtioa.qcow2
+sudo ip addr add 10.10.10.50/24 dev ens3     # EVE virtio NIC is usually ens3 (check: ip a)
+sudo ip route add default via 10.10.10.1
 ```
-(Same trick for `linux-kali`.)
 
-**Route B — cloud image (`.img` + `.yaml`, no install):**
-The `jammy-server-cloudimg-amd64.img` from LabHub **is a qcow2** (cloud images ship with a `.img` extension). It has **no default user** — it only gets one when EVE-NG applies the yaml as cloud-init. To make it work:
+To persist across reboots, either install netplan (`sudo apt install -y netplan.io`, then the netplan YAML snippets in the labs work as written) or add the same lines to `/etc/network/interfaces`.
 
-1. Place the folder **exactly** as `linux-ubuntu-22-04-20221028` (EVE-NG matches the yaml by folder name):
-   ```bash
-   mkdir -p /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028
-   # copy both files in:  jammy-server-cloudimg-amd64.img  +  ubuntu-22-04-20221028.yaml
-   /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
-   ```
-2. Add node → template **Linux** → select that image folder → **tick Cloud-Init** (CE 6.x+ shows it when a `.yaml` sits in the folder).
-3. First boot applies the yaml; login with the credentials inside it (verify: `cat /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/ubuntu-22-04-20221028.yaml`).
-   **LabHub's own docs (`/passwords/Passwords - QEMU.xlsx` on the drive) say this image logs in with `root` / `root`** — try that first.
-
-**Route C — rescue: inject a known user into the image (works even without EVE cloud-init):**
-If you already booted it without Cloud-Init (login prompt, no credentials), patch the image once on the EVE host:
-```bash
-sudo apt install -y libguestfs-tools
-IMG=/opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/jammy-server-cloudimg-amd64.img
-sudo virt-customize -a "$IMG"   --root-password password:eve   --run-command 'useradd -m -s /bin/bash eve && echo "eve:eve" | chpasswd && usermod -aG sudo eve'   --hostname ubuntu-eve
-/opt/unetlab/wrappers/unl_wrapper -a fixpermissions
-```
-Boot it as a normal Linux node → **login `eve` / `eve`** (or root/eve). Root cause: cloud images ship with no user; they rely on cloud-init (the yaml) to create one — without it the login prompt is a dead end.
-
+> **Why not the Ubuntu cloud image:** the `jammy-server-cloudimg-amd64.img` from LabHub ships as a VIRL²/CML image definition (`.yaml` has no credentials) — it boots with **no user** and no documented login works. Debian 10 is the supported substitute. (If you still want it: `patch_ubuntu.sh` on this host injects `eve`/`eve` in under a minute.)
 ## 6. EVE-NG UI mechanics (used in every lab)
 
 - **Object → Node** → template, count, name, RAM. For PA-VM set **Interfaces = 4** (mgmt + ethernet1/1–1/3).

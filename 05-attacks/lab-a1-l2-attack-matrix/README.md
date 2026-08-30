@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 05 · Attacks |
-| RAM | ~5.5 GB (2× IOSvL2 + IOSv + 3× Ubuntu/Kali) |
+| RAM | ~5.5 GB (2× IOSvL2 + IOSv + 3× Debian/Kali) |
 | Prereqs | Lab S2 recommended (same toolchain and mitigations) |
 | Attacker | Kali — **local/insider** (plugged into the switch) |
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | R-EDGE | Cisco IOSv | 512 MB | gateway + DHCP |
 | SW1, SW2 | Cisco IOSvL2 | 768 MB | access/target switches |
-| SRV, PC1 | Linux (Ubuntu) | 1024 MB | server VLAN / victim (ens3) |
+| SRV, PC1 | Linux (Debian) | 1024 MB | server VLAN / victim (ens3) |
 | KALI | Linux (Kali) | 2048 MB | attacker (eth0) |
 
 ## Goal

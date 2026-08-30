@@ -13,8 +13,8 @@
 |---|---|---|---|
 | PA-VM | Palo Alto PA-VM | 6144 MB | from P1 |
 | R-EXT | Cisco IOSv | 512 MB | internet sim — logging host |
-| CLI | Linux (Ubuntu) | 1024 MB | trust client |
-| SPLUNK | Linux (Ubuntu) | 4096 MB | Splunk Enterprise — 2 NICs (untrust .10 + pnet0) |
+| CLI | Linux (Debian) | 1024 MB | trust client |
+| SPLUNK | Linux (Debian) | 4096 MB | Splunk Enterprise — 2 NICs (untrust .10 + pnet0) |
 
 ## Goal
 
@@ -74,19 +74,13 @@ sudo tar -xzf /tmp/splunk.tgz -C /opt
 sudo /opt/splunk/bin/splunk start --accept-license --answer-yes    # set admin creds
 ```
 
-Static IPs (netplan) before starting Splunk — `ens3` for syslog, `ens4` for management:
-```yaml
-# /etc/netplan/01.yaml  →  sudo netplan apply
-network:
-  version: 2
-  ethernets:
-    ens3:
-      addresses: [198.51.100.10/24]
-      routes: [{to: default, via: 198.51.100.2}]
-    ens4:
-      addresses: [192.168.1.91/24]
-      routes: [{to: 192.168.1.0/24, via: 192.168.1.1}]
+Static IPs before starting Splunk — `ens3` for syslog, `ens4` for management:
+```bash
+sudo ip addr add 198.51.100.10/24 dev ens3   # syslog-facing NIC
+sudo ip route add default via 198.51.100.2
+sudo ip addr add 192.168.1.91/24 dev ens4   # management NIC (pnet0 side)
 ```
+(Persist via netplan on Debian: `sudo apt install -y netplan.io`, then the YAML form below.)
 
 - Splunk web (from Windows): `http://192.168.1.91:8000`
 - Apps → Browse more apps → install **Palo Alto Networks Add-On for Splunk**

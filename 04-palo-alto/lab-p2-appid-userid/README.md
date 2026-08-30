@@ -11,7 +11,7 @@
 
 | Device | EVE-NG template | RAM | Notes |
 |---|---|---|---|
-| DC | Linux (Ubuntu) | 1024 MB | Samba AD DC — added to P1 trust side |
+| DC | Linux (Debian) | 1024 MB | Samba AD DC — added to P1 trust side |
 
 ## Goal
 
@@ -63,7 +63,7 @@ All P1 cabling unchanged. The DC node joins the trust-side network.
 
 ### 2. User-ID with Samba AD (free path)
 
-On the DC node (Ubuntu):
+On the DC node (Debian):
 
 ```bash
 sudo apt install -y samba

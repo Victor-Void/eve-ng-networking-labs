@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 04 · Palo Alto |
-| RAM | ~9 GB (PA-VM 6G + IOSv + 2× Ubuntu) |
+| RAM | ~9 GB (PA-VM 6G + IOSv + 2× Debian) |
 | Prereqs | Platform ready (`00-platform-setup`); PA-VM image loaded |
 | Access | PA mgmt GUI from Windows browser |
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | PA-VM | Palo Alto PA-VM | 6144 MB | set Interfaces = 4 (mgmt + e1/1-3) |
 | R-EXT | Cisco IOSv | 512 MB | internet sim, Lo0 8.8.8.8 |
-| CLI, WEB-DMZ | Linux (Ubuntu) | 1024 MB | trust client / dmz server (ens3) |
+| CLI, WEB-DMZ | Linux (Debian) | 1024 MB | trust client / dmz server (ens3) |
 
 ## Goal
 

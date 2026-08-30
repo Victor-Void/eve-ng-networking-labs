@@ -135,7 +135,7 @@ ip nat inside source list 10 interface gi0/1 overload
 
 ### Optional weave-in — WireGuard equivalent
 
-Build the same branch-to-branch overlay license-free on Linux (full instructions in Lab V3): put two Ubuntu nodes where R-A/R-B sit, give them the `198.51.100.x` / `203.0.113.x` roles, create a `wg-quick` tunnel with `AllowedIPs = 10.x.0.0/24` on each side, enable `ip_forward`, and route the loopback LANs through it. Then compare in your notes: IKEv2/VTI vs WireGuard config size, handshake visibility, rekey behavior, NAT-T vs UDP-in-one-port, and multicast/routing-protocol support (VTI wins).
+Build the same branch-to-branch overlay license-free on Linux (full instructions in Lab V3): put two Debian nodes where R-A/R-B sit, give them the `198.51.100.x` / `203.0.113.x` roles, create a `wg-quick` tunnel with `AllowedIPs = 10.x.0.0/24` on each side, enable `ip_forward`, and route the loopback LANs through it. Then compare in your notes: IKEv2/VTI vs WireGuard config size, handshake visibility, rekey behavior, NAT-T vs UDP-in-one-port, and multicast/routing-protocol support (VTI wins).
 
 ## Break/fix drills
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 01 · Switching |
-| RAM | ~4 GB (4× IOSvL2 + 1× Ubuntu) |
+| RAM | ~4 GB (4× IOSvL2 + 1× Debian) |
 | Prereqs | Platform ready (`00-platform-setup`) |
 | Console | Telnet via EVE-NG client pack |
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | CORE1, CORE2 | Cisco IOSvL2 | 768 MB | campus cores |
 | ACC1, ACC2 | Cisco IOSvL2 | 768 MB | access switches |
-| PC1 | Linux (Ubuntu) | 1024 MB | test client (ens3) |
+| PC1 | Linux (Debian) | 1024 MB | test client (ens3) · login user/Test123 |
 
 ## Goal
 
@@ -54,7 +54,7 @@ An enterprise HQ campus — users, voice and servers segmented into VLANs, dual 
       │       │
 ┌─────┴──┐┌───┴────┐
 │  PC1   ││  KALI  │
-│(Ubuntu)││ (Kali) │
+│(Debian)││ (Kali) │
 └────────┘└────────┘
           (KALI joins in Lab S2)
 ```
@@ -274,16 +274,13 @@ write memory
 
 ### Step 10 — PC1 addressing + DHCP service
 
-PC1 (Ubuntu) — `/etc/netplan/01.yaml`, then `sudo netplan apply`:
+PC1 (Debian) — static IP (universal, works on any Linux image):
 
-```yaml
-network:
-  version: 2
-  ethernets:
-    ens3:               # EVE virtio NICs usually = ens3 (check with: ip a)
-      addresses: [10.10.10.50/24]
-      routes: [{to: default, via: 10.10.10.1}]
+```bash
+sudo ip addr add 10.10.10.50/24 dev ens3   # EVE virtio NIC = usually ens3 (check: ip a)
+sudo ip route add default via 10.10.10.1
 ```
+To persist across reboots: `sudo apt install -y netplan.io` and use the netplan YAML (see `00-platform-setup` § 5).
 
 CORE1 (DHCP — also needed by Lab S2):
 

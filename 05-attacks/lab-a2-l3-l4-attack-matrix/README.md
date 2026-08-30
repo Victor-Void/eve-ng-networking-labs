@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 05 · Attacks |
-| RAM | ~7.5 GB (3× IOSv + 4× Ubuntu + Kali) |
+| RAM | ~7.5 GB (3× IOSv + 4× Debian + Kali) |
 | Prereqs | Lab V3 (WireGuard) helpful; V1 concepts optional |
 | Attacker | Kali — **remote**, NAT'd "home" + WireGuard pivot to a staging VPS |
 
@@ -12,7 +12,7 @@
 | Device | EVE-NG template | RAM | Notes |
 |---|---|---|---|
 | R-INET, R-HOME, R-EDGE | Cisco IOSv | 512 MB | internet / home NAT / target edge |
-| SRV-STAGE, SRV-WEB, SRV-DB, PC-ADMIN | Linux (Ubuntu) | 1024 MB | WG VPS / targets (ens3) |
+| SRV-STAGE, SRV-WEB, SRV-DB, PC-ADMIN | Linux (Debian) | 1024 MB | WG VPS / targets (ens3) |
 | KALI | Linux (Kali) | 2048 MB | attacker behind home NAT (eth0) |
 
 ## Goal
@@ -81,7 +81,7 @@ inside L2:   R-EDGE Gi0/1 (.1) · SRV-WEB ens3 (.10, nginx :80 + ssh :22) ·
 
 ### Step 1 — Build and base-configure
 
-1. New lab `A2-L3L4-Matrix`. Nodes: R-INET/R-HOME/R-EDGE (IOSv 512MB), SRV-STAGE/SRV-WEB/SRV-DB/PC-ADMIN (Ubuntu 1GB), KALI (2GB).
+1. New lab `A2-L3L4-Matrix`. Nodes: R-INET/R-HOME/R-EDGE (IOSv 512MB), SRV-STAGE/SRV-WEB/SRV-DB/PC-ADMIN (Debian 1GB), KALI (2GB).
 2. Cable per the list; start everything.
 3. R-EDGE — NAT + DNAT exposure:
 ```

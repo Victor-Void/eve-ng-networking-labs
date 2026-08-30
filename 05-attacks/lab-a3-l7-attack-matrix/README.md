@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Track | 05 · Attacks |
-| RAM | ~6 GB (IOSv + IOSvL2 + 2× Ubuntu + Kali) |
+| RAM | ~6 GB (IOSv + IOSvL2 + 2× Debian + Kali) |
 | Prereqs | Lab A1 (on-path ARP skills), Lab V3 (WireGuard) |
 | Attacker | Kali — local on-path (same segment as the victim) |
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | R-EDGE | Cisco IOSv | 512 MB | gateway + DHCP + NAT |
 | SW1 | Cisco IOSvL2 | 768 MB | flat access switch |
-| SRV-WEB, PC1 | Linux (Ubuntu) | 1024 MB | victim server / victim user (ens3) |
+| SRV-WEB, PC1 | Linux (Debian) | 1024 MB | victim server / victim user (ens3) |
 | KALI | Linux (Kali) | 2048 MB | on-path attacker (eth0) |
 
 ## Goal
@@ -77,7 +77,7 @@ R-EDGE: Lo0 100.64.0.1/32 (NAT target), DHCP pool 10.50.10.100-150
 
 ### Step 1 — Build and base-configure
 
-1. New lab `A3-L7-Matrix`. Nodes: R-EDGE (IOSv 512MB), SW1 (IOSvL2 768MB), SRV-WEB/PC1 (Ubuntu 1GB), KALI (2GB).
+1. New lab `A3-L7-Matrix`. Nodes: R-EDGE (IOSv 512MB), SW1 (IOSvL2 768MB), SRV-WEB/PC1 (Debian 1GB), KALI (2GB).
 2. Cable; all hosts in one flat VLAN 10.
 3. R-EDGE:
 ```
