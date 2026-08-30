@@ -119,7 +119,8 @@ The `jammy-server-cloudimg-amd64.img` from LabHub **is a qcow2** (cloud images s
    /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
    ```
 2. Add node → template **Linux** → select that image folder → **tick Cloud-Init** (CE 6.x+ shows it when a `.yaml` sits in the folder).
-3. First boot applies the yaml; login with the credentials inside it (EVE-NG cloud images use **root / eve** — verify: `cat /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/ubuntu-22-04-20221028.yaml`).
+3. First boot applies the yaml; login with the credentials inside it (verify: `cat /opt/unetlab/addons/qemu/linux-ubuntu-22-04-20221028/ubuntu-22-04-20221028.yaml`).
+   **LabHub's own docs (`/passwords/Passwords - QEMU.xlsx` on the drive) say this image logs in with `root` / `root`** — try that first.
 
 **Route C — rescue: inject a known user into the image (works even without EVE cloud-init):**
 If you already booted it without Cloud-Init (login prompt, no credentials), patch the image once on the EVE host:
