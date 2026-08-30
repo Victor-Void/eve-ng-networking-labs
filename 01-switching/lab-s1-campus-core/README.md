@@ -101,7 +101,7 @@ ACC1  Gi0/3          ··  KALI (Lab S2 only)    access vlan 10 (10.10.10.66/24)
 | CORE2 | Cisco IOSvL2 | 768 MB | |
 | ACC1 | Cisco IOSvL2 | 768 MB | |
 | ACC2 | Cisco IOSvL2 | 768 MB | |
-| PC1 | Linux (ubuntu) | 1024 MB | boot with the ISO the first time if not installed yet |
+| PC1 | Linux (Debian) | 1024 MB | login user/Test123 |
 
 ### Step 3 — Cable
 

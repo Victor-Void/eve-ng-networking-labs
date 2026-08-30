@@ -14,7 +14,7 @@ on the 32 GB Windows host). You never boot these images directly on Windows; you
 | 1 | **Cisco IOSv** | `Cisco IOSv` | A1, A2, A3, P1, P3, P4, R1, R2, R3, V1, V2, V3 | 512 MB | `Cisco IOSv` folder per §5 | see §5 |
 | 2 | **Cisco IOSvL2** | `Cisco IOSvL2` | A1, A3, R1, S1 | 768 MB | `Cisco IOSvL2` folder per §5 | see §5 |
 | 3 | **Palo Alto PA-VM** | `Palo Alto PA-VM` | P1, P3, P4 | 6144 MB | `Palo Alto PA-VM` folder per §5 | see §5 |
-| 4 | **Linux (Ubuntu)** | `Linux (Ubuntu)` | A1, A2, A3, P1, P2, P3, P4, S1, V3 | 4096 MB | `Linux (Ubuntu)` folder per §5 | see §5 |
+| 4 | **Linux (Debian)** | `Linux (Debian)` | A1, A2, A3, P1, P2, P3, P4, S1, V3 | 1024 MB | local `Linux/linux-debian-10` (login user/Test123) | see §5 |
 | 5 | **Linux (Kali)** | `Linux (Kali)` | A1, A2, A3, S2 | 2048 MB | `Linux (Kali)` folder per §5 | see §5 |
 
 ## Download checklist (exact EVE-NG paths)
@@ -92,11 +92,11 @@ Rename/place as `/opt/unetlab/addons/qemu/linux-kali/virtioa.qcow2`. A bit dated
 *(Alternative: `addons/qemu/Linux/linux-kali-large-2019.3.tgz`, or a fresh ISO from [kali.org ↗](https://www.kali.org/get-kali/).)*
 
 ### 6. Splunk — NOT on LabHub
-[splunk.com/en_us/download.html ↗](https://www.splunk.com/en_us/download.html) → `splunk-9.x.x-<hash>-linux-amd64.tgz` (~500 MB). Install on the Ubuntu node.
+[splunk.com/en_us/download.html ↗](https://www.splunk.com/en_us/download.html) → `splunk-9.x.x-<hash>-linux-amd64.tgz` (~500 MB). Install on the Debian node (`linux-splunk` clone).
 
 ### 7. Extras worth grabbing (from `addons/qemu/Linux/`)
 - `linux-metasploitable-2.0.0.tgz` — Metasploitable 2, a deliberately vulnerable VM for the attack labs — [open folder ↗](https://labhub.eu.org/0:/addons/qemu/Linux/)
-- `linux-debian-10.3.0.tgz`, `linux-ubuntu-18.04-server`, `linux-ubuntu-mate-20.04` — extra Linux nodes
+- `linux-debian-10.3.0.tgz` — extra Debian node (optional)
 
 ### 8. Cisco IOL — optional lighter alternative (`addons/iol/bin/`)
 `iol-xe-17-12-01` / `ioll2-xe-17-12-01` (dirs) · `.iourc` + `CiscoIOUKeygen.py` · `i86bi_linux-adventerprisek9-ms.154-1.T_AntiGNS3.bin`

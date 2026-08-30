@@ -10,10 +10,10 @@ All images are license-free in use and resume-relevant.
 | L3 router | **Cisco IOSv 15.9** (`vios-adventerprisek9-m`) — template `Cisco IOSv` | 512MB | No license enforcement inside image; source via Cisco CML-Personal / DevNet channels | Cisco IOS CLI — universal networking keyword |
 | L2 switch | **Cisco IOSvL2 15.2** (`vios_l2-adventerprisek9-m`) — template `Cisco IOSvL2` | 768MB | Same | STP/EtherChannel/HSRP/L2-sec — core interview topics |
 | NGFW | **Palo Alto PA-VM** (PAN-OS 11.1) — template `Palo Alto PA-VM` | 6144MB | Runs unlicensed: zones, security policy, NAT, basic App-ID work. Free 30-day VM-Series eval unlocks threat/URL content | #1 NGFW on job boards |
-| Linux host | **Ubuntu Server 22.04** — template `Linux` | 1024MB | Free | OpenVPN/WireGuard/syslog/Samba-AD |
-| Splunk | **Splunk Enterprise 9.x** on Ubuntu | 4096MB | Free dev license (10GB/day) or 60-day trial | Top SOC keyword |
+| Linux host | **Debian 10** — template `Linux` | 1024MB | Free | OpenVPN/WireGuard/syslog/Samba-AD (login user/Test123) |
+| Splunk | **Splunk Enterprise 9.x** on Debian | 4096MB | Free dev license (10GB/day) or 60-day trial | Top SOC keyword |
 | Attack box | **Kali Linux** | 2048MB | Free | L2 attack/defense lab |
-| Optional AD | **Windows Server 2022 eval** (180 days) — run directly in VMware, *not* EVE | 2048MB | Free eval | User-ID (Lab P2); Samba-AD on Ubuntu is the free alternative |
+| Optional AD | **Windows Server 2022 eval** (180 days) — run directly in VMware, *not* EVE | 2048MB | Free eval | User-ID (Lab P2); Samba-AD on Debian is the free alternative |
 
 **Why IOSv/IOSvL2 (not IOL/Dynamips):** IOSvL2 is the only license-free image that does real L2 (STP variants, EtherChannel, port-security, DHCP snooping, DAI, HSRP). Constraint: **4 interfaces per node** — every lab topology is designed around that.
 
@@ -146,4 +146,4 @@ timedatectl status ; timedatectl set-ntp true
 
 - **Cisco IOSv / IOSvL2:** included with Cisco Modeling Labs Personal; DevNet sandboxes provide access too. No in-image license activation needed once you have the files.
 - **Palo Alto PA-VM:** support portal (if your org has PA gear) or Palo Alto's official **VM-Series 30-day free eval** registration. Core firewalling (zones, policy, NAT, App-ID basics, GlobalProtect) runs unlicensed; eval license adds current threat/URL content.
-- **Ubuntu / Kali / Splunk dev / Windows Server eval:** free official downloads.
+- **Debian / Kali / Splunk dev / Windows Server eval:** free official downloads.
