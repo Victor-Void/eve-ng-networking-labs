@@ -118,6 +118,30 @@ sudo ip route add default via 10.10.10.1
 To persist across reboots, either install netplan (`sudo apt install -y netplan.io`, then the netplan YAML snippets in the labs work as written) or add the same lines to `/etc/network/interfaces`.
 
 > **Why not the Ubuntu cloud image:** the `jammy-server-cloudimg-amd64.img` from LabHub ships as a VIRL²/CML image definition (`.yaml` has no credentials) — it boots with **no user** and no documented login works. Debian 10 is the supported substitute. (If you still want it: `patch_ubuntu.sh` on this host injects `eve`/`eve` in under a minute.)
+## 5.5 How to read every lab (commands, prompts, expected results)
+
+- **`enable` / `configure terminal`** — enter privileged exec, then global config mode (prompt becomes `CORE1(config)#`). IOS prints **nothing on success** — no output = the command worked. Errors print immediately (e.g. `% Invalid input`).
+- **`!` lines are comments** in IOS configs — they explain the next block, not commands.
+- **`show ...` = your proof.** Every lab's verification is a `show` command; the "What you should see" notes tell you which line matters (e.g. `show etherchannel summary` → the `SU/P` flags column).
+- **Linux (Debian) commands** use `sudo` for root; output that matters is called out (e.g. `wg show` → `latest handshake`).
+- **PAN-OS GUI steps** say what to click and what the *result* should be (rule committed, session seen in Monitor).
+- Break/fix drills deliberately make commands fail — the failure output IS the lesson.
+
+**Universal verification table (memorize these):**
+
+| Command | What you're proving | What you should see |
+|---|---|---|
+| `show ip interface brief` | Every interface up/up with the right IP | `up/up` in both columns |
+| `show ip route` | Routing table correct | `C` connected, `O`/`D`/`B` learned routes |
+| `show ip ospf neighbor` | Adjacencies formed | state `FULL/ - ` for each neighbor |
+| `show bgp summary` | BGP sessions up | state `Established` / `1` |
+| `show crypto ikev2 sa` | Phase-1 SA alive | state `READY` |
+| `show crypto ipsec sa` | Tunnel carrying traffic | encrypt/decrypt counters incrementing |
+| `show standby brief` | HSRP role | one `Active`, one `Standby` per group |
+| `show etherchannel summary` | Bundle formed | `SU/P` (Switched, in use, port-channel) |
+| `show spanning-tree` | Root placement | "This bridge is the root" on the root switch |
+| `show mac address-table` | CAM learned / attack behavior | entries appear per host |
+
 ## 6. EVE-NG UI mechanics (used in every lab)
 
 - **Object → Node** → template, count, name, RAM. For PA-VM set **Interfaces = 4** (mgmt + ethernet1/1–1/3).
