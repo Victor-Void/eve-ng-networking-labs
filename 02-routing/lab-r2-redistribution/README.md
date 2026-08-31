@@ -68,6 +68,8 @@ Loopbacks: R-E1 Lo0 10.1.1.1/24 · R-E2 Lo0 10.1.2.1/24
 ## Build & configure
 
 ### EIGRP side (R-E1)
+> **What's happening:** Named-mode EIGRP wraps everything under `router eigrp CORP` → address-family. `network 10.0.0.0 0.255.255.255` enables EIGRP on all interfaces in that range.  **What you should see:** `show ip eigrp neighbors` lists the peer with a valid hold timer. `show ip route eigrp` shows `D` routes for the other side.
+
 
 ```
 router eigrp CORP
@@ -79,6 +81,8 @@ interface loopback0
 ```
 
 ### OSPF side (R-O1)
+> **What's happening:** A second routing protocol on the same box — this is what makes redistribution necessary: two protocols can't share routes on their own.  **What you should see:** `show ip ospf neighbor` FULL. `show ip route ospf` shows `O` (intra-area) routes.
+
 
 ```
 router ospf 1
@@ -90,6 +94,8 @@ interface loopback0
 ```
 
 ### Redistribution with tag loop prevention (R-E1 — mirror on R-E2)
+> **What's happening:** Redistribution copies routes BETWEEN protocols, and tags label them with a number so the other boundary router can tell "this came from me" — the deny clauses stop a route from being re-advertised back into its own protocol, killing the loop. Without it, E1 and E2 keep re-announcing each other's routes forever.  **What you should see:** After the fix: `show ip route` shows `EX` (EIGRP external) and `O E2` (OSPF external) routes with correct next hops; a traceroute across both boundaries completes without bouncing. The loop you created first bounces endlessly between the boundaries.
+
 
 ```
 route-map OSPF2EIGRP deny 5

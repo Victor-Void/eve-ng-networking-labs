@@ -100,6 +100,8 @@ Exactly the 4 links in the cabling list (WAN↔R-HQ, WAN↔R-BR1, WAN↔R-BR2, R
 Select all → **Start**. Double-click each node for its console. Save configs with `write memory` as you go.
 
 ### Step 5 — Configure WAN (the ABR)
+> **What's happening:** Each interface is placed in its area *individually* (`ip ospf 1 area X`) — the WAN router will become the Area Border Router bridging areas 0/1/2.  **What you should see:** Nothing yet — OSPF needs a neighbor to speak to. The hello packets start as soon as you configure the interfaces; you'll see them in the Step-6 capture.
+
 
 ```
 enable
@@ -125,6 +127,8 @@ write memory
 ```
 
 ### Step 6 — Configure R-HQ — but first, start the adjacency capture
+> **What's happening:** You configure R-HQ while Wireshark is recording, so you capture the FULL OSPF handshake: routers discover each other (Hello → 2-Way), elect a DR/BDR, exchange database descriptions (ExStart/Exchange), then sync link-state databases (Loading → Full).  **What you should see:** The capture shows the states in order: Down → Init → 2Way → ExStart → Exchange → Loading → Full. On WAN: `show ip ospf neighbor` shows R-HQ FULL.
+
 
 1. **Before** configuring R-HQ: right-click the WAN↔R-HQ link → **Start capture**. You are about to record a full OSPF adjacency forming.
 2. R-HQ console:
@@ -164,6 +168,8 @@ write memory
 ✅ **Checkpoint:** on WAN `show ip ospf neighbor` → R-HQ in FULL. Open the capture: map packets to Down → Init → 2Way → ExStart → Exchange → Loading → Full (DBD exchange, LSR/LSU, hellos after).
 
 ### Step 7 — Configure the branches
+> **What's happening:** Each branch advertises its loopback (its "LAN") into its area. Loopbacks get `passive-interface` so OSPF announces them without trying to form neighbors on them.  **What you should see:** WAN shows all 3 neighbors FULL with the right area numbers. R-BR1 now sees HQ routes as inter-area (O IA).
+
 
 R-BR1:
 ```
@@ -190,6 +196,8 @@ R-BR2 — same pattern with: hostname `R-BR2`, router-id `5.5.5.5`, Lo0 `10.2.2.
 ✅ **Checkpoint:** WAN `show ip ospf neighbor` → 3 neighbors FULL, correct areas.
 
 ### Step 8 — Configure SW-HQ (simulated hosts)
+> **What's happening:** Instead of real PCs, the HQ switch uses SVIs (VLAN interfaces) as pretend hosts that participate in OSPF — the routing domain now extends to the "end users".  **What you should see:** WAN learns 10.10.10.0/24, 10.20.20.0/24, 10.30.30.0/24 as area-0 routes.
+
 
 ```
 enable
@@ -215,12 +223,16 @@ write memory
 ```
 
 ### Step 9 — Verify the routing design
+> **What's happening:** You inspect the link-state database — the map every router builds — and confirm summarization compressed two /24s into one /16 on the far side of the ABR.  **What you should see:** `show ip ospf database` lists LSA type 1 (router) and type 3 (summary). On R-BR1: the other branch shows as ONE route `10.2.0.0/16` — that's the `area range` doing its job.
+
 
 1. WAN: `show ip ospf database` — identify LSA types 1 and 3 per area (and router LSAs).
 2. R-BR1: `show ip route ospf` — the other branch appears as **one** inter-area route `10.2.0.0/16` (thanks to `area range`). Remove the range on WAN and count the difference.
 3. End-to-end: from SW-HQ `ping 10.1.1.1` and `ping 10.2.2.1`; from R-BR1 `ping 10.30.30.10`.
 
 ### Step 10 — Failure test + tuning
+> **What's happening:** Killing the link forces the network to converge: routers detect the dead neighbor (Dead timer), flood LSAs, recompute SPF, and re-route. Shorter hello/dead timers detect failure faster (3s vs 10s).  **What you should see:** Pings drop for a few seconds, then recover. Compare the outage length before vs after timer tuning — that's your convergence measurement.
+
 
 1. From R-BR1: `ping 10.2.2.1` (leave running). WAN: `interface gi0/1` → `shutdown` → watch route removal, count lost pings, `no shutdown`.
 2. Speed it up on both ends of the WAN↔R-BR1 link: `ip ospf hello-interval 3` + `ip ospf dead-interval 9` → repeat the failure test and compare timings.

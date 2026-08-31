@@ -67,6 +67,8 @@ Reuse the P1 topology; enlarge the PA↔R-EXT link from /30 to **198.51.100.0/24
 ## Build & configure
 
 ### Splunk install (SPLUNK node)
+> **What's happening:** Splunk is just a tarball — untar + start. First run asks you to accept the license and set admin creds; the web UI then listens on 8000.  **What you should see:** `http://192.168.1.91:8000` loads the login page; the Splunk Home dashboard appears after logging in.
+
 
 ```bash
 wget -O /tmp/splunk.tgz <current Splunk Enterprise linux-amd64 tgz link from splunk.com>
@@ -86,6 +88,8 @@ sudo ip addr add 192.168.1.91/24 dev ens4   # management NIC (pnet0 side)
 - Apps → Browse more apps → install **Palo Alto Networks Add-On for Splunk**
 
 ### Syslog receiver (rsyslog writes files, Splunk watches)
+> **What's happening:** rsyslog listens on UDP 514 and writes each device's messages into its own file; Splunk then monitors that folder. Two hops so you can also read the raw logs with `tail` — useful for comparing what Splunk indexes vs what was actually sent.  **What you should see:** After the next steps send traffic, `/var/log/network/` fills with per-host files (e.g. `PA-VM/pan-*.log`, `R-EXT/*.log`).
+
 
 ```bash
 sudo apt install -y rsyslog
@@ -108,6 +112,8 @@ sudo systemctl restart rsyslog
 Splunk: Settings → Add Data → Files & Directories → monitor `/var/log/network/**` → index `main`.
 
 ### Cisco side
+> **What's happening:** `logging host` is IOS's syslog forwarder — every informational-level message gets shipped to Splunk's receiver.  **What you should see:** Files appear under `/var/log/network/R-EXT/` as soon as the router has something to log (boot messages, interface flaps).
+
 
 ```
 logging host 198.51.100.10
@@ -116,12 +122,16 @@ logging trap informational
 (R-EXT reaches SPLUNK directly on the untrust L2 — same subnet, no routing needed.)
 
 ### PAN side (GUI)
+> **What's happening:** PAN-OS needs three things to ship logs: a server profile (where to send), log settings (which log types), and a forwarding profile attached to rules (which sessions count). Miss the last one and rules silently log nothing.  **What you should see:** Splunk shows `pan:traffic` / `pan:threat` events after the attack in the last step — if a rule has no forwarding profile, its sessions are absent.
+
 
 - Device → Server Profiles → **Syslog**: SPLUNK, server `198.51.100.10`, UDP/514, facility LOG_LOCAL0 (PA sends from the dataplane over e1/1 — verify the server IP is routable from the untrust zone)
 - Device → Log Settings → System / Configuration → send via that profile
 - Objects → **Log Forwarding**: profile `to-splunk` (traffic + threat, all log types) → attach to your security rules
 
 ### Controlled attack + detection story
+> **What's happening:** You generate deny/scan traffic, then prove the SOC loop: attacker action → firewall log → SIEM index → search → alert. The SPL queries slice the raw events the way a SOC analyst would.  **What you should see:** The `timechart` shows the denial spike; the alert fires within its cron window and lands in Splunk's Alert list. Your notes should contain the full timeline.
+
 
 ```bash
 # Kali (or CLI) — port scan and repeated denied connections through the PA

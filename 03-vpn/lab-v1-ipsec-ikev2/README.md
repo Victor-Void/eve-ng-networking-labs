@@ -65,6 +65,8 @@ Overlay:  R-A Tu0 172.16.12.1/30  ⇄  R-B Tu0 172.16.12.2/30
 ## Build & configure
 
 ### Method A — VTI (build this first)
+> **What's happening:** IKEv2 setup in four pieces: a PROPOSAL (encryption/integrity/group — the "what we can use"), a KEYRING (the PSK and who it belongs to), a PROFILE (ties identity+auth+keyring together), and the transform set for the actual ESP encryption. The tunnel interface then behaves like a normal router interface — the VPN is "just a link".  **What you should see:** `show crypto ikev2 sa` → state READY. `show crypto ipsec sa` → up, and after a ping the encrypt/decrypt counters grow. `ping 10.2.2.1` from R-A succeeds — that's the tunnel carrying traffic.
+
 
 ```
 ! R-A (mirror on R-B with its own addresses)
@@ -101,6 +103,8 @@ ip route 203.0.113.0 255.255.255.252 198.51.100.1
 ```
 
 ### Method B — Crypto map (comparison)
+> **What's happening:** The legacy way: an ACL lists "interesting traffic" (10.1.1.0 → 10.2.2.0) and the crypto map encrypts exactly that. No tunnel interface — the VPN lives inside the physical interface.  **What you should see:** Same `show crypto ipsec sa` proof, but note the difference: VTI = routes decide, crypto map = ACL decides. Break/fix each to feel the troubleshooting difference.
+
 
 > **Before Method B, tear down Method A** or both will fight over the same traffic (the VTI's tunnel route and the crypto-map ACL both match LAN-to-LAN):
 > ```
@@ -122,6 +126,8 @@ interface gi0/0
 ```
 
 ### NAT on R-INET (for the NAT-T test)
+> **What's happening:** A NAT device in the middle normally breaks ESP (it can't map the protocol), so IKE detects it and wraps ESP inside UDP 4500 — NAT Traversal.  **What you should see:** Wireshark shows ESP packets now inside **UDP port 4500** — that's NAT-T active.
+
 
 ```
 interface gi0/0

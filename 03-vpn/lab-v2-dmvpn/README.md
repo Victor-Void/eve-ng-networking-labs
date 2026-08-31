@@ -81,6 +81,8 @@ LANs (loopbacks): HUB 10.0.0.1/24 · S1 10.1.1.1/24 · S2 10.2.2.1/24
 ## Build & configure
 
 ### R-HUB
+> **What's happening:** The hub runs one mGRE interface (multipoint = many peers on one tunnel) and acts as the NHRP server: spokes register their real addresses with it, and `map multicast dynamic` lets dynamic spokes receive EIGRP multicasts.  **What you should see:** `show ip nhrp` lists the spokes that have registered — an empty table means spokes aren't up yet.
+
 
 ```
 interface tunnel0
@@ -97,6 +99,8 @@ router eigrp 100
 ```
 
 ### R-S1 (mirror on R-S2 with 172.16.0.3 and its own public IP)
+> **What's happening:** Spokes map the hub's tunnel IP to its physical address (`ip nhrp map`) so they know where to register, and `ip nhrp server` points at the hub's tunnel IP. The tunnel is GRE multipoint but on the spoke it's effectively hub-only until NHRP resolves more.  **What you should see:** On the hub: `show ip nhrp` shows both spokes with their physical (public) addresses.
+
 
 ```
 interface tunnel0
@@ -115,6 +119,8 @@ router eigrp 100
 ```
 
 ### Phase transitions
+> **What's happening:** Phase 1: every spoke→spoke packet rides through the hub (EIGRP split-horizon + next-hop-self force it). Phase 2: you lift those two limits so spokes learn the *real* next hop and build direct tunnels. Phase 3 adds NHRP redirect/shortcut so the hub just points spokes at each other.  **What you should see:** Traceroute S1→S2: Phase 1 shows three hops (S1→hub→S2), Phase 2/3 shows two — the direct spoke-to-spoke path.
+
 
 - **Phase 1:** default EIGRP behavior — verify hub-transit traceroute
 - **Phase 2:** on hub: `no ip split-horizon eigrp 100` + `no ip next-hop-self eigrp 100` → direct spoke-to-spoke

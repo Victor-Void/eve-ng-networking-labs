@@ -108,11 +108,15 @@ ACC1  Gi0/3          ··  KALI (Lab S2 only)    access vlan 10 (10.10.10.66/24)
 Use the **Connect node** tool; make exactly the 6 links in the **Cabling** list (2× core-core, 2× CORE1→ACCs, 2× CORE2→ACCs, PC1 to ACC1 Gi0/2).
 
 ### Step 4 — Start and console in
+> **What's happening:** Nodes boot their stock IOS images — nothing configured yet, so this is just a heartbeat check.  **What you should see:** After 1–2 min each switch gives a plain `Switch>` prompt; `show version` shows IOS 15.2 on IOSvL2.
+
 
 1. Select all nodes → **Start**. IOSvL2 takes ~1–2 min each.
 2. Double-click each node → PuTTY telnet console. Keep one window per node open.
 
 ### Step 5 — Configure CORE1 (L2)
+> **What's happening:** You define VLANs 10/20/30/99, then turn Gi0/0–1 into ONE logical link (Po1) via LACP and make the downlinks 802.1Q trunks. The `channel-group 1 mode active` line is what forms the bundle — `active` means LACP is negotiated, not hard-coded.  **What you should see:** IOS prints nothing on success. If a port refused config you'd see `% Invalid input` or `% Command rejected` immediately.
+
 
 ```
 enable
@@ -156,12 +160,16 @@ write memory
 ```
 
 ### Step 6 — Configure CORE2 (L2)
+> **What's happening:** Same pattern so the two cores look identical. The EtherChannel only comes up once BOTH sides are configured — that's the "negotiated" part.  **What you should see:** `show etherchannel summary` → `SU/P` in the flags column (S=switched bundle, U=in use, P=port-channel). `show interfaces trunk` lists Po1 and both downlinks with "allowed vlans 10,20,30,99".
+
 
 Same as Step 5 with: `hostname CORE2`, descriptions `Po1 TO-CORE1` / `TO-ACC1` / `TO-ACC2`.
 
 ✅ **Checkpoint (on CORE1):** `show etherchannel summary` → Po1 flags `SU/P`; `show interfaces trunk` lists Po1, Gi0/2, Gi0/3 carrying 10,20,30,99.
 
 ### Step 7 — Configure ACC1 and ACC2 (L2)
+> **What's happening:** Access switches get trunks on their uplinks and plain access ports (no tag) for hosts. `portfast` makes a port skip STP timers so hosts boot fast; `bpduguard` shuts a port that receives a BPDU (a protection you'll weaponize in Lab S2).  **What you should see:** `show spanning-tree` on ACC1: root port faces the core; the access ports show `Portfast` + `Bpduguard`.
+
 
 ACC1:
 
@@ -193,6 +201,8 @@ ACC2 — identical, but `hostname ACC2` (access ports stay spare; Kali joins ACC
 ✅ **Checkpoint (ACC1):** `show interfaces trunk` shows both uplinks; `show spanning-tree` root port faces CORE1.
 
 ### Step 8 — STP root placement
+> **What's happening:** `root primary` drops the switch's bridge priority to 24577 so it wins the root election — you're telling STP who the boss is instead of letting MAC addresses decide.  **What you should see:** `show spanning-tree` on CORE1: "This bridge is the root" for VLANs 10/20/30. On ACC1 the Root ID column shows CORE1's priority.
+
 
 CORE1:
 ```
@@ -210,6 +220,8 @@ spanning-tree vlan 10,20,30 root secondary
 ✅ **Checkpoint:** `show spanning-tree` on CORE1 → "This bridge is the root" for VLANs 10/20/30. Capture a trunk link in Wireshark and find the BPDU root ID.
 
 ### Step 9 — L3: SVIs + HSRP + OSPF
+> **What's happening:** Each VLAN gets a virtual interface (SVI) with an IP — that's what routes between VLANs. HSRP creates a *virtual* gateway IP (10.10.10.1) that both cores share; only the Active one answers. `track 1 ... decrement 20` drops CORE1's priority if its uplink dies so CORE2 takes over. OSPF lets both cores exchange routes.  **What you should see:** `show standby brief` → CORE1 Active / CORE2 Standby on all three groups. `show ip ospf neighbor` → the other core in FULL.
+
 
 CORE1:
 ```
@@ -273,6 +285,8 @@ write memory
 ✅ **Checkpoint:** `show standby brief` on both cores (CORE1 Active, CORE2 Standby on all three groups); `show ip ospf neighbor` → other core in FULL.
 
 ### Step 10 — PC1 addressing + DHCP service
+> **What's happening:** PC1 gets its first usable address, and CORE1 learns to hand out leases (needed later for the rogue-DHCP attack in S2).  **What you should see:** `ping 10.10.10.1` replies — you've just used the HSRP virtual gateway. `ping 10.10.20.1` and `10.10.30.1` prove inter-VLAN routing works.
+
 
 PC1 (Debian) — static IP (universal, works on any Linux image):
 
@@ -297,6 +311,8 @@ end
 ✅ **Checkpoint:** from PC1 `ping 10.10.10.1`, `ping 10.10.20.1`, `ping 10.10.30.1` — inter-VLAN routing works through the HSRP VIP.
 
 ### Step 11 — Failure tests
+> **What's happening:** You kill the uplink and watch the network heal itself: HSRP's tracking fires (CORE1's priority drops 20), CORE2 becomes Active, and after `no shutdown` preemption gives CORE1 its role back.  **What you should see:** A short burst of pings drops while HSRP switches over (~1–3s), then pings flow again; `show standby brief` flips Active/Standby, then flips back after recovery.
+
 
 1. From PC1: `ping 10.10.10.3` (leave running).
 2. CORE1: `interface gi0/2` → `shutdown` → HSRP track fires, CORE2 becomes Active; count lost pings.
@@ -304,6 +320,8 @@ end
 4. Wireshark on a trunk during both transitions — capture the HSRP hellos changing state.
 
 ### Step 12 — MST conversion (after rapid-pvst works)
+> **What's happening:** MST groups VLANs into fewer spanning-tree instances (VLANs 10/20 share instance 1, VLAN 30 gets instance 2) — fewer BPDUs, same loop protection. You re-run the pings to prove nothing broke.  **What you should see:** Connectivity identical to before; `show spanning-tree mst` shows the two instances and their roots.
+
 
 All four switches:
 ```

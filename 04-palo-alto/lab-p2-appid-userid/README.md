@@ -56,12 +56,16 @@ All P1 cabling unchanged. The DC node joins the trust-side network.
 ## Build & configure
 
 ### 1. App-ID
+> **What's happening:** Instead of port numbers, rules now match the APPLICATION (identified from traffic patterns). Sub-apps split one app into behaviors — you can allow watching but block uploading.  **What you should see:** Traffic logs show the actual app name (e.g. `youtube-base` vs `youtube-posting`) and which rule matched; the blocked sub-app appears as `deny` in Monitor.
+
 
 - Policies → edit rules with the **App browser**; inspect dependencies via CLI: `show app name youtube`
 - Add a deny rule above the allow rule blocking a sub-app (e.g. `youtube-posting`); commit; test from CLI
 - Create a **custom application** (Objects → Applications) with a simple TCP signature on a port you choose; generate matching traffic; confirm match in logs
 
 ### 2. User-ID with Samba AD (free path)
+> **What's happening:** User-ID maps IP addresses to usernames by watching AD logins (via LDAP group mapping). Once the firewall knows "who", rules can say "only IT may SSH".  **What you should see:** `show user ip-user-mapping all` lists CLI's IP → CORP\\alice after she logs in. The user-based rule allows alice and denies everyone else — check the deny in traffic logs.
+
 
 On the DC node (Debian):
 
@@ -82,6 +86,8 @@ On the PAN (GUI):
 *(Alternative: Windows Server 2022 eval as a separate VMware VM on the same LAN — identical PAN steps, real AD.)*
 
 ### 3. SSL forward proxy
+> **What's happening:** The firewall generates its own CA, then re-signs HTTPS certificates on the fly so it can inspect encrypted traffic. Clients must trust that CA or they'll see cert warnings.  **What you should see:** Browsing HTTPS from CLI now shows "Lab-Forward-CA" as issuer (no warning, because you imported the CA). Decryption logs show the session as decrypted; Wireshark can follow the HTTP stream.
+
 
 - Device → Certificate Management → Certificates: generate CA `Lab-Forward-CA` (forward trust type), export it
 - On CLI: drop the CA into `/usr/local/share/ca-certificates/lab.crt` → `sudo update-ca-certificates`

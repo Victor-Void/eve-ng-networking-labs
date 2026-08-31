@@ -78,6 +78,8 @@ R-CISCO Lo0 10.200.200.1/24 — its "LAN"
 ## Build & configure
 
 ### Site-to-site — PAN side (GUI)
+> **What's happening:** The PAN side of an IPsec tunnel: an IKE Gateway defines the peer + PSK + crypto, an IPsec Tunnel wraps it into tunnel.1, and the static route sends the remote LAN through that tunnel. Proxy-ID tells the peer exactly which two subnets the tunnel covers.  **What you should see:** `show vpn flow` shows the tunnel up; `show ike sa` shows the IKE SA. Ping from CLI to 10.200.200.1 works end-to-end.
+
 
 - **Network → IKE Gateways:** name `GW-CISCO`, version IKEv2, peer 203.0.113.2, PSK, IKE crypto AES-256/SHA-384/DH19, local id 198.51.100.2
 - **Network → IPsec Tunnels:** `TUN-CISCO`, gateway GW-CISCO, tunnel interface `tunnel.1` (VR default, zone `vpn`)
@@ -85,6 +87,8 @@ R-CISCO Lo0 10.200.200.1/24 — its "LAN"
 - Static route 10.200.200.0/24 → tunnel.1 · Security rule trust → vpn allow
 
 ### Site-to-site — Cisco side
+> **What's happening:** The mirror image in IOS syntax — same four pieces (proposal, keyring, profile, transform set) bound to a VTI tunnel1. Getting BOTH sides to agree on every knob (encryption, DH group, PSK) is the whole game.  **What you should see:** `show crypto ikev2 sa` → READY on Cisco while PAN shows the same SA. Break one knob (e.g. DH group) and read the error in BOTH logs — that's the multi-vendor troubleshooting skill.
+
 
 ```
 crypto ikev2 proposal PROP
@@ -115,6 +119,8 @@ ip route 10.10.10.0 255.255.255.0 tunnel1
 ```
 
 ### GlobalProtect — PAN side (GUI)
+> **What's happening:** Remote access needs a PORTAL (where users authenticate and download the client) and a GATEWAY (the actual VPN endpoint that assigns tunnel IPs and applies split-tunnel routes).  **What you should see:** `openconnect --protocol=gp` on CLI completes the handshake and installs the split-tunnel routes — `ping 10.10.10.1` from the GP session succeeds. Gateway logs show the user session.
+
 
 - Device → Authentication Profile (local database) → user `gpuser`
 - **Network → GlobalProtect → Gateway:** external interface e1/1, IP pool 10.99.0.0/24, split-tunnel include routes 10.10.10.0/24, optional HIP check object
@@ -130,6 +136,8 @@ sudo openconnect --protocol=gp https://198.51.100.2
 - Verify: `show global-protect-gateway current-user`; gateway/portal logs
 
 ### Bonus — WireGuard remote-access variant (weave-in from Lab V3)
+> **What's happening:** You stand up a non-PAN remote-access path to compare honestly: WG needs no portal/agent — just a keypair — but it also gives you NO policy enforcement on the way in (the traffic bypasses PAN inspection). That trade-off is the point.  **What you should see:** `wg show` handshake up, same reachability as GP — and your notes should capture the security difference, not just the speed difference.
+
 
 Stand up a free, non-PAN remote-access path next to GlobalProtect and compare them honestly.
 
