@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="792" viewBox="0 0 1536 792" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">L3/L4 Attack Matrix — A2 — EVE-NG LAB · ATTACKS · A2</title>
+<desc id="d">Remote attacker tunnelled in over WireGuard · spoofing and floods against uRPF / BCP38</desc>
+<rect width="1536" height="792" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · ATTACKS · A2</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">L3/L4 Attack Matrix — A2</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">Remote attacker tunnelled in over WireGuard · spoofing and floods against uRPF / BCP38</text>
+<line x1="0" y1="92" x2="1468.0" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(650.00,122.00)">
+<rect x="-648.0" y="0.0" width="1296.0" height="136.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-647.7" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">WAN L2 · 203.0.114.0/24</text>
+<text x="-644.3" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">WAN L2 · 203.0.114.0/24</text>
+<text x="-646.0" y="-8.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">WAN L2 · 203.0.114.0/24</text>
+<text x="-646.0" y="-5.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">WAN L2 · 203.0.114.0/24</text>
+<text x="-646.0" y="-7.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">WAN L2 · 203.0.114.0/24</text>
+<rect x="92.0" y="226.0" width="180.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="92.3" y="219.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">HOME L2 · 203.0.114.64/26</text>
+<text x="95.7" y="219.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">HOME L2 · 203.0.114.64/26</text>
+<text x="94.0" y="217.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">HOME L2 · 203.0.114.64/26</text>
+<text x="94.0" y="220.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">HOME L2 · 203.0.114.64/26</text>
+<text x="94.0" y="219.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">HOME L2 · 203.0.114.64/26</text>
+<rect x="270.0" y="422.0" width="548.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="270.3" y="415.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INSIDE L2 · 10.40.0.0/24</text>
+<text x="273.7" y="415.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INSIDE L2 · 10.40.0.0/24</text>
+<text x="272.0" y="413.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INSIDE L2 · 10.40.0.0/24</text>
+<text x="272.0" y="416.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INSIDE L2 · 10.40.0.0/24</text>
+<text x="272.0" y="415.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">INSIDE L2 · 10.40.0.0/24</text>
+<path d="M-260.0,68.0 L-460.0,68.0" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-460.00,68.00 L-453.00,64.50 L-453.00,71.50 Z" fill="#b91c1c"/>
+<text x="-361.7" y="58.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">attack source</text>
+<text x="-358.3" y="58.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">attack source</text>
+<text x="-360.0" y="56.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">attack source</text>
+<text x="-360.0" y="60.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">attack source</text>
+<text x="-360.0" y="58.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">attack source</text>
+<path d="M264.0,68.0 L-260.0,68.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M-260.00,68.00 L-253.00,64.50 L-253.00,71.50 Z" fill="#334155"/>
+<path d="M182.0,112.0 L182.0,244.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M182.00,244.00 L178.50,237.00 L185.50,237.00 Z" fill="#334155"/>
+<text x="191.3" y="181.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">NAT</text>
+<text x="194.7" y="181.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">NAT</text>
+<text x="193.0" y="179.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">NAT</text>
+<text x="193.0" y="183.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">NAT</text>
+<text x="193.0" y="181.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">NAT</text>
+<path d="M508.8,112.0 L508.80,269.00 Q508.80,276.00 501.80,276.00 L375.00,276.00 Q368.00,276.00 368.00,283.00 L368.0,440.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M368.00,440.00 L364.50,433.00 L371.50,433.00 Z" fill="#334155"/>
+<text x="377.3" y="361.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :80</text>
+<text x="380.7" y="361.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :80</text>
+<text x="379.0" y="359.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :80</text>
+<text x="379.0" y="363.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :80</text>
+<text x="379.0" y="361.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">DNAT :80</text>
+<path d="M556.8,112.0 L556.80,275.40 Q556.80,276.00 557.40,276.00 L557.40,276.00 Q558.00,276.00 558.00,276.60 L558.0,440.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M558.00,440.00 L554.50,433.00 L561.50,433.00 Z" fill="#334155"/>
+<text x="567.3" y="361.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :22</text>
+<text x="570.7" y="361.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :22</text>
+<text x="569.0" y="359.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :22</text>
+<text x="569.0" y="363.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">DNAT :22</text>
+<text x="569.0" y="361.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">DNAT :22</text>
+<path d="M600.0,112.0 L600.00,269.00 Q600.00,276.00 607.00,276.00 L727.00,276.00 Q734.00,276.00 734.00,283.00 L734.0,440.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M734.00,440.00 L730.50,433.00 L737.50,433.00 Z" fill="#334155"/>
+<g><rect x="-624.0" y="24.0" width="164.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-623.3" y="33.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-608.0" y="43.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-608.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">R-INET</text>
+<text x="-608.0" y="76.0" font-size="10.5" fill="#475569">Gi0/1 · 203.0.114.1</text>
+<text x="-608.0" y="90.0" font-size="10.5" fill="#475569">Lo0 8.8.8.8 · target</text>
+<g><rect x="-260.0" y="24.0" width="160.0" height="88.0" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<rect x="-259.3" y="33.0" width="4" height="70.0" rx="2.0" fill="#4338ca"/></g>
+<text x="-244.0" y="43.0" font-size="8.5" fill="#4338ca" letter-spacing="0.9">SERVER</text>
+<text x="-244.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">SRV-STAGE</text>
+<text x="-244.0" y="76.0" font-size="10.5" fill="#475569">ens3 · 203.0.114.10</text>
+<text x="-244.0" y="90.0" font-size="10.5" fill="#475569">WireGuard 10.99.0.1</text>
+<g><rect x="100.0" y="24.0" width="164.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="100.7" y="33.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="116.0" y="43.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="116.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">R-HOME</text>
+<text x="116.0" y="76.0" font-size="10.5" fill="#475569">Gi0/0 · 203.0.114.66</text>
+<text x="116.0" y="90.0" font-size="10.5" fill="#475569">NAT overload</text>
+<g><rect x="464.0" y="24.0" width="160.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="464.7" y="33.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="480.0" y="43.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="480.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">R-EDGE</text>
+<text x="480.0" y="76.0" font-size="10.5" fill="#475569">Gi0/0 · 203.0.114.2</text>
+<text x="480.0" y="90.0" font-size="10.5" fill="#475569">uRPF + BCP38</text>
+<g><rect x="110.0" y="244.0" width="144.0" height="88.0" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+<rect x="110.7" y="253.0" width="4" height="70.0" rx="2.0" fill="#b91c1c"/></g>
+<text x="126.0" y="263.0" font-size="8.5" fill="#b91c1c" letter-spacing="0.9">ATTACKER</text>
+<text x="126.0" y="282.0" font-size="13.5" font-weight="600" fill="#0f172a">KALI</text>
+<text x="126.0" y="296.0" font-size="10.5" fill="#475569">eth0 · 10.99.0.66</text>
+<text x="126.0" y="310.0" font-size="10.5" fill="#475569">behind NAT</text>
+<g><rect x="288.0" y="440.0" width="160.0" height="88.0" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<rect x="288.7" y="449.0" width="4" height="70.0" rx="2.0" fill="#4338ca"/></g>
+<text x="304.0" y="459.0" font-size="8.5" fill="#4338ca" letter-spacing="0.9">SERVER</text>
+<text x="304.0" y="478.0" font-size="13.5" font-weight="600" fill="#0f172a">SRV-WEB</text>
+<text x="304.0" y="492.0" font-size="10.5" fill="#475569">10.40.0.10</text>
+<text x="304.0" y="506.0" font-size="10.5" fill="#475569">nginx :80 · ssh :22</text>
+<g><rect x="492.0" y="440.0" width="132.0" height="88.0" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<rect x="492.7" y="449.0" width="4" height="70.0" rx="2.0" fill="#4338ca"/></g>
+<text x="508.0" y="459.0" font-size="8.5" fill="#4338ca" letter-spacing="0.9">SERVER</text>
+<text x="508.0" y="478.0" font-size="13.5" font-weight="600" fill="#0f172a">SRV-DB</text>
+<text x="508.0" y="492.0" font-size="10.5" fill="#475569">10.40.0.20</text>
+<text x="508.0" y="506.0" font-size="10.5" fill="#475569">ssh only</text>
+<g><rect x="668.0" y="440.0" width="132.0" height="75.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<rect x="668.7" y="449.0" width="4" height="57.0" rx="2.0" fill="#475569"/></g>
+<text x="684.0" y="459.0" font-size="8.5" fill="#475569" letter-spacing="0.9">HOST</text>
+<text x="684.0" y="478.0" font-size="13.5" font-weight="600" fill="#0f172a">PC-ADMIN</text>
+<text x="684.0" y="492.0" font-size="10.5" fill="#475569">10.40.0.50</text>
+</g>
+<line x1="0" y1="690.0" x2="1468.0" y2="690.0" stroke="#e2e8f0"/>
+<text x="0.0" y="714.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,710.8 L104.0,710.8" stroke="#b91c1c" stroke-width="1.7"/>
+<text x="112.0" y="714.0" font-size="9.5" fill="#475569" letter-spacing="0.7">ATTACK PATH</text>
+<path d="M290.001,710.8 L320.001,710.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="328.001" y="714.0" font-size="9.5" fill="#475569" letter-spacing="0.7">WIREGUARD TUNNEL</text>
+<path d="M571.4569999999999,710.8 L601.4569999999999,710.8" stroke="#334155" stroke-width="1.7"/>
+<text x="609.4569999999999" y="714.0" font-size="9.5" fill="#475569" letter-spacing="0.7">DATA LINK</text>
+</g></svg>

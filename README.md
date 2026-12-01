@@ -7,7 +7,7 @@ Images are license-free in use (Cisco IOSv/IOSvL2, Palo Alto PA-VM eval, Debian,
 ## Repo map
 
 ```
-networking-labs/
+eve-ng-networking-labs/
 ├── README.md                        ← you are here (order, budget, progress)
 ├── 00-platform-setup/               ← build the EVE-NG VM + load images (do once)
 ├── 01-switching/
@@ -26,10 +26,12 @@ networking-labs/
 │   ├── lab-p2-appid-userid/         ← App-ID, User-ID, SSL decryption
 │   ├── lab-p3-pa-vpns/              ← PA↔Cisco IPsec + GlobalProtect (+ WireGuard bonus)
 │   └── lab-p4-splunk-capstone/      ← syslog → Splunk detection story
-└── 05-attacks/
-    ├── lab-a1-l2-attack-matrix/     ← rogue DHCP, ARP MITM, STP hijack, VLAN hop
-    ├── lab-a2-l3-l4-attack-matrix/  ← recon, IP spoofing, floods + uRPF (WireGuard remote ops)
-    └── lab-a3-l7-attack-matrix/     ← MITM proxy, DNS spoof, brute force + detection
+├── 05-attacks/
+│   ├── lab-a1-l2-attack-matrix/     ← rogue DHCP, ARP MITM, STP hijack, VLAN hop
+│   ├── lab-a2-l3-l4-attack-matrix/  ← recon, IP spoofing, floods + uRPF (WireGuard remote ops)
+│   └── lab-a3-l7-attack-matrix/     ← MITM proxy, DNS spoof, brute force + detection
+├── diagrams/                        ← GENERATED topology SVGs (+ PNG) — do not hand-edit
+└── tools/diagrams/                  ← the generator (labs.py → render.py → build.py) + verify.py
 ```
 
 ## How to use a lab
@@ -95,11 +97,32 @@ Keep running node RAM ≤ 18GB — the largest lab (P4) uses ~12GB. Stop labs yo
 | A2 | ~7.5 GB |
 | A3 | ~6 GB |
 
-## Diagram legend (used in every lab README)
+## Diagrams
+
+Each lab ships **two views of the same topology**, both derived from the lab's cabling list:
+
+**1. The rendered diagram** (`diagrams/<lab>.svg`, PNG alongside) — the one to read.
+
+- Cards are role-coded by accent colour and label: ROUTER · SWITCH · FIREWALL · HOST · SERVER · ATTACKER · SIEM
+- Tier bands group nodes that share a role in the design (core tier, access tier, a VLAN, an L2 segment)
+- Links are orthogonal only; arrowheads point at the downstream device
+- Line styles: solid = data plane · dashed = tunnel/overlay/logical · double = EtherChannel bundle · red = attack path
+- Interface and subnet labels sit beside or above their line, never on it
+- Ghosted cards (dashed outline) mark a device that joins in a later lab
+
+These are **generated, not drawn**: `tools/diagrams/labs.py` holds the topology data, `render.py`
+lays it out, `build.py` writes the SVGs. Edit the data and rerun — never touch the SVG.
+See [`tools/diagrams/README.md`](tools/diagrams/README.md) for the pipeline and `verify.py`, the
+pre-commit gate that keeps the diagrams, the ASCII sketches and the device tables in agreement.
+
+**2. The ASCII sketch** in each lab's *Topology* section — the same shape for plain-text reading.
 
 - **Node boxes:** `┌─┐` `│ │` `└─┘` — routers, switches, firewalls and hosts all use the same box
 - **Links:** `───` trunk/routed · `═══` EtherChannel · `···` access
 - **Stubs:** `┴` link lands on a box's **top** edge · `┬` link leaves a box's **bottom** edge · `├`/`┤` link enters/leaves the **side**
 - **Shared L2 segments** (rails/clouds) are drawn as a wide box holding the nodes on that segment
+- `┼` is two cables **crossing without joining** (only used where the topology cannot be drawn flat)
 - Diagrams are **orthogonal only** (no diagonals); every line is one cable, corners (`└ ┐ ┘ ┌`) are turns
-- Every lab has a **Cabling** list with exact interfaces — cable exactly as listed
+- `python3 tools/diagrams/check_ascii.py` verifies every block — a floating corner fails the build
+
+Whatever the view says, the **Cabling** list is the contract: cable exactly as listed.

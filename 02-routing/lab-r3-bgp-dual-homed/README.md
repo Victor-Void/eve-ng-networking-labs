@@ -45,8 +45,7 @@ A company paying two ISPs for redundancy. You decide which ISP carries outbound 
    └──────────┘                └──────────┘
 Loopbacks (router-ids): ISP1 1.1.1.1 · ISP2 2.2.2.2 · ENT1 3.3.3.3 · ENT2 4.4.4.4
 ```
-![Editorial diagram](../../diagrams/r3-bgp-dual-homed.png)
-
+![Dual-Homed BGP — R3: ISP1, ISP2, ENT1, ENT2](../../diagrams/r3-bgp-dual-homed.svg)
 
 **Cabling / addressing:**
 
@@ -73,7 +72,6 @@ Advertised nets: ISP1 203.0.113.0/24 · ISP2 198.51.100.0/24 · ENT 198.18.0.0/1
 ### ISP1 (AS 65001)
 > **What's happening:** The ISP's own ASN (65001) peers with your enterprise AS and the other ISP. `network 203.0.113.0 mask 255.255.255.0` + a null0 route tells BGP to advertise that prefix — null0 guarantees the route stays "in the table" (and discards any loop traffic).  **What you should see:** `show bgp summary` — neighbor sessions come up after TCP + OPEN: state `1` (Established).
 
-
 ```
 router bgp 65001
  bgp router-id 1.1.1.1
@@ -86,7 +84,6 @@ ip route 203.0.113.0 255.255.255.0 null0
 ### ISP2 (AS 65002) — mirror
 > **What's happening:** Same idea with the second provider so the enterprise has two independent paths.  **What you should see:** Second Established session; `show ip bgp` shows the ISP's own prefix reachable via this peer.
 
-
 ```
 router bgp 65002
  bgp router-id 2.2.2.2
@@ -98,7 +95,6 @@ ip route 198.51.100.0 255.255.255.0 null0
 
 ### ENT1 (AS 65000) — outbound steering via local-pref
 > **What's happening:** Local-preference is applied to routes learned FROM ISP1 — a higher local-pref (200 vs default 100) makes your routers pick ISP1 for ALL outbound traffic. `next-hop-self` rewrites the next-hop on iBGP-learned routes so the internal routers can reach it.  **What you should see:** `show ip bgp` on ENT1: the ISP1-learned routes show `localpref 200`; on ENT2 the iBGP routes show it too. Traceroute to the internet exits via ISP1.
-
 
 ```
 router bgp 65000
@@ -117,7 +113,6 @@ route-map FROM-ISP1 permit 10
 
 ### ENT2 (AS 65000) — inbound steering via prepend
 > **What's happening:** You can't control what the ISPs choose, but you can make ISP2's path look worse: `set as-path prepend 65000 65000 65000` pads the path with your own ASN three times, so ISP1 (shorter path) is preferred by outside routers coming to you.  **What you should see:** On ISP2: `show ip bgp 198.18.0.0/16` shows `65000 65000 65000 65000` as the AS path — longer than the one via ISP1. Fail the ISP1 session and traffic shifts to ISP2.
-
 
 ```
 router bgp 65000

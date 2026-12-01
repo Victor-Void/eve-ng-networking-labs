@@ -54,8 +54,7 @@ R-INET Lo0 8.8.8.8 = attack target         │               │
                                              └──────────────────────────┘
 KALI → WireGuard → SRV-STAGE (.10) · WG server = 10.99.0.1
 ```
-![Editorial diagram](../../diagrams/a2-l3-l4-attack-matrix.png)
-
+![L3/L4 Attack Matrix — A2: R-INET, SRV-STAGE, R-HOME, R-EDGE, KALI, SRV-WEB, SRV-DB, PC-ADMIN](../../diagrams/a2-l3-l4-attack-matrix.svg)
 
 **Cabling / addressing:**
 
@@ -81,7 +80,6 @@ inside L2:   R-EDGE Gi0/1 (.1) · SRV-WEB ens3 (.10, nginx :80 + ssh :22) ·
 
 ### Step 1 — Build and base-configure
 > **What's happening:** You're building the victim network AND the attacker's home network on the same lab: KALI sits behind its own NAT (R-HOME) — just like a real home user.  **What you should see:** KALI can reach the internet sim (`ping 8.8.8.8`); R-EDGE serves the DNAT'd services.
-
 
 1. New lab `A2-L3L4-Matrix`. Nodes: R-INET/R-HOME/R-EDGE (IOSv 512MB), SRV-STAGE/SRV-WEB/SRV-DB/PC-ADMIN (Debian 1GB), KALI (2GB).
 2. Cable per the list; start everything.
@@ -126,7 +124,6 @@ interface loopback0
 ### Step 2 — WireGuard remote operations (the weave-in)
 > **What's happening:** The operator pattern: KALI tunnels to a VPS (SRV-STAGE) and attacks FROM there, so targets see the VPS's address, not the attacker's. AllowedIPs on the client tells the kernel which networks go through the tunnel.  **What you should see:** `wg show` shows the handshake; `show ip nat translations` on R-HOME proves KALI's traffic exits via NAT; attacks launched from STAGE appear as 203.0.114.10.
 
-
 On SRV-STAGE (the "VPS"):
 ```bash
 sudo apt install -y wireguard
@@ -167,7 +164,6 @@ sudo wg-quick up wg0 && sudo wg show
 ### Step 3 — Recon
 > **What's happening:** Discovery phase: find what's reachable, what ports are open, what's hidden. The private scan fails because RFC1918 space isn't routable from the internet side.  **What you should see:** Only :80 and :22 on 203.0.114.2 answer; `nmap 10.40.0.20` times out — that's your exposure map.
 
-
 ```bash
 # KALI — direct (exits via home NAT, 203.0.114.66)
 nmap -Pn -sS -sV -p 80,22,443,3389 203.0.114.2
@@ -183,7 +179,6 @@ nmap -Pn -sS -p 80,22 203.0.114.2
 
 ### Step 4 — IP spoofing → uRPF (BCP38)
 > **What's happening:** A crafted packet with a fake source address proves nobody validates sources (spoofed SYN shows up as "8.8.8.8" in nginx logs). uRPF on the ISP edge drops packets whose source isn't reachable back via that interface — BCP38 in one command.  **What you should see:** Before: nginx logs show a request from 8.8.8.8. After: `show ip interface gi0/1 | include verify` shows drops and the log stays clean.
-
 
 1. Pivot to STAGE (`ssh 10.99.0.1`), then spoof **before** any defense:
 ```python
@@ -204,7 +199,6 @@ interface gi0/1
 ### Step 5 — Floods → SYN cookies + rate limiting
 > **What's happening:** SYN flood fills the server's connection backlog so legit clients starve. SYN cookies (default on Linux) + CAR rate-limiting on the router keep the queue survivable.  **What you should see:** Before: `curl` from PC-ADMIN stalls. After: `show interfaces gi0/0 rate-limit` shows drops and curl completes.
 
-
 1. From STAGE: `sudo hping3 -S --flood -p 80 203.0.114.2`
 2. From PC-ADMIN: `curl -m 3 203.0.114.2` → stalls. On SRV-WEB: `netstat -s | grep -i listen` (SYN backlog overflow; `sysctl net.ipv4.tcp_syncookies` = 1).
 3. Mitigate on R-EDGE (CAR on the inside→outside direction for TCP/80 SYNs):
@@ -218,7 +212,6 @@ interface gi0/0
 
 ### Step 6 — Odd & legacy L3/L4 attacks
 > **What's happening:** Land, teardrop, oversized pings — classics that modern stacks just drop or reassemble. The point is seeing WHY they're dead (kernel hardening, reassembly) rather than assuming they still work.  **What you should see:** Nothing breaks; Wireshark shows the malformed/oversized packets being discarded. Document each one.
-
 
 ```python
 # scapy on STAGE — Land (src=dst, sport=dport)
@@ -236,7 +229,6 @@ hping3 --icmp --flood 203.0.114.2
 
 ### Step 7 — Defender wrap-up
 > **What's happening:** The blue-team pass: tighten exposure, add logging, and write the memo describing exactly what the internet can reach and why.  **What you should see:** `show access-lists` shows hits on your DB restriction; the exposure memo is complete and defensible.
-
 
 - Tighten exposure: remove any DNAT you don't need; ACL inside→DB (`access-list 120 permit tcp host 10.40.0.50 host 10.40.0.20 eq 22` + deny ip any host 10.40.0.20 on Gi0/1 in).
 - `logging buffered 64000 debugging` — watch spoof drops and rate-limit hits.

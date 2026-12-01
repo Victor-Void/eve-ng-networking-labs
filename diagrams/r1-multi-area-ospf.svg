@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="712" height="762" viewBox="0 0 712 762" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">Multi-Area OSPF WAN — R1 — EVE-NG LAB · ROUTING · R1</title>
+<desc id="d">Three sites on a transit WAN · areas 0/1/2 · LSA types · summarisation · MD5 auth</desc>
+<rect width="712" height="762" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · ROUTING · R1</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">Multi-Area OSPF WAN — R1</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">Three sites on a transit WAN · areas 0/1/2 · LSA types · summarisation · MD5 auth</text>
+<line x1="0" y1="92" x2="644.0" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(283.35,140.00)">
+<rect x="-84.0" y="-18.0" width="168.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-83.7" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRANSIT</text>
+<text x="-80.3" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRANSIT</text>
+<text x="-82.0" y="-26.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRANSIT</text>
+<text x="-82.0" y="-23.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRANSIT</text>
+<text x="-82.0" y="-25.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">TRANSIT</text>
+<rect x="-260.0" y="178.0" width="520.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-259.7" y="171.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OSPF AREAS</text>
+<text x="-256.3" y="171.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OSPF AREAS</text>
+<text x="-258.0" y="169.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OSPF AREAS</text>
+<text x="-258.0" y="172.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OSPF AREAS</text>
+<text x="-258.0" y="171.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">OSPF AREAS</text>
+<rect x="-90.0" y="374.0" width="180.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-89.7" y="367.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SITE HQ</text>
+<text x="-86.3" y="367.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SITE HQ</text>
+<text x="-88.0" y="365.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SITE HQ</text>
+<text x="-88.0" y="368.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SITE HQ</text>
+<text x="-88.0" y="367.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">SITE HQ</text>
+<path d="M-36.96,88.0 L-36.96,135.00 Q-36.96,142.00 -43.96,142.00 L-169.00,142.00 Q-176.00,142.00 -176.00,149.00 L-176.0,196.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-176.00,196.00 L-179.50,189.00 L-172.50,189.00 Z" fill="#334155"/>
+<text x="-108.2" y="132.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.4/30</text>
+<text x="-104.8" y="132.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.4/30</text>
+<text x="-106.5" y="130.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.4/30</text>
+<text x="-106.5" y="134.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.4/30</text>
+<text x="-106.5" y="132.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">10.0.0.4/30</text>
+<path d="M0.0,88.0 L0.0,196.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M0.00,196.00 L-3.50,189.00 L3.50,189.00 Z" fill="#334155"/>
+<text x="-1.7" y="161.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.0/30</text>
+<text x="1.7" y="161.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.0/30</text>
+<text x="0.0" y="159.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.0/30</text>
+<text x="0.0" y="163.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.0/30</text>
+<text x="0.0" y="161.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">10.0.0.0/30</text>
+<path d="M36.96,88.0 L36.96,135.00 Q36.96,142.00 43.96,142.00 L169.00,142.00 Q176.00,142.00 176.00,149.00 L176.0,196.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M176.00,196.00 L172.50,189.00 L179.50,189.00 Z" fill="#334155"/>
+<text x="104.8" y="132.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.8/30</text>
+<text x="108.2" y="132.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.8/30</text>
+<text x="106.5" y="130.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.8/30</text>
+<text x="106.5" y="134.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">10.0.0.8/30</text>
+<text x="106.5" y="132.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">10.0.0.8/30</text>
+<path d="M0.0,284.0 L0.0,392.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M0.00,392.00 L-3.50,385.00 L3.50,385.00 Z" fill="#334155"/>
+<text x="9.3" y="341.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">Gi0/1 · trunk dot1q 10/20/30</text>
+<text x="12.7" y="341.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">Gi0/1 · trunk dot1q 10/20/30</text>
+<text x="11.0" y="339.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">Gi0/1 · trunk dot1q 10/20/30</text>
+<text x="11.0" y="343.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">Gi0/1 · trunk dot1q 10/20/30</text>
+<text x="11.0" y="341.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">Gi0/1 · trunk dot1q 10/20/30</text>
+<g><rect x="-66.0" y="0.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-65.3" y="9.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-50.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-50.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">WAN</text>
+<text x="-50.0" y="52.0" font-size="10.5" fill="#475569">ABR</text>
+<text x="-50.0" y="66.0" font-size="10.5" fill="#475569">3 × /30 transit</text>
+<g><rect x="-242.0" y="196.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-241.3" y="205.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-226.0" y="215.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-226.0" y="234.0" font-size="13.5" font-weight="600" fill="#0f172a">R-BR1</text>
+<text x="-226.0" y="248.0" font-size="10.5" fill="#475569">Lo0 10.1.1.1</text>
+<text x="-226.0" y="262.0" font-size="10.5" fill="#475569">area 1</text>
+<g><rect x="-66.0" y="196.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-65.3" y="205.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-50.0" y="215.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-50.0" y="234.0" font-size="13.5" font-weight="600" fill="#0f172a">R-HQ</text>
+<text x="-50.0" y="248.0" font-size="10.5" fill="#475569">area 0</text>
+<text x="-50.0" y="262.0" font-size="10.5" fill="#475569">ABR → SW-HQ</text>
+<g><rect x="110.0" y="196.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="110.7" y="205.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="126.0" y="215.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="126.0" y="234.0" font-size="13.5" font-weight="600" fill="#0f172a">R-BR2</text>
+<text x="126.0" y="248.0" font-size="10.5" fill="#475569">Lo0 10.2.2.1</text>
+<text x="126.0" y="262.0" font-size="10.5" fill="#475569">area 2</text>
+<g><rect x="-72.0" y="392.0" width="144.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+<rect x="-71.3" y="401.0" width="4" height="70.0" rx="2.0" fill="#0f766e"/></g>
+<text x="-56.0" y="411.0" font-size="8.5" fill="#0f766e" letter-spacing="0.9">SWITCH</text>
+<text x="-56.0" y="430.0" font-size="13.5" font-weight="600" fill="#0f172a">SW-HQ</text>
+<text x="-56.0" y="444.0" font-size="10.5" fill="#475569">IOSvL2</text>
+<text x="-56.0" y="458.0" font-size="10.5" fill="#475569">SVIs = host VLANs</text>
+</g>
+<line x1="0" y1="660.0" x2="644.0" y2="660.0" stroke="#e2e8f0"/>
+<text x="0.0" y="684.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,680.8 L104.0,680.8" stroke="#334155" stroke-width="1.7"/>
+<text x="112.0" y="684.0" font-size="9.5" fill="#475569" letter-spacing="0.7">OSPF-ENABLED LINK</text>
+</g></svg>

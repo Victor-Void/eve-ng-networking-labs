@@ -42,8 +42,7 @@ ens3 · 10.20.0.254    Gi0/1 · 10.20.0.1
 "corp" L2 · 10.20.0.0/24 (SRV ens3 ↔ R-INET Gi0/1)
                       Lo0 10.20.1.1/24 = corporate target
 ```
-![Editorial diagram](../../diagrams/v3-openvpn-wireguard.png)
-
+![OpenVPN & WireGuard Remote Access — V3: SRV, R-INET, CLI](../../diagrams/v3-openvpn-wireguard.svg)
 
 **Cabling:**
 
@@ -66,7 +65,6 @@ R-INET: Lo0 10.20.1.1/24 as an extra corporate target behind it
 
 ### OpenVPN — server (SRV)
 > **What's happening:** You're building your own small PKI: a CA, then a server certificate signed by it (plus a client cert later). `easyrsa gen-dh` creates the Diffie-Hellman params for key exchange. The server.conf turns the machine into a VPN endpoint: pushes the corporate route to clients, uses TLS-auth as an extra handshake key.  **What you should see:** `systemctl status openvpn-server@server` active; `tail /var/log/openvpn-status.log` shows the connected client list once Step 2's client connects.
-
 
 ```bash
 sudo apt update && sudo apt install -y openvpn easy-rsa
@@ -113,7 +111,6 @@ sudo systemctl enable --now openvpn-server@server
 ### OpenVPN — client (CLI)
 > **What's happening:** The client only needs the four files (CA, cert, key, tls-auth key) and a `remote` line pointing at the server — it authenticates itself with its certificate.  **What you should see:** `ip addr` shows a new `tun0` interface with 10.8.0.x; `ping 10.20.0.254` and `10.20.1.1` work — those routes were pushed by the server.
 
-
 Copy `ca.crt`, `client1.crt`, `client1.key`, `tls-auth.key` (WinSCP), then:
 
 ```
@@ -135,7 +132,6 @@ sudo openvpn --config client1.ovpn
 
 ### WireGuard — server (SRV)
 > **What's happening:** WireGuard's model is different: each peer gets a public/private keypair, and the config lists exactly which IPs each peer may use (`AllowedIPs`) — no handshake negotiation, just static keys. `PostUp` runs the NAT rule when the interface comes up.  **What you should see:** `wg show` lists the peer and — after the client connects — a `latest handshake` timestamp and transfer counters.
-
 
 ```bash
 sudo apt install -y wireguard

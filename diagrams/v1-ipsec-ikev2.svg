@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="426" viewBox="0 0 1042 426" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">Site-to-Site IPsec (IKEv2) — V1 — EVE-NG LAB · VPN · V1</title>
+<desc id="d">VTI versus crypto map over one internet router · IKEv2 · NAT-T seen in Wireshark</desc>
+<rect width="1042" height="426" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · VPN · V1</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">Site-to-Site IPsec (IKEv2) — V1</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">VTI versus crypto map over one internet router · IKEv2 · NAT-T seen in Wireshark</text>
+<line x1="0" y1="92" x2="974.0" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(488.00,140.00)">
+<rect x="-486.0" y="-18.0" width="972.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-485.7" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PUBLIC TRANSPORT</text>
+<text x="-482.3" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PUBLIC TRANSPORT</text>
+<text x="-484.0" y="-26.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PUBLIC TRANSPORT</text>
+<text x="-484.0" y="-23.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PUBLIC TRANSPORT</text>
+<text x="-484.0" y="-25.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">UNDERLAY · PUBLIC TRANSPORT</text>
+<path d="M-308.0,44.0 L-98.0,44.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-98.00,44.00 L-105.00,47.50 L-105.00,40.50 Z" fill="#334155"/>
+<text x="-204.7" y="34.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30</text>
+<text x="-201.3" y="34.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30</text>
+<text x="-203.0" y="32.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30</text>
+<text x="-203.0" y="36.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30</text>
+<text x="-203.0" y="34.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30</text>
+<path d="M106.0,44.0 L316.0,44.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M316.00,44.00 L309.00,47.50 L309.00,40.50 Z" fill="#334155"/>
+<text x="209.3" y="34.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">203.0.113.0/30</text>
+<text x="212.7" y="34.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">203.0.113.0/30</text>
+<text x="211.0" y="32.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">203.0.113.0/30</text>
+<text x="211.0" y="36.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">203.0.113.0/30</text>
+<text x="211.0" y="34.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">203.0.113.0/30</text>
+<path d="M-388.0,88.0 L-388.00,155.00 Q-388.00,162.00 -381.00,162.00 L385.00,162.00 Q392.00,162.00 392.00,155.00 L392.0,88.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M392.00,88.00 L395.50,95.00 L388.50,95.00 Z" fill="#334155"/>
+<text x="0.3" y="152.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">Tu0 · 172.16.12.0/30 · ESP</text>
+<text x="3.7" y="152.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">Tu0 · 172.16.12.0/30 · ESP</text>
+<text x="2.0" y="150.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">Tu0 · 172.16.12.0/30 · ESP</text>
+<text x="2.0" y="154.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">Tu0 · 172.16.12.0/30 · ESP</text>
+<text x="2.0" y="152.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">Tu0 · 172.16.12.0/30 · ESP</text>
+<g><rect x="-468.0" y="0.0" width="160.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-467.3" y="9.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-452.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-452.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">R-A</text>
+<text x="-452.0" y="52.0" font-size="10.5" fill="#475569">IOSv · 198.51.100.2</text>
+<text x="-452.0" y="66.0" font-size="10.5" fill="#475569">Lo0 10.1.1.1/24</text>
+<g><rect x="-98.0" y="0.0" width="204.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-97.3" y="9.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-82.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-82.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">R-INET</text>
+<text x="-82.0" y="52.0" font-size="10.5" fill="#475569">IOSv · transit</text>
+<text x="-82.0" y="66.0" font-size="10.5" fill="#475569">198.51.100.1 · 203.0.113.1</text>
+<g><rect x="316.0" y="0.0" width="152.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="316.7" y="9.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="332.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="332.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">R-B</text>
+<text x="332.0" y="52.0" font-size="10.5" fill="#475569">IOSv · 203.0.113.2</text>
+<text x="332.0" y="66.0" font-size="10.5" fill="#475569">Lo0 10.2.2.1/24</text>
+</g>
+<line x1="0" y1="324.0" x2="974.0" y2="324.0" stroke="#e2e8f0"/>
+<text x="0.0" y="348.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,344.8 L104.0,344.8" stroke="#334155" stroke-width="1.7"/>
+<text x="112.0" y="348.0" font-size="9.5" fill="#475569" letter-spacing="0.7">PHYSICAL / UNDERLAY</text>
+<path d="M394.729,344.8 L424.729,344.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="432.729" y="348.0" font-size="9.5" fill="#475569" letter-spacing="0.7">IPSEC TUNNEL</text>
+</g></svg>

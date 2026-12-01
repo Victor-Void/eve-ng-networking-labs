@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="779" viewBox="0 0 800 779" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">Splunk Capstone — P4 — EVE-NG LAB · PALO ALTO · P4</title>
+<desc id="d">Firewall and network syslog into Splunk · one attack followed end-to-end to an alert</desc>
+<rect width="800" height="779" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · PALO ALTO · P4</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">Splunk Capstone — P4</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">Firewall and network syslog into Splunk · one attack followed end-to-end to an alert</text>
+<line x1="0" y1="92" x2="732.4" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(303.00,122.00)">
+<rect x="-301.0" y="0.0" width="602.0" height="136.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-300.7" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST L2 · 198.51.100.0/24</text>
+<text x="-297.3" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST L2 · 198.51.100.0/24</text>
+<text x="-299.0" y="-8.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST L2 · 198.51.100.0/24</text>
+<text x="-299.0" y="-5.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST L2 · 198.51.100.0/24</text>
+<text x="-299.0" y="-7.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">UNTRUST L2 · 198.51.100.0/24</text>
+<rect x="-281.0" y="226.0" width="188.0" height="111.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-280.7" y="219.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-277.3" y="219.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-279.0" y="217.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-279.0" y="220.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-279.0" y="219.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<rect x="81.0" y="409.0" width="228.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="81.3" y="402.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SIEM · LOG COLLECTOR</text>
+<text x="84.7" y="402.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SIEM · LOG COLLECTOR</text>
+<text x="83.0" y="400.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SIEM · LOG COLLECTOR</text>
+<text x="83.0" y="403.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">SIEM · LOG COLLECTOR</text>
+<text x="83.0" y="402.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">SIEM · LOG COLLECTOR</text>
+<path d="M-187.0,112.0 L-187.0,244.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-187.00,244.00 L-190.50,237.00 L-183.50,237.00 Z" fill="#334155"/>
+<text x="-177.7" y="181.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-174.3" y="181.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-176.0" y="179.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-176.0" y="183.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-176.0" y="181.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<path d="M-115.0,112.0 L-115.00,143.00 Q-115.00,150.00 -108.00,150.00 L134.24,150.00 Q141.24,150.00 141.24,157.00 L141.24,427.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M141.24,427.00 L137.74,420.00 L144.74,420.00 Z" fill="#334155"/>
+<text x="11.4" y="140.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">syslog UDP/514</text>
+<text x="14.8" y="140.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">syslog UDP/514</text>
+<text x="13.1" y="138.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">syslog UDP/514</text>
+<text x="13.1" y="142.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">syslog UDP/514</text>
+<text x="13.1" y="140.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">syslog UDP/514</text>
+<path d="M195.0,112.0 L195.00,143.00 Q195.00,150.00 202.00,150.00 L234.08,150.00 Q241.08,150.00 241.08,157.00 L241.08,427.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M241.08,427.00 L237.58,420.00 L244.58,420.00 Z" fill="#334155"/>
+<text x="250.4" y="291.9" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">syslog UDP/514</text>
+<text x="253.8" y="291.9" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">syslog UDP/514</text>
+<text x="252.1" y="290.2" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">syslog UDP/514</text>
+<text x="252.1" y="293.6" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">syslog UDP/514</text>
+<text x="252.1" y="291.9" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">syslog UDP/514</text>
+<g><rect x="-277.0" y="24.0" width="180.0" height="88.0" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<rect x="-276.3" y="33.0" width="4" height="70.0" rx="2.0" fill="#c2410c"/></g>
+<text x="-261.0" y="43.0" font-size="8.5" fill="#c2410c" letter-spacing="0.9">FIREWALL</text>
+<text x="-261.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">PA-VM</text>
+<text x="-261.0" y="76.0" font-size="10.5" fill="#475569">e1/1 · 198.51.100.2</text>
+<text x="-261.0" y="90.0" font-size="10.5" fill="#475569">log forwarding profile</text>
+<g><rect x="113.0" y="24.0" width="164.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="113.7" y="33.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="129.0" y="43.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="129.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">R-EXT</text>
+<text x="129.0" y="76.0" font-size="10.5" fill="#475569">Gi0/0 · 198.51.100.1</text>
+<text x="129.0" y="90.0" font-size="10.5" fill="#475569">logging host</text>
+<g><rect x="99.0" y="427.0" width="192.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<rect x="99.7" y="436.0" width="4" height="70.0" rx="2.0" fill="#6d28d9"/></g>
+<text x="115.0" y="446.0" font-size="8.5" fill="#6d28d9" letter-spacing="0.9">SIEM</text>
+<text x="115.0" y="465.0" font-size="13.5" font-weight="600" fill="#0f172a">SPLUNK</text>
+<text x="115.0" y="479.0" font-size="10.5" fill="#475569">198.51.100.10</text>
+<text x="115.0" y="493.0" font-size="10.5" fill="#475569">pan:traffic · pan:threat</text>
+<g><rect x="-263.0" y="244.0" width="152.0" height="75.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<rect x="-262.3" y="253.0" width="4" height="57.0" rx="2.0" fill="#475569"/></g>
+<text x="-247.0" y="263.0" font-size="8.5" fill="#475569" letter-spacing="0.9">HOST</text>
+<text x="-247.0" y="282.0" font-size="13.5" font-weight="600" fill="#0f172a">CLI</text>
+<text x="-247.0" y="296.0" font-size="10.5" fill="#475569">ens3 · 10.10.10.50</text>
+</g>
+<line x1="0" y1="677.0" x2="732.4" y2="677.0" stroke="#e2e8f0"/>
+<text x="0.0" y="701.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,697.8 L104.0,697.8" stroke="#334155" stroke-width="1.7"/>
+<text x="112.0" y="701.0" font-size="9.5" fill="#475569" letter-spacing="0.7">USER TRAFFIC</text>
+<path d="M303.092,697.8 L333.092,697.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="341.092" y="701.0" font-size="9.5" fill="#475569" letter-spacing="0.7">SYSLOG / LOG FLOW</text>
+</g></svg>

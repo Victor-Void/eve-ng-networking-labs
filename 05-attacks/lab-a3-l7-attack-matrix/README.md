@@ -36,21 +36,24 @@ An attacker inside a small office LAN: a colleague's machine and an internal web
 ## Topology
 
 ```
-         ┌────────────┐
-         │   R-EDGE   │
-         │ DHCP + NAT │
-         └──────│─────┘
-                │ Gi0/0 · access vlan 10
-                │
-┌───────────────┴────────────────────────────┐
-│   flat VLAN 10 · 10.50.10.0/24 — on-path   │
-│ ┌──────────┐  ┌──────────┐ ┌─────────────┐ │
-│ │PC1 · .50 │  │KALI · .66│ │SRV-WEB · .10│ │
-│ └──────────┘  └──────────┘ └─────────────┘ │
-└────────────────────────────────────────────┘
+            ┌──────────────┐
+            │    R-EDGE    │
+            │  DHCP + NAT  │
+            └──────┬───────┘
+                   │Gi0/0 · access VLAN 10
+            ┌──────┴─────────┐
+            │      SW1       │
+            │     IOSvL2     │
+            └─┬────┬────┬────┘
+              │    │    │
+      ┌───────┘    └─┐  └────────────┐
+┌─────┴──────┐ ┌─────┴──────┐  ┌─────┴──────┐
+│    PC1     │ │    KALI    │  │  SRV-WEB   │
+│   Debian   │ │    Kali    │  │   Debian   │
+└────────────┘ └────────────┘  └────────────┘
+ 10.50.10.50   10.50.10.66   10.50.10.10
 ```
-![Editorial diagram](../../diagrams/a3-l7-attack-matrix.png)
-
+![L7 Attack Matrix + Detection — A3: R-EDGE, SW1, PC1, KALI, SRV-WEB](../../diagrams/a3-l7-attack-matrix.svg)
 
 **Cabling / addressing:**
 
@@ -77,7 +80,6 @@ R-EDGE: Lo0 100.64.0.1/32 (NAT target), DHCP pool 10.50.10.100-150
 
 ### Step 1 — Build and base-configure
 > **What's happening:** A flat office LAN: victim, server, and attacker on one segment — the on-path position that makes every later attack possible.  **What you should see:** PC1 gets a DHCP lease and can reach SRV-WEB; the `/admin` page returns 401 (the brute-force target).
-
 
 1. New lab `A3-L7-Matrix`. Nodes: R-EDGE (IOSv 512MB), SW1 (IOSvL2 768MB), SRV-WEB/PC1 (Debian 1GB), KALI (2GB).
 2. Cable; all hosts in one flat VLAN 10.
@@ -110,7 +112,6 @@ sudo htpasswd -c /etc/nginx/.htpasswd admin        # weak password on purpose
 ### Step 2 — ARP MITM + live sniffing (bettercap)
 > **What's happening:** bettercap re-plays the ARP poisoning from A1 but adds a sniffer — you're now the transparent wire between victim and gateway.  **What you should see:** bettercap prints PC1's HTTP requests live; HTTPS shows only domains (SNI) — the reason HTTPS-only matters.
 
-
 ```bash
 # KALI
 sudo bettercap -iface eth0
@@ -127,7 +128,6 @@ curl http://10.50.10.10/
 ### Step 3 — Transparent MITM proxy (mitmproxy)
 > **What's happening:** iptables redirects port 80 into mitmproxy, which now edits/inspects the stream before forwarding. HTTPS fails because the interception CA isn't trusted — the same problem enterprises solve with their own CA (Lab P2).  **What you should see:** mitmproxy lists the flows with full URLs and headers; the `-k` curl for HTTPS warns about the certificate.
 
-
 ```bash
 # KALI — while ARP MITM is running
 sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 8080
@@ -141,7 +141,6 @@ curl http://10.50.10.10/admin/ -u admin:admin
 
 ### Step 4 — DNS spoofing
 > **What's happening:** Because the attacker answers DNS queries first (ARP MITM carries the request through them), `bank.local` resolves to the attacker's page instead of the real server.  **What you should see:** `curl http://bank.local` returns the fake page from Kali. Note how DoH/DoT and DNSSEC kill this class of attack.
-
 
 ```bash
 # KALI — inside bettercap (Step 2 session)
@@ -160,7 +159,6 @@ curl http://bank.local
 ### Step 5 — Credential brute force → fail2ban
 > **What's happening:** hydra tries password lists against SSH and the basic-auth page. fail2ban watches auth logs and bans the source IP after N failures — automation defending against automation.  **What you should see:** Before: `/var/log/auth.log` floods with failures. After: `fail2ban-client status sshd` shows the ban; further attempts get connection refused/timeout.
 
-
 ```bash
 # KALI — small list keeps it fast
 echo -e "admin:admin\nadmin:password\nadmin:123456" > ~/creds.txt
@@ -178,7 +176,6 @@ Re-run hydra.
 ### Step 6 — Slow HTTP DoS
 > **What's happening:** slowhttptest opens connections and trickles bytes, holding worker threads hostage. Timeout tuning makes the server give up on dead connections.  **What you should see:** `ss -tan` shows hundreds of ESTABLISHED sockets from the attacker; after nginx timeouts, the count stays sane and legit requests complete.
 
-
 ```bash
 # KALI
 slowhttptest -c 1000 -H -i 10 -r 200 -u http://10.50.10.10/ -p 3
@@ -191,7 +188,6 @@ ss -s ; ss -tan | grep 10.50.10.66 | wc -l
 
 ### Step 7 — The blue-team half: detection table
 > **What's happening:** The wrap-up: every attack you ran leaves artifacts — your job is to map attack → log → detection. This is literally SOC work.  **What you should see:** A filled table with a working detection for each of the five attacks (DAI counters, auth.log, nginx logs, ARP cache, connection counts).
-
 
 Fill this table in `notes.md` — one row per attack:
 
@@ -207,7 +203,6 @@ Optional: forward SRV-WEB auth.log + nginx logs to Splunk (Lab P4 pattern) and b
 
 ### Step 8 — Defense round
 > **What's happening:** Re-enable DAI and the entire on-path suite starves: no MITM, no sniffing, no DNS spoof — because the position itself is gone.  **What you should see:** bettercap shows no victims; `show ip arp inspection statistics` proves the drops. That's defense-in-depth at L2.
-
 
 Enable DAI + snooping on SW1 (from Lab A1) → re-run bettercap ARP spoof.
 ✅ MITM fails → mitmproxy/dns.spoof/net.sniff all starve (they need the on-path position). Save the `show ip arp inspection statistics` proof.

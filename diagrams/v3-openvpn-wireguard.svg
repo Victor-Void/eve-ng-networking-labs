@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="857" height="435" viewBox="0 0 857 435" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">OpenVPN &amp; WireGuard Remote Access — V3 — EVE-NG LAB · VPN · V3</title>
+<desc id="d">Own PKI on a Debian server, compared with a WireGuard peer · split versus full tunnel</desc>
+<rect width="857" height="435" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · VPN · V3</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">OpenVPN &amp; WireGuard Remote Access — V3</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">Own PKI on a Debian server, compared with a WireGuard peer · split versus full tunnel</text>
+<line x1="0" y1="92" x2="789.5" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(346.00,122.00)">
+<rect x="-344.0" y="0.0" width="688.0" height="149.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-343.7" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INET L2 · 203.0.113.0/24</text>
+<text x="-340.3" y="-7.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INET L2 · 203.0.113.0/24</text>
+<text x="-342.0" y="-8.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INET L2 · 203.0.113.0/24</text>
+<text x="-342.0" y="-5.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">INET L2 · 203.0.113.0/24</text>
+<text x="-342.0" y="-7.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">INET L2 · 203.0.113.0/24</text>
+<path d="M-248.0,125.0 L-248.00,182.00 Q-248.00,189.00 -241.00,189.00 L-7.00,189.00 Q0.00,189.00 0.00,182.00 L0.0,125.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M0.00,125.00 L3.50,132.00 L-3.50,132.00 Z" fill="#334155"/>
+<text x="9.3" y="160.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">corp L2 · 10.20.0.0/24 · ens3 ↔ Gi0/1</text>
+<text x="12.7" y="160.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">corp L2 · 10.20.0.0/24 · ens3 ↔ Gi0/1</text>
+<text x="11.0" y="158.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">corp L2 · 10.20.0.0/24 · ens3 ↔ Gi0/1</text>
+<text x="11.0" y="162.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">corp L2 · 10.20.0.0/24 · ens3 ↔ Gi0/1</text>
+<text x="11.0" y="160.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">corp L2 · 10.20.0.0/24 · ens3 ↔ Gi0/1</text>
+<g><rect x="-320.0" y="24.0" width="144.0" height="101.0" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<rect x="-319.3" y="33.0" width="4" height="83.0" rx="2.0" fill="#4338ca"/></g>
+<text x="-304.0" y="43.0" font-size="8.5" fill="#4338ca" letter-spacing="0.9">SERVER</text>
+<text x="-304.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">SRV</text>
+<text x="-304.0" y="76.0" font-size="10.5" fill="#475569">VPN server</text>
+<text x="-304.0" y="90.0" font-size="10.5" fill="#475569">ens4 203.0.113.10</text>
+<text x="-304.0" y="104.0" font-size="10.5" fill="#475569">ens3 10.20.0.254</text>
+<g><rect x="-132.0" y="24.0" width="264.0" height="101.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-131.3" y="33.0" width="4" height="83.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-116.0" y="43.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-116.0" y="62.0" font-size="13.5" font-weight="600" fill="#0f172a">R-INET</text>
+<text x="-116.0" y="76.0" font-size="10.5" fill="#475569">IOSv · transit</text>
+<text x="-116.0" y="90.0" font-size="10.5" fill="#475569">Gi0/0 203.0.113.1 · Gi0/1 10.20.0.1</text>
+<text x="-116.0" y="104.0" font-size="10.5" fill="#475569">Lo0 10.20.1.1 · corp target</text>
+<g><rect x="176.0" y="30.5" width="144.0" height="88.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<rect x="176.7" y="39.5" width="4" height="70.0" rx="2.0" fill="#475569"/></g>
+<text x="192.0" y="49.5" font-size="8.5" fill="#475569" letter-spacing="0.9">HOST</text>
+<text x="192.0" y="68.5" font-size="13.5" font-weight="600" fill="#0f172a">CLI</text>
+<text x="192.0" y="82.5" font-size="10.5" fill="#475569">remote user</text>
+<text x="192.0" y="96.5" font-size="10.5" fill="#475569">ens3 203.0.113.20</text>
+</g>
+<line x1="0" y1="333.0" x2="789.5" y2="333.0" stroke="#e2e8f0"/>
+<text x="0.0" y="357.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,353.8 L104.0,353.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="112.0" y="357.0" font-size="9.5" fill="#475569" letter-spacing="0.7">SECOND L2 · CORP</text>
+</g></svg>

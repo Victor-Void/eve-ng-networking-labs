@@ -37,29 +37,24 @@ An insider threat or planted device in a branch office whose switch also carries
 ## Topology
 
 ```
-         ┌────────────┐
-         │   R-EDGE   │
-         │ DHCP + GW  │
-         └──────│─────┘
-                │ Gi0/0 · trunk (10,20)
-                │
-         ┌──────┴─────┐   ┌────────────┐
-         │    SW1     ├───┤    SW2     │
-         │  (IOSvL2)  │   │  (IOSvL2)  │
-         └──────┬─────┘   └────────────┘
-                │      trunk     │
-                │                │
-                │ access vlan 10 │ access vlan 20
-┌───────────────┴────────┐ ┌─────┴──────┐
-│    VLAN 10 (access)    │ │    SRV     │
-│┌─────────┐ ┌──────────┐│ │10.30.20.10 │
-││PC1 · .50│ │KALI · .66││ └────────────┘
-│└─────────┘ └──────────┘│
-└────────────────────────┘
-(SW1 Gi0/3 spare — KALI arrives in Lab S2)
+           ┌──────────────┐
+           │    R-EDGE    │
+           │  DHCP + GW   │
+           └──────┬───────┘
+          ┌───────┘
+  ┌───────┴──────┐        ┌──────────────┐
+  │     SW1      │        │     SW2      │
+  │    IOSvL2    ├────────┤    IOSvL2    │
+  └──┬────────┬──┘        └────────┬─────┘
+     │Gi0/1   │     Gi0/2          │Gi0/1
+     │        └────┐               │
+┌────┴─────┐ ┌─────┴──────┐  ┌─────┴──────┐
+│   PC1    │ │    KALI    │  │    SRV     │
+│ VLAN 10  │ │  VLAN 10   │  │  VLAN 20   │
+└──────────┘ └────────────┘  └────────────┘
+ 10.30.10.50  10.30.10.66    10.30.20.10
 ```
-![Editorial diagram](../../diagrams/a1-l2-attack-matrix.png)
-
+![L2 Attack Matrix — A1: R-EDGE, SW1, SW2, PC1, KALI, SRV](../../diagrams/a1-l2-attack-matrix.svg)
 
 **Cabling / addressing:**
 
@@ -87,7 +82,6 @@ Native VLAN 99 everywhere, nonegotiate — from day one
 
 ### Step 1 — Build and base-configure
 > **What's happening:** A branch with a user VLAN AND a server VLAN — the flat-trust environment you're about to abuse.  **What you should see:** PC1 reaches SRV across the VLANs (`ping 10.30.20.10`) — inter-VLAN routing is on by default; that's your first finding.
-
 
 1. New lab `A1-L2-Matrix`. Nodes: R-EDGE (IOSv 512MB), SW1/SW2 (IOSvL2 768MB), SRV/PC1 (Linux 1GB), KALI (Linux 2GB).
 2. Cable per the list above; start everything.
@@ -125,7 +119,6 @@ ip dhcp pool V10
 ### Step 2 — Recon (document the flat-trust problem)
 > **What's happening:** You scan from a user port and find servers on the OTHER VLAN — a discovery that should never be possible in a properly segmented network.  **What you should see:** nmap shows 10.30.20.10 with open 22/80 — the finding that motivates the whole lab.
 
-
 ```bash
 # KALI
 nmap -sn 10.30.10.0/24          # who's on my VLAN
@@ -135,7 +128,6 @@ nmap -sV -p 22,80,443 10.30.20.10   # servers, ACROSS the VLAN via routing
 
 ### Step 3 — Rogue DHCP + DHCP starvation → snooping + rate limit
 > **What's happening:** Starvation exhausts the real pool so clients are forced to take offers from your rogue server — which makes YOU the gateway. Snooping trusts only uplinks and rate-limits access ports.  **What you should see:** Before: `show ip dhcp binding` fills with garbage; PC1's lease shows Kali as router. After: pool recovers after `clear ip dhcp binding *` and only CORE's offers are accepted.
-
 
 1. Starve the pool from KALI: `sudo yersinia -I` → `[d]hcp` → attack **1** (DISCOVER flood). Watch `show ip dhcp binding` on R-EDGE fill with bogus leases.
 2. Rogue server (as in Lab S2): `isc-dhcp-server` on KALI with pool `10.30.10.100-200`, router `10.30.10.66` → PC1 renews and gets Kali's gateway.
@@ -155,7 +147,6 @@ interface range gi0/1 - 2       ! access: untrusted + rate limit
 ### Step 4 — Gateway ARP MITM → DAI
 > **What's happening:** Poisoning the gateway ARP makes the attacker the man-in-the-middle for the entire VLAN — and since cross-VLAN traffic transits the gateway, the attacker sees THAT too. DAI validates ARP against the snooping bindings.  **What you should see:** Before: `ip neigh` on PC1 maps the gateway to Kali's MAC, and Kali's tcpdump shows PC1↔server traffic. After: `show ip arp inspection statistics` shows drops and the MITM dies.
 
-
 1. KALI: `sudo ettercap -T -i eth0 -M arp:remote /10.30.10.1// /10.30.10.50//`
 2. PC1: `ip neigh` → 10.30.10.1 = **KALI's MAC**. KALI `sudo tcpdump -i eth0 -n` shows PC1's flows — including PC1→10.30.20.10 (cross-VLAN traffic transits the gateway, so you see it all).
 3. Mitigate (SW1+SW2, snooping already on):
@@ -172,7 +163,6 @@ interface gi0/3
 ### Step 5 — Cross-VLAN ARP probe (teaching moment)
 > **What's happening:** You try to poison a host on the other VLAN — and it fails because ARP is Layer-2 and routers don't forward it. The takeaway: L2 attacks don't cross routers, and they don't have to, because the gateway MITM already sees that traffic.  **What you should see:** No ARP reply, no effect on SRV. Write the takeaway down — it's an interview answer.
 
-
 ```python
 # KALI — scapy: try to poison SRV's ARP from VLAN 10
 from scapy.all import send
@@ -183,7 +173,6 @@ send(ARP(op=2, pdst="10.30.20.10", psrc="10.30.20.1",
 
 ### Step 6 — STP root hijack → root guard / BPDU guard
 > **What's happening:** The attacker floods BPDUs claiming priority 0 — STP has no authentication, so it believes the attacker and re-converges the whole topology (traffic stutters, paths reroute). Root guard refuses BPDUs on designated ports; BPDU guard shuts the port down.  **What you should see:** Before: `show spanning-tree` root becomes 00:11:22:33:44:55. After: the attacker port err-disables; `show spanning-tree` shows the switch as root again.
-
 
 1. Temporarily disable BPDU guard on the attacker port (SW1):
 ```
@@ -214,7 +203,6 @@ interface gi0/2
 ### Step 7 — VLAN hop attempt
 > **What's happening:** The double-tag trick tries to ride the native VLAN into another VLAN — hardening (unused native + nonegotiate) kills the outer tag.  **What you should see:** Wireshark shows the crafted frame dying at the trunk — no reply from VLAN 20.
 
-
 ```python
 # KALI — scapy: outer = native (99), inner = target (20)
 from scapy.all import send
@@ -224,7 +212,6 @@ send(Dot1Q(vlan=99)/Dot1Q(vlan=20)/IP(dst="10.30.20.10")/ICMP())
 
 ### Step 8 — Full re-test
 > **What's happening:** All four attacks against the hardened switch — a regression test to prove the mitigations survive together.  **What you should see:** Every attack fails cleanly; each show command confirms the corresponding defense is still active.
-
 
 Run all four attacks against the fully hardened switch (snooping, DAI, root guard, bpduguard, native hardening, port-security `maximum 2 sticky` on access ports) — every one must fail.
 

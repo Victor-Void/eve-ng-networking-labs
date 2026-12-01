@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="892" height="749" viewBox="0 0 892 749" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">PA VPNs: Multi-Vendor IPsec + GlobalProtect — P3 — EVE-NG LAB · PALO ALTO · P3</title>
+<desc id="d">PA ↔ Cisco IKEv2 interop plus a GlobalProtect client · compared against WireGuard</desc>
+<rect width="892" height="749" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · PALO ALTO · P3</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">PA VPNs: Multi-Vendor IPsec + GlobalProtect — P3</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">PA ↔ Cisco IKEv2 interop plus a GlobalProtect client · compared against WireGuard</text>
+<line x1="0" y1="92" x2="824.3" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(413.13,140.00)">
+<rect x="-104.0" y="-18.0" width="208.0" height="111.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-103.7" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST</text>
+<text x="-100.3" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST</text>
+<text x="-102.0" y="-26.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST</text>
+<text x="-102.0" y="-23.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNTRUST</text>
+<text x="-102.0" y="-25.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">UNTRUST</text>
+<rect x="-315.0" y="165.0" width="630.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-314.7" y="158.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">IPSEC PEERS</text>
+<text x="-311.3" y="158.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">IPSEC PEERS</text>
+<text x="-313.0" y="156.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">IPSEC PEERS</text>
+<text x="-313.0" y="159.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">IPSEC PEERS</text>
+<text x="-313.0" y="158.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">IPSEC PEERS</text>
+<rect x="-315.0" y="361.0" width="208.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-314.7" y="354.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-311.3" y="354.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-313.0" y="352.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-313.0" y="355.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<text x="-313.0" y="354.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">TRUST · 10.10.10.0/24</text>
+<path d="M-34.4,75.0 L-34.40,122.00 Q-34.40,129.00 -41.40,129.00 L-204.00,129.00 Q-211.00,129.00 -211.00,136.00 L-211.0,183.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-211.00,183.00 L-214.50,176.00 L-207.50,176.00 Z" fill="#334155"/>
+<text x="-124.4" y="116.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30 · e1/1</text>
+<text x="-121.0" y="116.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30 · e1/1</text>
+<text x="-122.7" y="114.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30 · e1/1</text>
+<text x="-122.7" y="118.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30 · e1/1</text>
+<text x="-122.7" y="116.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">198.51.100.0/30 · e1/1</text>
+<path d="M41.28,75.0 L41.28,122.00 Q41.28,129.00 48.28,129.00 L204.00,129.00 Q211.00,129.00 211.00,136.00 L211.0,183.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M211.00,183.00 L207.50,176.00 L214.50,176.00 Z" fill="#334155"/>
+<text x="50.6" y="105.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">203.0.113.0/30 · Gi0/1</text>
+<text x="54.0" y="105.4" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">203.0.113.0/30 · Gi0/1</text>
+<text x="52.3" y="103.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">203.0.113.0/30 · Gi0/1</text>
+<text x="52.3" y="107.1" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">203.0.113.0/30 · Gi0/1</text>
+<text x="52.3" y="105.4" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">203.0.113.0/30 · Gi0/1</text>
+<path d="M-125.0,220.5 L125.0,227.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M125.00,227.00 L117.91,230.32 L118.09,223.32 Z" fill="#334155"/>
+<text x="-1.7" y="214.2" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">IPsec IKEv2</text>
+<text x="1.7" y="214.2" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">IPsec IKEv2</text>
+<text x="0.0" y="212.5" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">IPsec IKEv2</text>
+<text x="0.0" y="215.8" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">IPsec IKEv2</text>
+<text x="0.0" y="214.2" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">IPsec IKEv2</text>
+<path d="M-211.0,258.0 L-211.0,379.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-211.00,379.00 L-214.50,372.00 L-207.50,372.00 Z" fill="#334155"/>
+<text x="-201.7" y="321.9" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-198.3" y="321.9" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-200.0" y="320.2" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-200.0" y="323.6" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<text x="-200.0" y="321.9" font-size="9.5" fill="#475569" text-anchor="start" letter-spacing="0.55">e1/2 · 10.10.10.0/24</text>
+<g><rect x="-86.0" y="0.0" width="172.0" height="75.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-85.3" y="9.0" width="4" height="57.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-70.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-70.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">R-EXT</text>
+<text x="-70.0" y="52.0" font-size="10.5" fill="#475569">IOSv · internet sim</text>
+<g><rect x="-297.0" y="183.0" width="172.0" height="75.0" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<rect x="-296.3" y="192.0" width="4" height="57.0" rx="2.0" fill="#c2410c"/></g>
+<text x="-281.0" y="202.0" font-size="8.5" fill="#c2410c" letter-spacing="0.9">FIREWALL</text>
+<text x="-281.0" y="221.0" font-size="13.5" font-weight="600" fill="#0f172a">PA-VM</text>
+<text x="-281.0" y="235.0" font-size="10.5" fill="#475569">IPsec + GlobalProtect</text>
+<g><rect x="125.0" y="183.0" width="172.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="125.7" y="192.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="141.0" y="202.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="141.0" y="221.0" font-size="13.5" font-weight="600" fill="#0f172a">R-CISCO</text>
+<text x="141.0" y="235.0" font-size="10.5" fill="#475569">IOSv</text>
+<text x="141.0" y="249.0" font-size="10.5" fill="#475569">Lo0 10.200.200.1/24</text>
+<g><rect x="-297.0" y="379.0" width="172.0" height="88.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<rect x="-296.3" y="388.0" width="4" height="70.0" rx="2.0" fill="#475569"/></g>
+<text x="-281.0" y="398.0" font-size="8.5" fill="#475569" letter-spacing="0.9">HOST</text>
+<text x="-281.0" y="417.0" font-size="13.5" font-weight="600" fill="#0f172a">CLI</text>
+<text x="-281.0" y="431.0" font-size="10.5" fill="#475569">GlobalProtect client</text>
+<text x="-281.0" y="445.0" font-size="10.5" fill="#475569">ens3 · 10.10.10.50</text>
+</g>
+<line x1="0" y1="647.0" x2="824.3" y2="647.0" stroke="#e2e8f0"/>
+<text x="0.0" y="671.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,667.8 L104.0,667.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="112.0" y="671.0" font-size="9.5" fill="#475569" letter-spacing="0.7">IPSEC TUNNEL / TUNNEL-MODE</text>
+</g></svg>

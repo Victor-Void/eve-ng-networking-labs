@@ -11,6 +11,8 @@
 
 | Device | EVE-NG template | RAM | Notes |
 |---|---|---|---|
+| ACC1 | Cisco IOSvL2 | 768 MB | from Lab S1 — attacked and hardened |
+| PC1 | Linux (Debian) | 1024 MB | from Lab S1 — victim / gateway user |
 | KALI | Linux (Kali) | 2048 MB | attacker — added to the S1 topology (eth0) |
 
 ## Goal
@@ -45,8 +47,7 @@ A hostile device plugged into an office/lobby switch port: MAC flooding to blow 
 │ 10.10.10.66 │
 └─────────────┘
 ```
-![Editorial diagram](../../diagrams/s2-l2-attack-defense.png)
-
+![L2 Attack & Defense — S2: ACC1, PC1, KALI](../../diagrams/s2-l2-attack-defense.svg)
 
 Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/gateway user.
 
@@ -63,7 +64,6 @@ Everything else stays exactly as built in S1. PC1 (10.10.10.50) is the victim/ga
 ### Step 1 — Add the attacker node
 > **What's happening:** You're simulating a hostile/unknown device plugged into an office port — Kali gets a normal user VLAN address so it looks innocent.  **What you should see:** `ping 10.10.10.1` from Kali replies — the attacker has a live position on the LAN.
 
-
 1. Open the working `S1-Campus` lab.
 2. **Object → Node** → template **Linux** (Kali), name `KALI`, RAM 2048.
 3. Cable: **ACC1 Gi0/3 ─·─ KALI eth0**.
@@ -78,7 +78,6 @@ ping -c2 10.10.10.1                        # reach the HSRP VIP → you're in
 
 ### Step 2 — Attack 1: MAC flooding → port security
 > **What's happening:** `macof` blasts random source MACs, overflowing the CAM table so the switch starts flooding frames to every port (traffic sniffing + DoS). Port-security then caps the port at 2 MACs and drops the rest.  **What you should see:** Before: `show mac address-table count` explodes into the thousands. After: it stays at 2, and `show port-security interface gi0/3` counts violations.
-
 
 1. Baseline on ACC1: `show mac address-table count` (note the small number).
 2. Start a Wireshark capture on the ACC1↔CORE1 link.
@@ -100,7 +99,6 @@ end
 
 ### Step 3 — Attack 2: rogue DHCP → DHCP snooping
 > **What's happening:** Your rogue DHCP server answers before the real one and hands the victim a gateway of *Kali's* IP — all traffic now goes through the attacker. `ip dhcp snooping` makes the switch ignore DHCP replies from untrusted ports.  **What you should see:** Before: PC1 renews and gets gateway 10.10.10.66. After: only CORE1's offers pass; `show ip dhcp snooping binding` lists PC1's legit lease.
-
 
 1. Kali — install and arm a rogue DHCP server:
 
@@ -142,7 +140,6 @@ end
 ### Step 4 — Attack 3: ARP spoofing (MITM) → Dynamic ARP Inspection
 > **What's happening:** ettercap poisons PC1's ARP cache so 10.10.10.1 maps to Kali's MAC — every packet to the gateway transits the attacker. DAI validates ARP replies against the DHCP snooping bindings and drops fakes.  **What you should see:** Before: `ip neigh` on PC1 shows the gateway's IP = Kali's MAC. After: `show ip arp inspection statistics` counts the dropped ARPs and the cache stays clean.
 
-
 1. Kali: `sudo ettercap -T -i eth0 -M arp:remote /10.10.10.1// /10.10.10.50//`
 2. PC1: `ip neigh` → the VIP 10.10.10.1 now maps to **Kali's MAC** (MITM live). Capture the poisoned ARPs.
 3. Mitigate (all switches — DAI validates against the snooping bindings from Step 3):
@@ -164,7 +161,6 @@ end
 
 ### Step 5 — Attack 4: VLAN hopping (double-tag) → native VLAN hardening
 > **What's happening:** The outer 802.1Q tag matches the trunk's native VLAN, so the switch strips it and forwards the *inner* tag as a real VLAN — an L2 path into VLAN 20. With native set to unused 99, the outer tag never matches and the frame is dropped.  **What you should see:** Before: the ICMP frame arrives inside VLAN 20 (visible in Wireshark on the core trunk). After: nothing crosses — the frame dies at the first trunk.
-
 
 1. **Recreate the vulnerable condition** on CORE1 (temporarily make the native VLAN the user VLAN):
 

@@ -35,26 +35,24 @@ An internet edge firewall protecting an internal user LAN and a published DMZ we
 ## Topology
 
 ```
-        ┌──────────┐
-        │  R-EXT   │ Lo0 8.8.8.8 (internet)
-        │  (IOSv)  │
-        └─────┬────┘
-              │ e1/1 untrust · 198.51.100.0/30
-              │
-        ┌─────┴────────┐
-        │    PA-VM     │
-        │ mgmt → pnet0 │
-        └───│──────│───┘
-e1/2 · trust│      │ e1/3 · dmz
-            │      │
-    ┌───────┴──┐ ┌─┴──────────┐
-    │   CLI    │ │  WEB-DMZ   │
-    │   .50    │ │    .10     │
-    └──────────┘ └────────────┘
-    10.10.10.0/24  172.16.1.0/24
+        ┌──────────────┐
+        │    R-EXT     │
+        │ Lo0 8.8.8.8  │
+        └──────┬───────┘
+               │e1/1 untrust
+       ┌───────┴──────────┐
+       │      PA-VM       │
+       │   mgmt → pnet0   │
+       └───┬──────────┬───┘
+           │e1/2 trust│e1/3 dmz
+           │          │
+  ┌────────┴─────┐ ┌──┴───────────┐
+  │     CLI      │ │   WEB-DMZ    │
+  │     ens3     │ │     ens3     │
+  └──────────────┘ └──────────────┘
+    10.10.10.50      172.16.1.10
 ```
-![Editorial diagram](../../diagrams/p1-pavm-build.png)
-
+![PA-VM Build — P1: R-EXT, PA-VM, CLI, WEB-DMZ](../../diagrams/p1-pavm-build.svg)
 
 **Cabling:**
 
@@ -81,7 +79,6 @@ PA mgmt ── pnet0 (your LAN) — GUI access from Windows
 ### PA-VM first boot
 > **What's happening:** PAN-OS boots from the qcow2 you converted — the management plane comes up on the mgmt interface, which EVE-NG bridged to your LAN so your Windows browser can reach the web UI.  **What you should see:** Console eventually shows a login prompt (10–20 min on first boot — be patient). After `admin`/`admin` you're forced to set a password; `https://192.168.1.90` loads the GUI once mgmt IP is set.
 
-
 1. Start the node, open console. First boot takes **10–20 min** — wait for the login prompt.
 2. Login `admin` / `admin` → forced password change.
 3. Mgmt IP (mgmt NIC bridges to pnet0 = your LAN):
@@ -98,7 +95,6 @@ commit
 
 ### GUI configuration
 > **What's happening:** You're building the firewall's identity: interfaces get IPs AND a zone (security boundary), the virtual router owns the routing table and the default route, and security rules decide what may cross zones. NAT is separate from policy: policy says WHO may talk, NAT says HOW addresses translate.  **What you should see:** After Commit: every element shows a green check; Monitor → Logs shows sessions as you test. `show running security-policy` lists your rules with the right order (first match wins — order matters).
-
 
 1. **Interfaces** (Network → Interfaces):
    - `ethernet1/1` L3, 198.51.100.2/30, zone **untrust**
@@ -117,7 +113,6 @@ commit
 
 ### Test targets
 > **What's happening:** You give the lab something to protect: a real web server on the DMZ and a fake "internet" endpoint.  **What you should see:** `curl` from CLI to the public IP returns the nginx page — proof the whole chain (policy + NAT + routing) works.
-
 
 ```bash
 # WEB-DMZ

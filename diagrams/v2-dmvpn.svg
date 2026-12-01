@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="882" height="623" viewBox="0 0 882 623" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace' role="img" aria-labelledby="t d">
+<title id="t">DMVPN Hub-and-Spoke — V2 — EVE-NG LAB · VPN · V2</title>
+<desc id="d">mGRE + NHRP + EIGRP 100 · phase 1 via the hub, phases 2–3 shortcut spoke-to-spoke</desc>
+<rect width="882" height="623" fill="#ffffff"/>
+<g transform="translate(34,34)">
+<text x="0" y="8" font-size="10.5" fill="#94a3b8" letter-spacing="1.35">EVE-NG LAB · VPN · V2</text>
+<text x="0" y="46" font-size="27" font-weight="600" fill="#0f172a" letter-spacing="-0.4">DMVPN Hub-and-Spoke — V2</text>
+<text x="0" y="71" font-size="12.5" fill="#475569" letter-spacing="0.2">mGRE + NHRP + EIGRP 100 · phase 1 via the hub, phases 2–3 shortcut spoke-to-spoke</text>
+<line x1="0" y1="92" x2="814.0" y2="92" stroke="#e2e8f0"/>
+<g transform="translate(408.00,140.00)">
+<rect x="-104.0" y="-18.0" width="208.0" height="137.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-103.7" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PHYSICAL TRANSPORT</text>
+<text x="-100.3" y="-25.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PHYSICAL TRANSPORT</text>
+<text x="-102.0" y="-26.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PHYSICAL TRANSPORT</text>
+<text x="-102.0" y="-23.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">UNDERLAY · PHYSICAL TRANSPORT</text>
+<text x="-102.0" y="-25.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">UNDERLAY · PHYSICAL TRANSPORT</text>
+<rect x="-406.0" y="191.0" width="812.0" height="124.0" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="-405.7" y="184.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OVERLAY · MGRE + NHRP · EIGRP 100</text>
+<text x="-402.3" y="184.0" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OVERLAY · MGRE + NHRP · EIGRP 100</text>
+<text x="-404.0" y="182.3" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OVERLAY · MGRE + NHRP · EIGRP 100</text>
+<text x="-404.0" y="185.7" font-size="9.5" fill="#ffffff" text-anchor="start" letter-spacing="1.1">OVERLAY · MGRE + NHRP · EIGRP 100</text>
+<text x="-404.0" y="184.0" font-size="9.5" fill="#94a3b8" text-anchor="start" letter-spacing="1.1">OVERLAY · MGRE + NHRP · EIGRP 100</text>
+<path d="M0.0,101.0 L0.0,209.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M0.00,209.00 L-3.50,202.00 L3.50,202.00 Z" fill="#334155"/>
+<path d="M-51.6,101.0 L-51.60,148.00 Q-51.60,155.00 -58.60,155.00 L-315.00,155.00 Q-322.00,155.00 -322.00,162.00 L-322.0,209.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M-322.00,209.00 L-325.50,202.00 L-318.50,202.00 Z" fill="#334155"/>
+<path d="M51.6,101.0 L51.60,148.00 Q51.60,155.00 58.60,155.00 L315.00,155.00 Q322.00,155.00 322.00,162.00 L322.0,209.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M322.00,209.00 L318.50,202.00 L325.50,202.00 Z" fill="#334155"/>
+<path d="M-116.0,253.0 L-256.0,253.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M-256.00,253.00 L-249.00,249.50 L-249.00,256.50 Z" fill="#334155"/>
+<path d="M116.0,253.0 L256.0,253.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M256.00,253.00 L249.00,256.50 L249.00,249.50 Z" fill="#334155"/>
+<path d="M-322.0,297.0 L-322.00,352.00 Q-322.00,359.00 -315.00,359.00 L315.00,359.00 Q322.00,359.00 322.00,352.00 L322.0,297.0" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M322.00,297.00 L325.50,304.00 L318.50,304.00 Z" fill="#334155"/>
+<text x="-1.7" y="349.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">phase 2/3 · NHRP shortcut</text>
+<text x="1.7" y="349.4" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">phase 2/3 · NHRP shortcut</text>
+<text x="0.0" y="347.7" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">phase 2/3 · NHRP shortcut</text>
+<text x="0.0" y="351.1" font-size="9.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.55">phase 2/3 · NHRP shortcut</text>
+<text x="0.0" y="349.4" font-size="9.5" fill="#475569" text-anchor="middle" letter-spacing="0.55">phase 2/3 · NHRP shortcut</text>
+<g><rect x="-86.0" y="0.0" width="172.0" height="101.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-85.3" y="9.0" width="4" height="83.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-70.0" y="19.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-70.0" y="38.0" font-size="13.5" font-weight="600" fill="#0f172a">R-INET</text>
+<text x="-70.0" y="52.0" font-size="10.5" fill="#475569">Gi0/0 198.51.100.1/30</text>
+<text x="-70.0" y="66.0" font-size="10.5" fill="#475569">Gi0/1 203.0.113.1/30</text>
+<text x="-70.0" y="80.0" font-size="10.5" fill="#475569">Gi0/2 203.0.114.1/30</text>
+<g><rect x="-116.0" y="209.0" width="232.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-115.3" y="218.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-100.0" y="228.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-100.0" y="247.0" font-size="13.5" font-weight="600" fill="#0f172a">R-HUB</text>
+<text x="-100.0" y="261.0" font-size="10.5" fill="#475569">Tu0 172.16.0.1 · NHS · phase 1</text>
+<text x="-100.0" y="275.0" font-size="10.5" fill="#475569">Lo0 10.0.0.1/24</text>
+<g><rect x="-388.0" y="209.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="-387.3" y="218.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="-372.0" y="228.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="-372.0" y="247.0" font-size="13.5" font-weight="600" fill="#0f172a">R-S1</text>
+<text x="-372.0" y="261.0" font-size="10.5" fill="#475569">Tu0 172.16.0.2</text>
+<text x="-372.0" y="275.0" font-size="10.5" fill="#475569">Lo0 10.1.1.1/24</text>
+<g><rect x="256.0" y="209.0" width="132.0" height="88.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="256.7" y="218.0" width="4" height="70.0" rx="2.0" fill="#1d4ed8"/></g>
+<text x="272.0" y="228.0" font-size="8.5" fill="#1d4ed8" letter-spacing="0.9">ROUTER</text>
+<text x="272.0" y="247.0" font-size="13.5" font-weight="600" fill="#0f172a">R-S2</text>
+<text x="272.0" y="261.0" font-size="10.5" fill="#475569">Tu0 172.16.0.3</text>
+<text x="272.0" y="275.0" font-size="10.5" fill="#475569">Lo0 10.2.2.1/24</text>
+</g>
+<line x1="0" y1="521.0" x2="814.0" y2="521.0" stroke="#e2e8f0"/>
+<text x="0.0" y="545.0" font-size="9.5" fill="#94a3b8" letter-spacing="1.6">LEGEND</text>
+<path d="M74.0,541.8 L104.0,541.8" stroke="#334155" stroke-width="1.7"/>
+<text x="112.0" y="545.0" font-size="9.5" fill="#475569" letter-spacing="0.7">PHYSICAL / UNDERLAY</text>
+<path d="M394.729,541.8 L424.729,541.8" stroke="#334155" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="432.729" y="545.0" font-size="9.5" fill="#475569" letter-spacing="0.7">mGRE TUNNEL</text>
+</g></svg>
