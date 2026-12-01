@@ -10,6 +10,8 @@ instead of 15 times by eye.
 gen_eve_labs.py   topology + label data, and the .unl emitter.
                   One entry per lab: nodes (EVE template, RAM), links (node +
                   interface index), shared-L2 clouds, and the labels.
+verify_eve.py     preflight for the EVE-NG box: images, templates, firstmac,
+                  and a parse through EVE's own PHP Lab class.
 eve-labs/         GENERATED .unl files — import these into EVE-NG, do not edit.
 ```
 
@@ -21,31 +23,111 @@ python3 tools/eve/gen_eve_labs.py --check          # data self-check only, no fi
 python3 tools/eve/gen_eve_labs.py --only s1,a1     # a subset
 python3 tools/eve/gen_eve_labs.py --dry-run        # build + label-placement report only
 ```
-
 `build` is idempotent — running it twice changes nothing. `verify.py` fails if a
 committed `.unl` no longer matches its source, so a stale artefact cannot land.
 
 ## Deploying to an EVE-NG box
 
-Generation is pure Python and runs anywhere. Deployment needs the box:
+Generation is pure Python and runs anywhere. Deployment needs the box. The whole
+runbook is five steps; follow them in order and the test cannot surprise you.
+
+### 1. Generate (on your workstation)
 
 ```bash
-python3 tools/eve/gen_eve_labs.py \
+python3 tools/eve/gen_eve_labs.py                 # writes eve-labs/*.unl
+python3 tools/diagrams/verify.py                  # must print 0 problem(s)
+```
+
+### 2. Copy to the box
+
+```bash
+scp -r tools/eve eve-labs root@<EVE-IP>:/root/
+```
+
+### 3. Deploy (on the box, as root)
+
+```bash
+cd /root && python3 tools/eve/gen_eve_labs.py \
     --out "/opt/unetlab/labs/EVE-NG Labs" --fix-perms
 ```
 
-`--fix-perms` needs root (it chowns to `www-data` and chmods 640, which is what
-EVE expects). Then refresh the EVE-NG GUI file manager.
+Generating *on* the box rather than copying `.unl` files is deliberate: the
+files land with the right owner and mode in one step, and a wrong `--out` fails
+loudly instead of silently leaving the GUI empty.
+
+### 4. Preflight — run this before you open anything
+
+```bash
+python3 tools/eve/verify_eve.py
+```
+
+It checks, against this specific box, the things that actually break these labs.
+Expected output on success:
+
+```
+labs:      /opt/unetlab/labs/EVE-NG Labs (15 .unl)
+  GUI parser: 15 ok, 0 failed
+kvm:       present
+
+ready: open the EVE-NG GUI, the labs are in this folder.
+boot check: start CORE1 in S1 — expect a telnet console within ~2 min.
+```
+
+If it prints `PROBLEM:`, each line names the node and the exact fix. The ones it
+catches, all of which cost a debugging round the first time:
+
+| Reported | What it means |
+|---|---|
+| `image 'pavm-...' does not start with 'paloalto-'` | EVE silently drops the image ⇒ PA node with no disk. It prints the `mv` to run |
+| `template=linux with no firstmac` | EVE's PHP fatal ⇒ the lab will not open at all |
+| `has no virtioa*.qcow2` | image directory exists but is empty/incomplete |
+| `GUI parser rejected a lab` | EVE's own `Lab` class refuses the file — the real gate |
+| `/dev/kvm missing` | nested virtualisation is off; no node will ever boot |
+
+`verify_eve.py` deliberately does **not** trust `unl_wrapper -a start`: that is a
+different code path from the GUI, and a lab can pass it and still fail to open.
+The parser check runs the same PHP `Lab` class the GUI uses.
+
+### 5. Boot check (one node, the cheap proof)
+
+The preflight proves the files parse. To prove a node actually runs, start one
+switch from the GUI and watch it:
+
+```bash
+# after clicking Start on CORE1 in S1
+ps aux | grep -c '[q]emu-system-x86_64'     # expect >= 1
+```
+
+CORE1 is IOSvL2: expect a telnet console within ~2 minutes and a `Switch>`
+prompt. A PA-VM node is the long pole — first boot is 10–20 min, so do not judge
+the build on it.
+
+### Order of first inspection
+
+Open **S1** then **S2** first: those are the two files whose interface layout
+changed in the last correction (PC1 gained `ens4` for out-of-band management, and
+S2 regained its `pnet0` cloud). If both open with labels sitting beside their
+wires, the rest are the same code path.
 
 ### One-time fix on the EVE box: the PA-VM image name
 
 `checkNodeImage()` only accepts an image whose name starts with `<template>-`,
 and the PA-VM image ships as `pavm-11.1.2`, which the `paloalto` template
-silently rejects — you get a PA node with no disk. Rename it once:
+silently rejects — you get a PA node with no disk. Rename it once (the preflight
+prints this exact line if you forget):
 
 ```bash
 cd /opt/unetlab/addons/qemu && mv pavm-11.1.2 paloalto-11.1.2
 /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
+```
+
+### Rolling back
+
+The labs are additive: nothing under `/opt/unetlab` is modified except the
+`EVE-NG Labs` folder itself. To remove them:
+
+```bash
+rm -rf "/opt/unetlab/labs/EVE-NG Labs"
 ```
 
 ## Adding or changing a lab
