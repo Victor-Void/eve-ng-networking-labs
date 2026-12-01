@@ -31,10 +31,21 @@ eve-ng-networking-labs/
 │   ├── lab-a2-l3-l4-attack-matrix/  ← recon, IP spoofing, floods + uRPF (WireGuard remote ops)
 │   └── lab-a3-l7-attack-matrix/     ← MITM proxy, DNS spoof, brute force + detection
 ├── diagrams/                        ← GENERATED topology SVGs (+ PNG) — do not hand-edit
+├── eve-labs/                        ← GENERATED EVE-NG .unl topologies — import these, don't edit
 └── tools/diagrams/                  ← the generator (labs.py → render.py → build.py) + verify.py
+    tools/eve/                       ← gen_eve_labs.py: cabling blocks → importable .unl files
 ```
 
-## How to use a lab
+## Using a lab
+
+Two ways in, both generated from the same cabling block:
+
+- **Import the topology.** [`eve-labs/`](eve-labs) holds one `.unl` per lab —
+  nodes, interfaces, link labels and management clouds already wired. Drop them
+  into `/opt/unetlab/labs/` (or import via the GUI) and start configuring. See
+  [`tools/eve/README.md`](tools/eve/README.md).
+- **Build it by hand** from the lab README's Cabling list, if that's the point of
+  the exercise for you.
 
 1. Read the lab README top section: **Goal → What it simulates → Technologies → Topology → Desired results**
 2. Build in EVE-NG, cabling **exactly** per the Cabling list

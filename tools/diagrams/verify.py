@@ -81,6 +81,39 @@ def check_device_names(md: Path) -> list[str]:
             for n in missing]
 
 
+def check_eve_labs() -> list[str]:
+    """eve-labs/*.unl must match what tools/eve/gen_eve_labs.py produces today."""
+    import contextlib
+    import io
+
+    sys.path.insert(0, str(HERE.parent / "eve"))
+    try:
+        import gen_eve_labs as eve
+    except Exception as exc:                      # keep the gate usable on its own
+        return [f"tools/eve: cannot import generator ({exc})"]
+
+    problems = eve.check_data()
+    out = LABS_REPO / "eve-labs"
+    have = {p.stem for p in out.glob("*.unl")}
+    want = {name for name, _n, _l, _c in eve.LABS}
+    for name in sorted(want - have):
+        problems.append(f"eve-labs: missing {name}.unl")
+    for name in sorted(have - want):
+        problems.append(f"eve-labs: orphan {name}.unl")
+
+    for name, nodes, links, clouds in eve.LABS:
+        path = out / f"{name}.unl"
+        if not path.exists():
+            continue
+        with contextlib.redirect_stdout(io.StringIO()):
+            xml, fails, _warns = eve.build(name, nodes, links, clouds)
+        if fails:
+            problems.append(f"eve-labs/{name}.unl: {fails} label(s) could not be placed")
+        if path.read_text(encoding="utf-8") != xml:
+            problems.append(f"eve-labs/{name}.unl is stale — run tools/eve/gen_eve_labs.py")
+    return problems
+
+
 def main() -> int:
     problems: list[str] = []
 
@@ -107,6 +140,8 @@ def main() -> int:
     # one diagram set per repo: the old duplicate raster folder must stay gone
     if (PORTFOLIO / "diagrams").exists():
         problems.append("portfolio/diagrams: duplicate diagram set — use assets/topology only")
+
+    problems += check_eve_labs()
 
     for p in problems:
         print(p)
