@@ -2,3 +2,7 @@
 captures/
 *.pcap
 *.pcapng
+
+# python bytecode from tools/diagrams
+__pycache__/
+*.pyc
