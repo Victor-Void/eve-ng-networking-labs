@@ -123,14 +123,19 @@ def main() -> int:
         problems += check_links(md)
         problems += check_device_names(md)
         problems += check_ascii(md)
-    for md in ([LABS_REPO / "README.md"] + sorted((PORTFOLIO / "projects").glob("*.md"))
-               + [PORTFOLIO / "README.md"]):
+    for md in [p for p in [LABS_REPO / "README.md"] + sorted((PORTFOLIO / "projects").glob("*.md"))
+               + [PORTFOLIO / "README.md"] if p.exists()]:
         problems += check_images(md)
         problems += check_links(md)
 
-    # generated artefacts must line up with the lab list
+    # generated artefacts must line up with the lab list. The portfolio repo is a
+    # sibling checkout, not a submodule — a lone clone of the labs repo still gates.
     for repo, sub, ext in [(LABS_REPO, "diagrams", ".svg"),
                            (PORTFOLIO, "assets/topology", ".svg")]:
+        if not (repo / sub).is_dir():
+            if repo is LABS_REPO:
+                problems.append(f"{repo.name}/{sub}: missing directory")
+            continue
         have = {p.stem for p in (repo / sub).glob(f"*{ext}")}
         for missing in sorted(lab_ids - have):
             problems.append(f"{repo.name}/{sub}: missing {missing}{ext}")
