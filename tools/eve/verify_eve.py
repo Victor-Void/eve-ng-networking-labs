@@ -148,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--skip-php", action="store_true", help="skip the GUI parser check")
     args = ap.parse_args(argv)
 
+    # keep info lines and PROBLEM lines in order when the output is piped
+    sys.stdout.reconfigure(line_buffering=True)
+
     labs_dir = Path(args.dir)
     print("labs:      %s (%d .unl)" % (labs_dir, len(list(labs_dir.glob("*.unl")))))
 
